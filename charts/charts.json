@@ -3,7 +3,7 @@
   "date": "2026-11-30",
   "file": "2026-11-30-gdp-contributions.png",
   "title": "What drove 7.9% growth: consumption, investment and exports",
-  "subtitle": "Contribution to India's real GDP growth in July to September 2026, percentage points. Each bar is the change in a component on a year earlier as a share of GDP a year earlier; together they add up to growth of 7.9%.",
+  "subtitle": "How many percentage points each type of spending added to India's real GDP growth of 7.9% in July to September 2026, which compares the quarter with the same quarter a year earlier. The bars add up to 7.9%.",
   "caption": "Private consumption added 3.9 points, fixed investment 3.7 and exports 3.5. Imports, which subtract from GDP, took off only 0.4 points because they barely grew in real terms (1.6%). Government consumption fell slightly, and lower spending on valuables such as gold took off 0.8 points. The statistical discrepancy, the gap between GDP and the sum of its published components, took off 1.9 points.",
   "alt": "Bar chart of contributions to India's real GDP growth of 7.9% in July to September 2026, in percentage points: private consumption +3.9, government consumption −0.1, fixed investment +3.7, change in stocks +0.1, valuables −0.8, exports +3.5, imports −0.4, statistical discrepancy −1.9.",
   "source": "MoSPI, quarterly GDP estimates for July to September 2026, released 30 November 2026 (constant 2022-23 prices)",
@@ -13,7 +13,7 @@
    "name": "component",
    "value": "contribution_pp",
    "kind": "pp",
-   "vname": "Contribution",
+   "vname": "Contribution to year-on-year growth",
    "colors": {
     "Private consumption": "#6FD3EA",
     "Government consumption": "#F3E67C",
@@ -31,7 +31,7 @@
      "pct"
     ]
    ],
-   "unit": "Percentage points of real GDP growth, July to September 2026"
+   "unit": "Percentage points of the 7.9% year-on-year growth in real GDP, July to September 2026"
   }
  },
  {

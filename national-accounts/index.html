@@ -86,8 +86,8 @@ const MEAS={
  gn:{name:'Nominal growth on a year earlier',kind:'pct',unit:'% change on a year earlier, current prices'},
  pgdp:{name:'Share of GDP, current prices',kind:'pct',unit:'% of GDP at current prices'},
  pgva:{name:'Share of GVA, current prices',kind:'pct',unit:'% of total GVA at current prices'},
- cg:{name:'Contribution to real GDP growth',kind:'pp',unit:'percentage points of real GDP growth'},
- cgva:{name:'Contribution to real GVA growth',kind:'pp',unit:'percentage points of real GVA growth'},
+ cg:{name:'Contribution to real GDP growth on a year earlier',kind:'pp',unit:'percentage points of year-on-year real GDP growth; the bars add up to the growth rate'},
+ cgva:{name:'Contribution to real GVA growth on a year earlier',kind:'pp',unit:'percentage points of year-on-year real GVA growth; the bars add up to the growth rate'},
  defl:{name:'Implicit price deflator',kind:'idx',unit:b=>'Index, '+(b==='b22'?'2022-23':'2011-12')+' = 100'},
  infl:{name:'Deflator inflation',kind:'pct',unit:'% change in the implicit price deflator on a year earlier'}};
 const munit=(m,b)=>typeof MEAS[m].unit==='function'?MEAS[m].unit(b):MEAS[m].unit;
@@ -170,7 +170,7 @@ function vOverview(){
   { const c=card('Real GVA growth by sector, '+qLab(LQ)+' (% change on a year earlier)'),b=h('div');c.appendChild(b);g.appendChild(c);
     queue(()=>IE.rankBars(b,{items:SECT.map(([k,n,s,col])=>({name:NB(n,s),full:n,v:val('q','b22','gva.'+k,'g',qi),color:col,k})).concat([{name:'All sectors (total GVA)',v:val('q','b22','gva','g',qi),color:'#fff',hl:true}]),kind:'pct',vname:qLab(LQ),unit:'% change on a year earlier, constant 2022-23 prices',rh:27,lw:Math.min(300,b.clientWidth*.55),onClick:d=>{if(!d.k)return;st.s.sel=['gva','gva.'+d.k];st.s.base='b22';st.s.freq='q';st.s.meas='g';save();R.go('sectors');}}));
     foot(c,'The white bar is total GVA. Select a sector to follow it over time.'); }
-  { const c=card('What drove growth, '+qLab(LQ)+' (contribution to real GDP growth, percentage points)'),b=h('div');c.appendChild(b);g.appendChild(c);
+  { const c=card('What drove growth, '+qLab(LQ)+' (percentage points of year-on-year real GDP growth)'),b=h('div');c.appendChild(b);g.appendChild(c);
     const items=DEM.map(([k,n,col])=>({name:n,v:val('q','b22',k,'cg',qi),color:col}));items.push({name:'Discrepancy and rounding',v:disc('q','b22','cg',qi),color:'#666'});
     queue(()=>IE.rankBars(b,{items,keep:true,kind:'pp',vname:qLab(LQ),unit:'percentage points of real GDP growth on a year earlier',rh:27,lw:Math.min(260,b.clientWidth*.5)}));
     foot(c,'Each bar is the change in a component on a year earlier as a share of GDP a year earlier; imports subtract from GDP. The bars add up to real GDP growth of '+fmt(val('q','b22','gdp','g',qi),'pct')+'. The discrepancy is GDP minus the published components.'); }
@@ -207,7 +207,7 @@ function vGrowth(){
 }
 
 /* ================= Sectors ================= */
-const SMEAS=[['pgva','Share of GVA'],['g','Real growth on a year earlier'],['cgva','Contribution to real GVA growth'],['cur','Level, current prices'],['con','Level, constant prices'],['infl','Price change (deflator)']];
+const SMEAS=[['pgva','Share of GVA'],['g','Real growth on a year earlier'],['cgva','Contribution to real GVA growth on a year earlier'],['cur','Level, current prices'],['con','Level, constant prices'],['infl','Price change (deflator)']];
 function barSect(){baseCtl(st.s);bar.appendChild(IE.ctl('Measure',IE.sel(SMEAS,st.s.meas,v=>{st.s.meas=v;save();draw();})));
   rangeCtl(st.s,per(st.s.freq,st.s.base),st.s.freq==='q'?20:st.s.freq==='h'?10:(st.s.base==='b11'?0:0));}
 function subIds(fr,b){return Object.keys(D[fr][b].items).filter(id=>/^gva\.[a-z-]+(\.[a-z-]+)?$/.test(id)&&!SECT.some(x=>'gva.'+x[0]===id));}
@@ -216,7 +216,7 @@ function vSect(){
   const s=st.s,fr=s.freq,b=s.base,m=s.meas,P=per(fr,b),ax=axisOpts(P,s.a,s.b),rng=i=>i>=s.a&&i<=s.b,kind=MEAS[m].kind,unit=munit(m,b);
   const stacked=m==='pgva'||m==='cgva'||m==='cur'||m==='con';
   if(stacked){
-    const c=card({pgva:'What India produces: share of GVA by sector (% of total GVA, current prices)',cgva:'Which sectors drove growth: contribution to real GVA growth (percentage points)',cur:'GVA by sector (₹ crore, current prices)',con:'GVA by sector (₹ crore, constant prices)'}[m],true),lg=h('div'),bb=h('div');c.appendChild(lg);c.appendChild(bb);main.appendChild(c);
+    const c=card({pgva:'What India produces: share of GVA by sector (% of total GVA, current prices)',cgva:'Which sectors drove growth: percentage points of year-on-year real GVA growth',cur:'GVA by sector (₹ crore, current prices)',con:'GVA by sector (₹ crore, constant prices)'}[m],true),lg=h('div'),bb=h('div');c.appendChild(lg);c.appendChild(bb);main.appendChild(c);
     const keys=SECT.map(([k,n,sh,col])=>({name:sh,color:col,vals:P.map((p,i)=>rng(i)?(m==='pgva'?sectorShare(fr,b,k,i):val(fr,b,'gva.'+k,m,i)):null)}));
     lg.appendChild(IE.legend(keys.slice()));
     const line=m==='cgva'?{name:'Real GVA growth (sum of sectors)',color:'#fff',kind:'pct',vals:P.map((p,i)=>{if(!rng(i))return null;const j=prevI(fr,b,i),a=sectSum(fr,b,1,i),z=sectSum(fr,b,1,j);return a!=null&&z?(a/z-1)*100:null;})}:null;
@@ -249,13 +249,13 @@ function vSect(){
 }
 
 /* ================= Demand ================= */
-const DMEAS=[['cg','Contribution to real GDP growth'],['pgdp','Share of GDP'],['g','Real growth on a year earlier'],['cur','Level, current prices'],['con','Level, constant prices'],['infl','Price change (deflator)']];
+const DMEAS=[['cg','Contribution to real GDP growth on a year earlier'],['pgdp','Share of GDP'],['g','Real growth on a year earlier'],['cur','Level, current prices'],['con','Level, constant prices'],['infl','Price change (deflator)']];
 function barDem(){baseCtl(st.d);bar.appendChild(IE.ctl('Measure',IE.sel(DMEAS,st.d.meas,v=>{st.d.meas=v;save();draw();})));
   rangeCtl(st.d,per(st.d.freq,st.d.base),st.d.freq==='q'?20:st.d.freq==='h'?10:(st.d.base==='b11'?30:0));}
 function vDem(){
   const s=st.d,fr=s.freq,b=s.base,m=s.meas,P=per(fr,b),ax=axisOpts(P,s.a,s.b),rng=i=>i>=s.a&&i<=s.b,kind=MEAS[m].kind,unit=munit(m,b);
   if(m==='cg'||m==='pgdp'){
-    const c=card(m==='cg'?'What drove GDP growth: contributions by type of spending (percentage points)':'Who spends India’s GDP: share by type of spending (% of GDP, current prices)',true),lg=h('div'),bb=h('div');c.appendChild(lg);c.appendChild(bb);main.appendChild(c);
+    const c=card(m==='cg'?'What drove GDP growth: contributions by type of spending (percentage points of year-on-year real growth)':'Who spends India’s GDP: share by type of spending (% of GDP, current prices)',true),lg=h('div'),bb=h('div');c.appendChild(lg);c.appendChild(bb);main.appendChild(c);
     const keys=DEM.map(([k,n,col])=>({name:n,color:col,vals:P.map((p,i)=>rng(i)?val(fr,b,k,m,i):null)}));keys.push({name:'Discrepancy',color:'#666',vals:P.map((p,i)=>rng(i)?disc(fr,b,m,i):null)});
     lg.appendChild(IE.legend(keys));
     const line=m==='cg'?{name:'Real GDP growth',color:'#fff',kind:'pct',vals:P.map((p,i)=>rng(i)?val(fr,b,'gdp','g',i):null)}:null;
