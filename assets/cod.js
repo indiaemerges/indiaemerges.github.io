@@ -111,7 +111,7 @@ function hbar(box,spec,rows){
     extra:(spec.extra||[]).map(e=>r[e[0]]===''||r[e[0]]==null?'':'<div class="r"><span>'+IE.esc(e[1])+'</span><b>'+IE.fmt(+r[e[0]],e[2])+'</b></div>').join('')}));
   if(spec.ref)items.push({name:spec.ref.name,full:spec.ref.name,v:spec.ref.value,color:'#FFFFFF',hl:true});
   function draw(){const W=plot.clientWidth||600;
-    if(W>=560)return IE.rankBars(plot,{items,keep:true,kind:spec.kind||'pct',vname:spec.vname||'Value',unit:spec.unit,label:spec.title||'Chart',rh:44,fs:19,lw:Math.min(300,W*.34)});
+    if(W>=560)return IE.rankBars(plot,{items,keep:true,kind:spec.kind||'pct',vname:spec.vname||'Value',unit:spec.unit,label:spec.title||'Chart',rh:44,fs:19,lw:Math.min(spec.lw||300,W*.4)});
     /* phones: each name sits on its own line above its bar, so the bars get the full width */
     const K=spec.kind||'pct',F=v=>IE.fmt(v,K),it=items.filter(d=>d.v!=null);IE.csvOf(plot,['Name',(spec.vname||'Value')+(spec.unit?' ('+spec.unit+')':'')],it.map(d=>[d.full,d.v]));
     plot.textContent='';const rh=58,Ht=it.length*rh+6,vw=d3.max(it,d=>F(d.v).length)*9.6+8,lo=Math.min(0,d3.min(it,d=>d.v)),hi=Math.max(0,d3.max(it,d=>d.v));
