@@ -145,20 +145,22 @@ function seriesCSV(el,o,list){const L=o.labels||[];list=(list||[]).filter(Boolea
   csvOf(el,[colHead(o)].concat(list.map(s=>s.name||'Value')),ix.map(i=>[o.tipTitle?o.tipTitle(i):L[i]].concat(mp.map(m=>cnum(m.get(i))))));}
 const vpts=vals=>(vals||[]).map((v,i)=>[i,v]);
 IE.csvOf=csvOf;
-IE.lineChart=function(el,o){
+/* axis text scale: a page can enlarge axis and tick labels with the CSS variable --axs (chart of the day sets 1.5); layouts scale their margins and tick spacing to match */
+const AXS=el=>{const v=el&&el.isConnected?parseFloat(getComputedStyle(el).getPropertyValue('--axs')):NaN;return v>0?v:1;};
+IE.lineChart=function(el,o){const S=AXS(el);
   seriesCSV(el,o,o.series);
   const L=o.labels,series=o.series.map(s=>Object.assign({},s,{pts:s.pts.filter(p=>p[1]!=null&&isFinite(p[1]))})).filter(s=>s.pts.length);
   el.textContent='';if(!series.length)return empty(el,o.empty);
   const W=el.clientWidth||600,wide=W>640,end=wide&&o.endLabels!==false&&series.length>1,Ht=o.height||(wide?420:330);
-  const m={t:bandTop(o),r:end?168:16,b:34,l:10};
+  const m={t:bandTop(o),r:end?168:16,b:34*S,l:10};
   const all=series.flatMap(s=>s.pts);let a=d3.min(all,p=>p[0]),b=d3.max(all,p=>p[0]);if(a===b){a=Math.max(0,a-1);b=Math.min(L.length-1,b+1);}
   let lo=d3.min(all,p=>p[1]),hi=d3.max(all,p=>p[1]);if(o.zero!==false&&o.kind!=='idx'){lo=Math.min(0,lo);hi=Math.max(0,hi);}(o.hlines||[]).forEach(r=>{lo=Math.min(lo,r.v);hi=Math.max(hi,r.v);});if(lo===hi){lo-=1;hi+=1;}
   const y=d3.scaleLinear().domain([lo,hi]).nice(6).range([Ht-m.b,m.t]);const ticks=y.ticks(6),tf=IE.tickFmt(o.kind,Math.max(Math.abs(y.domain()[0]),Math.abs(y.domain()[1])),ticks.length>1?ticks[1]-ticks[0]:null);
-  m.l=Math.max(44,d3.max(ticks,t=>tf(t).length)*8.6+10);
+  m.l=Math.max(44,d3.max(ticks,t=>tf(t).length)*(S>1?9.6:8.6)*S+10);
   const x=d3.scaleLinear().domain([a,b]).range([m.l+8,W-m.r-8]);
   const svg=d3.select(el).append('svg').attr('width',W).attr('height',Ht).attr('role','img').attr('aria-label',o.label||'Line chart');watermark(svg,o,false);
   yAxis(svg,y,ticks,tf,m,W);
-  const xa=svg.append('g').attr('class','axis');IE.xTicks(L,a,b,W-m.l-m.r-16,o.align,o.minStep,o.steps).forEach(i=>xa.append('text').attr('x',x(i)).attr('y',Ht-m.b+22).attr('text-anchor','middle').text(o.tickLabel?o.tickLabel(i):L[i]));
+  const xa=svg.append('g').attr('class','axis');IE.xTicks(L,a,b,(W-m.l-m.r-16)/S,o.align,o.minStep,o.steps).forEach(i=>xa.append('text').attr('x',x(i)).attr('y',Ht-m.b+22*S).attr('text-anchor','middle').text(o.tickLabel?o.tickLabel(i):L[i]));
   edgeFix(xa,W);
   bands(svg.append('g'),x,m.t,Ht-m.b,o.bands,(x(a+1)-x(a))||10,a,b);
   /* o.hlines: [{v,label,short}] (short on phones) dashed reference lines, labelled at the left */
@@ -189,15 +191,15 @@ IE.lineChart=function(el,o){
 };
 
 /* ---------- grouped bars over time, with optional overlaid lines (used for growth rates) ---------- */
-IE.barChart=function(el,o){
+IE.barChart=function(el,o){const S=AXS(el);
   seriesCSV(el,o,(o.series||[]).concat(o.lines||[]));
   const L=o.labels,clean=s=>Object.assign({},s,{pts:s.pts.filter(p=>p[1]!=null&&isFinite(p[1]))});
   const bars=(o.series||[]).map(clean).filter(s=>s.pts.length),lines=(o.lines||[]).map(clean).filter(s=>s.pts.length);
   el.textContent='';if(!bars.length&&!lines.length)return empty(el,o.empty);
   const all=bars.concat(lines).flatMap(s=>s.pts),a=d3.min(all,p=>p[0]),b=d3.max(all,p=>p[0]);
-  const W=el.clientWidth||600,Ht=o.height||(W>640?400:320),m={t:bandTop(o),r:10,b:o.groups?58:34,l:50};
+  const W=el.clientWidth||600,Ht=o.height||(W>640?400:320),m={t:bandTop(o),r:10,b:(o.groups?58:34)*S,l:50};
   const y=d3.scaleLinear().domain([Math.min(0,d3.min(all,p=>p[1])),Math.max(0,d3.max(all,p=>p[1]))]).nice(6).range([Ht-m.b,m.t]);
-  const ticks=y.ticks(6),tf=IE.tickFmt(o.kind,Math.max(Math.abs(y.domain()[0]),Math.abs(y.domain()[1])),ticks.length>1?ticks[1]-ticks[0]:null);m.l=Math.max(44,d3.max(ticks,t=>tf(t).length)*8.6+10);
+  const ticks=y.ticks(6),tf=IE.tickFmt(o.kind,Math.max(Math.abs(y.domain()[0]),Math.abs(y.domain()[1])),ticks.length>1?ticks[1]-ticks[0]:null);m.l=Math.max(44,d3.max(ticks,t=>tf(t).length)*(S>1?9.6:8.6)*S+10);
   const x=d3.scaleBand().domain(d3.range(a,b+1)).range([m.l,W-m.r]).paddingInner(bars.length>1?.22:.18),xc=i=>x(i)+x.bandwidth()/2;
   const xi=d3.scaleBand().domain(d3.range(Math.max(1,bars.length))).range([0,x.bandwidth()]).paddingInner(bars.length>1?.08:0);
   const svg=d3.select(el).append('svg').attr('width',W).attr('height',Ht).attr('role','img').attr('aria-label',o.label||'Bar chart');watermark(svg,o,false);
@@ -210,13 +212,13 @@ IE.barChart=function(el,o){
   lines.forEach(s=>{const segs=[];let cur=[];s.pts.forEach((p,i)=>{if(i&&p[0]!==s.pts[i-1][0]+1){segs.push(cur);cur=[];}cur.push(p);});segs.push(cur);
     segs.forEach(sg=>{if(sg.length>1)svg.append('path').attr('d',ln(sg)).attr('fill','none').attr('stroke',s.color).attr('stroke-width',2.5).attr('stroke-dasharray',s.dash||null).attr('stroke-linejoin','round');});
     if(s.pts.length<=40)s.pts.forEach(p=>svg.append('circle').attr('cx',xc(p[0])).attr('cy',y(p[1])).attr('r',3.5).attr('fill',s.color).attr('stroke','#000').attr('stroke-width',1.5));});
-  const xa=svg.append('g').attr('class','axis');IE.xTicks(L,a,b,W-m.l-m.r,o.align,o.minStep,o.steps).forEach(i=>xa.append('text').attr('x',xc(i)).attr('y',Ht-m.b+22).attr('text-anchor','middle').text(o.tickLabel?o.tickLabel(i):L[i]));
+  const xa=svg.append('g').attr('class','axis');IE.xTicks(L,a,b,(W-m.l-m.r)/S,o.align,o.minStep,o.steps).forEach(i=>xa.append('text').attr('x',xc(i)).attr('y',Ht-m.b+22*S).attr('text-anchor','middle').text(o.tickLabel?o.tickLabel(i):L[i]));
   edgeFix(xa,W);
   /* o.groups: one label per bar (e.g. the financial year of each quarter); runs of the same label get a second axis line and faint dividers */
   if(o.groups){const runs=[];d3.range(a,b+1).forEach(i=>{const g=o.groups[i];if(runs.length&&runs[runs.length-1].g===g)runs[runs.length-1].to=i;else runs.push({g,from:i,to:i});});
     runs.forEach((r,k)=>{const x0=x(r.from)-x.step()*x.paddingInner()/2,x1=x(r.to)+x.bandwidth()+x.step()*x.paddingInner()/2,cx=(Math.max(m.l,x0)+Math.min(W-m.r,x1))/2;
       if(k)svg.append('line').attr('x1',x0).attr('x2',x0).attr('y1',m.t).attr('y2',Ht-8).attr('stroke','#fff').attr('stroke-opacity',.22);
-      const lab=W>640?r.g:/^\d{4}-\d{2}$/.test(r.g)?r.g.slice(2):r.g;/* phones: 2023-24 becomes 23-24 so a single-quarter year still fits */xa.append('text').attr('x',cx).attr('y',Ht-m.b+46).attr('text-anchor','middle').attr('font-weight',600).style('fill','#fff').text(lab);});}
+      const lab=W>640?r.g:/^\d{4}-\d{2}$/.test(r.g)?r.g.slice(2):r.g;/* phones: 2023-24 becomes 23-24 so a single-quarter year still fits */xa.append('text').attr('x',cx).attr('y',Ht-m.b+46*S).attr('text-anchor','middle').attr('font-weight',600).style('fill','#fff').style('font-size',W>640?null:Math.min(15,14*S)+'px').text(lab);});}
   const hl=svg.insert('rect',':first-child').attr('y',m.t).attr('height',Ht-m.t-m.b).attr('width',x.step()).attr('fill','#fff').attr('opacity',.1).style('display','none');
   const ov=svg.append('rect').attr('x',m.l).attr('y',m.t).attr('width',Math.max(0,W-m.l-m.r)).attr('height',Ht-m.t-m.b).attr('fill','transparent');
   function move(ev){const pt=d3.pointer(ev.touches?ev.touches[0]:ev,svg.node());const i=Math.max(a,Math.min(b,a+Math.floor((pt[0]-m.l)/x.step())));hl.style('display',null).attr('x',x(i)-x.step()*x.paddingInner()/2);
@@ -245,17 +247,17 @@ IE.growthChart=function(host,o){
 };
 
 /* ---------- column chart over time (one series; optional second series as a line) ---------- */
-IE.colChart=function(el,o){
+IE.colChart=function(el,o){const S=AXS(el);
   seriesCSV(el,o,[{name:o.name||'Value',pts:vpts(o.vals)}]);
   const L=o.labels,idx=d3.range(L.length).filter(i=>o.vals[i]!=null&&isFinite(o.vals[i]));el.textContent='';if(!idx.length)return empty(el,o.empty);
-  const a=idx[0],b=idx[idx.length-1],W=el.clientWidth||600,Ht=o.height||(W>640?360:300),m={t:bandTop(o),r:10,b:34,l:50};
+  const a=idx[0],b=idx[idx.length-1],W=el.clientWidth||600,Ht=o.height||(W>640?360:300),m={t:bandTop(o),r:10,b:34*S,l:50};
   const vals=idx.map(i=>o.vals[i]);const y=d3.scaleLinear().domain([Math.min(0,d3.min(vals)),Math.max(0,d3.max(vals))]).nice(5).range([Ht-m.b,m.t]);
-  const ticks=y.ticks(5),tf=IE.tickFmt(o.kind,Math.max(Math.abs(y.domain()[0]),Math.abs(y.domain()[1])),ticks.length>1?ticks[1]-ticks[0]:null);m.l=Math.max(44,d3.max(ticks,t=>tf(t).length)*8.6+10);
+  const ticks=y.ticks(5),tf=IE.tickFmt(o.kind,Math.max(Math.abs(y.domain()[0]),Math.abs(y.domain()[1])),ticks.length>1?ticks[1]-ticks[0]:null);m.l=Math.max(44,d3.max(ticks,t=>tf(t).length)*(S>1?9.6:8.6)*S+10);
   const x=d3.scaleBand().domain(d3.range(a,b+1)).range([m.l,W-m.r]).paddingInner(.18),xc=i=>x(i)+x.bandwidth()/2;
   const svg=d3.select(el).append('svg').attr('width',W).attr('height',Ht).attr('role','img').attr('aria-label',o.label||'Column chart');watermark(svg,o,false);
   yAxis(svg,y,ticks,tf,m,W);bands(svg.append('g'),xc,m.t,Ht-m.b,o.bands,x.step(),a,b);
   svg.append('g').selectAll('rect').data(idx).join('rect').attr('x',i=>x(i)).attr('width',Math.max(1,x.bandwidth())).attr('y',i=>Math.min(y(0),y(o.vals[i]))).attr('height',i=>Math.max(1,Math.abs(y(o.vals[i])-y(0)))).attr('rx',Math.min(2,x.bandwidth()/3)).attr('fill',o.color||IE.PAL[0]);
-  const xa=svg.append('g').attr('class','axis');IE.xTicks(L,a,b,W-m.l-m.r,o.align,o.minStep,o.steps).forEach(i=>xa.append('text').attr('x',xc(i)).attr('y',Ht-m.b+22).attr('text-anchor','middle').text(o.tickLabel?o.tickLabel(i):L[i]));
+  const xa=svg.append('g').attr('class','axis');IE.xTicks(L,a,b,(W-m.l-m.r)/S,o.align,o.minStep,o.steps).forEach(i=>xa.append('text').attr('x',xc(i)).attr('y',Ht-m.b+22*S).attr('text-anchor','middle').text(o.tickLabel?o.tickLabel(i):L[i]));
   edgeFix(xa,W);
   const hl=svg.append('rect').attr('y',m.t).attr('height',Ht-m.t-m.b).attr('width',x.step()).attr('fill','#fff').attr('opacity',.12).style('display','none');
   const ov=svg.append('rect').attr('x',m.l).attr('y',m.t).attr('width',Math.max(0,W-m.l-m.r)).attr('height',Ht-m.t-m.b).attr('fill','transparent');
@@ -268,16 +270,16 @@ IE.colChart=function(el,o){
 /* ---------- daily/irregular columns with optional stacking and overlaid lines ----------
    o.labels; o.bars={vals,name,pos:{name,color},neg:{name,color}} or o.stack=[{name,color,vals}];
    o.lines=[{name,color,vals,width}]; o.ticks=[candidate tick indices]; o.tickLabel(i); o.tipTitle(i); o.fmt(v) */
-IE.comboChart=function(el,o){
+IE.comboChart=function(el,o){const S=AXS(el);
   seriesCSV(el,o,(o.stack?o.stack.map(s=>({name:s.name,pts:vpts(s.vals)})):[{name:o.barName||o.totalName||'Value',pts:vpts(o.bars&&o.bars.vals)}]).concat((o.lines||[]).map(l=>({name:l.name,pts:vpts(l.vals)}))));
   const L=o.labels,n=L.length;el.textContent='';if(!n)return empty(el,o.empty);
-  const W=el.clientWidth||600,Ht=o.height||(W>640?440:340),m={t:14,r:12,b:34,l:50},F=o.fmt||(v=>IE.fmt(v,o.kind));
+  const W=el.clientWidth||600,Ht=o.height||(W>640?440:340),m={t:14,r:12,b:34*S,l:50},F=o.fmt||(v=>IE.fmt(v,o.kind));
   let lo=0,hi=0;
   if(o.stack){for(let i=0;i<n;i++){let p=0,q=0;o.stack.forEach(s=>{const v=s.vals[i];if(v>0)p+=v;else if(v<0)q+=v;});hi=Math.max(hi,p);lo=Math.min(lo,q);}}
   else o.bars.vals.forEach(v=>{if(v!=null){hi=Math.max(hi,v);lo=Math.min(lo,v);}});
   (o.lines||[]).forEach(l=>l.vals.forEach(v=>{if(v!=null){hi=Math.max(hi,v);lo=Math.min(lo,v);}}));
   const y=d3.scaleLinear().domain([lo,hi||1]).nice(6).range([Ht-m.b,m.t]),ticks=y.ticks(6);
-  const tf=o.tickFmt||IE.tickFmt(o.kind,Math.max(Math.abs(y.domain()[0]),Math.abs(y.domain()[1])));m.l=Math.max(40,d3.max(ticks,t=>tf(t).length)*8.6+10);
+  const tf=o.tickFmt||IE.tickFmt(o.kind,Math.max(Math.abs(y.domain()[0]),Math.abs(y.domain()[1])));m.l=Math.max(40,d3.max(ticks,t=>tf(t).length)*(S>1?9.6:8.6)*S+10);
   const x=d3.scaleBand().domain(d3.range(n)).range([m.l,W-m.r]).paddingInner(n>120?.15:.22),xc=i=>x(i)+x.bandwidth()/2,bw=Math.max(1,x.bandwidth());
   const svg=d3.select(el).append('svg').attr('width',W).attr('height',Ht).attr('role','img').attr('aria-label',o.label||'Chart');watermark(svg,o,false);
   yAxis(svg,y,ticks,tf,m,W);
@@ -289,9 +291,9 @@ IE.comboChart=function(el,o){
   svg.append('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y(0)).attr('y2',y(0)).attr('stroke','#fff').attr('stroke-width',1);
   (o.lines||[]).forEach(l=>{const pts=d3.range(n).filter(i=>l.vals[i]!=null);svg.append('path').attr('d',d3.line().x(i=>xc(i)).y(i=>y(l.vals[i]))(pts)).attr('fill','none').attr('stroke',l.color).attr('stroke-width',l.width||2.5).attr('stroke-linejoin','round');});
   // x ticks: choose from candidates so labels never collide
-  const cand=o.ticks||d3.range(n),lw=d3.max(cand,i=>String(o.tickLabel?o.tickLabel(i):L[i]).length)*8.4+14,fit=Math.max(1,Math.floor((W-m.l-m.r)/lw));
+  const cand=o.ticks||d3.range(n),lw=d3.max(cand,i=>String(o.tickLabel?o.tickLabel(i):L[i]).length)*8.4*S+14,fit=Math.max(1,Math.floor((W-m.l-m.r)/lw));
   const step=Math.ceil(cand.length/fit),xa=svg.append('g').attr('class','axis');
-  cand.filter((c,k)=>k%step===0).forEach(i=>xa.append('text').attr('x',xc(i)).attr('y',Ht-m.b+22).attr('text-anchor','middle').text(o.tickLabel?o.tickLabel(i):L[i]));
+  cand.filter((c,k)=>k%step===0).forEach(i=>xa.append('text').attr('x',xc(i)).attr('y',Ht-m.b+22*S).attr('text-anchor','middle').text(o.tickLabel?o.tickLabel(i):L[i]));
   edgeFix(xa,W);
   const hl=svg.append('rect').attr('y',m.t).attr('height',Ht-m.t-m.b).attr('width',Math.max(2,x.step())).attr('fill','#fff').attr('opacity',.18).style('display','none');
   const ov=svg.append('rect').attr('x',m.l).attr('y',m.t).attr('width',Math.max(0,W-m.l-m.r)).attr('height',Ht-m.t-m.b).attr('fill','transparent');
@@ -304,14 +306,14 @@ IE.comboChart=function(el,o){
 };
 
 /* ---------- stacked columns over time ---------- */
-IE.stackChart=function(el,o){
+IE.stackChart=function(el,o){const S=AXS(el);
   seriesCSV(el,o,o.keys.map(k=>({name:k.name,pts:vpts(k.vals)})).concat(o.line?[{name:o.line.name||o.totalName||'Total',pts:vpts(o.line.vals)}]:[]));
   const L=o.labels;el.textContent='';const yrs=d3.range(L.length).filter(i=>o.keys.some(k=>k.vals[i]!=null));if(!yrs.length)return empty(el,o.empty);
-  const a=yrs[0],b=yrs[yrs.length-1],W=el.clientWidth||600,Ht=o.height||(W>640?380:320),m={t:bandTop(o),r:8,b:34,l:50};
+  const a=yrs[0],b=yrs[yrs.length-1],W=el.clientWidth||600,Ht=o.height||(W>640?380:320),m={t:bandTop(o),r:8,b:34*S,l:50};
   const rows=d3.range(a,b+1).map(i=>{const r={i};o.keys.forEach((k,j)=>r[j]=k.vals[i]==null?0:k.vals[i]);return r;});
   const stk=d3.stack().keys(d3.range(o.keys.length)).offset(d3.stackOffsetDiverging)(rows);
   const lv=o.line?d3.range(a,b+1).map(i=>o.line.vals[i]).filter(v=>v!=null):[];const y=d3.scaleLinear().domain([Math.min(0,d3.min(stk,s=>d3.min(s,d=>d[0])),d3.min(lv)??0),Math.max(d3.max(stk,s=>d3.max(s,d=>d[1]))||1,d3.max(lv)??0)]).nice(5).range([Ht-m.b,m.t]);if(o.max!=null&&y.domain()[1]>o.max)y.domain([y.domain()[0],o.max]);
-  const ticks=y.ticks(5),tf=IE.tickFmt(o.kind,y.domain()[1],ticks.length>1?ticks[1]-ticks[0]:null);m.l=Math.max(44,d3.max(ticks,t=>tf(t).length)*8.6+10);
+  const ticks=y.ticks(5),tf=IE.tickFmt(o.kind,y.domain()[1],ticks.length>1?ticks[1]-ticks[0]:null);m.l=Math.max(44,d3.max(ticks,t=>tf(t).length)*(S>1?9.6:8.6)*S+10);
   const x=d3.scaleBand().domain(d3.range(a,b+1)).range([m.l,W-m.r]).paddingInner(.14),xc=i=>x(i)+x.bandwidth()/2;
   const svg=d3.select(el).append('svg').attr('width',W).attr('height',Ht).attr('role','img').attr('aria-label',o.label||'Stacked columns');watermark(svg,o,false);
   yAxis(svg,y,ticks,tf,m,W);bands(svg.append('g'),xc,m.t,Ht-m.b,o.bands,x.step(),a,b);
@@ -319,7 +321,7 @@ IE.stackChart=function(el,o){
   if(o.line){const lp=d3.range(a,b+1).filter(i=>o.line.vals[i]!=null).map(i=>[xc(i),y(o.line.vals[i])]);
     svg.append('path').attr('d',d3.line()(lp)).attr('fill','none').attr('stroke',o.line.color||'#fff').attr('stroke-width',2.5).attr('stroke-linejoin','round');
     if(lp.length<=40)lp.forEach(q=>svg.append('circle').attr('cx',q[0]).attr('cy',q[1]).attr('r',3.5).attr('fill',o.line.color||'#fff').attr('stroke','#000').attr('stroke-width',1.5));}
-  const xa=svg.append('g').attr('class','axis');IE.xTicks(L,a,b,W-m.l-m.r,o.align,o.minStep,o.steps).forEach(i=>xa.append('text').attr('x',xc(i)).attr('y',Ht-m.b+22).attr('text-anchor','middle').text(o.tickLabel?o.tickLabel(i):L[i]));
+  const xa=svg.append('g').attr('class','axis');IE.xTicks(L,a,b,(W-m.l-m.r)/S,o.align,o.minStep,o.steps).forEach(i=>xa.append('text').attr('x',xc(i)).attr('y',Ht-m.b+22*S).attr('text-anchor','middle').text(o.tickLabel?o.tickLabel(i):L[i]));
   edgeFix(xa,W);
   const hl=svg.append('rect').attr('y',m.t).attr('height',Ht-m.t-m.b).attr('width',x.step()).attr('fill','#fff').attr('opacity',.1).style('display','none');
   const ov=svg.append('rect').attr('x',m.l).attr('y',m.t).attr('width',Math.max(0,W-m.l-m.r)).attr('height',Ht-m.t-m.b).attr('fill','transparent');
@@ -353,12 +355,12 @@ IE.rankBars=function(el,o){
 
 /* ---------- dumbbell: two values per row (e.g. old survey vs new), joined by a line, with the gap at the right.
    o: {rows:[{name, sub, a, b, gap, extra}], A:{name,color} (drawn as a ring), B:{name,color} (a filled dot), fmt(v), gapFmt(v), max, unit, label} ---------- */
-IE.dumbbell=function(el,o){
+IE.dumbbell=function(el,o){const S=AXS(el);
   const rows=o.rows.filter(r=>r.a!=null&&r.b!=null);
   csvOf(el,['Group','Detail',o.A.name,o.B.name,o.gapName||'Difference'],rows.map(r=>[r.name,r.sub||'',cnum(r.a),cnum(r.b),r.noGap?null:cnum(r.gap!=null?r.gap:r.b-r.a)]));
   el.textContent='';if(!rows.length)return empty(el,o.empty);
   const F=o.fmt||(v=>IE.fmt(v,o.kind||'pct')),G=o.gapFmt||(v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1)+' pp');
-  const W=el.clientWidth||600,narrow=W<560,lw=narrow?0:Math.min(250,W*.3),gw=narrow?0:110,top=8,axh=34;
+  const W=el.clientWidth||600,narrow=W<560,lw=narrow?0:Math.min(250,W*.3),gw=narrow?0:110,top=8,axh=34*S;
   /* long sub-labels wrap onto extra lines; each row grows to fit its own lines */
   const wrap=(t,px,fs)=>{if(!t)return [];const n=Math.max(8,Math.floor(px/(fs*.53))),out=[];let cur='';t.split(' ').forEach(w=>{if(cur&&(cur+' '+w).length>n){out.push(cur);cur=w;}else cur=cur?cur+' '+w:w;});if(cur)out.push(cur);return out;};
   const L=rows.map(r=>{const sub=wrap(r.sub,narrow?W-4:lw-8,14);return {sub,rh:narrow?92+sub.length*18-(sub.length?0:0):Math.max(70,46+sub.length*18)};});
@@ -367,7 +369,7 @@ IE.dumbbell=function(el,o){
   const mx=o.max||d3.max(rows,r=>Math.max(r.a,r.b))*1.08,x=d3.scaleLinear().domain([0,mx]);if(!o.max)x.nice(4);x.range([lw+(narrow?48:70),W-gw-(narrow?48:62)]);
   const svg=d3.select(el).append('svg').attr('width',W).attr('height',Ht).attr('role','img').attr('aria-label',o.label||'Dumbbell chart');watermark(svg,o,false);
   const g=svg.append('g').attr('class','gridl');x.ticks(4).forEach(t=>g.append('line').attr('x1',x(t)).attr('x2',x(t)).attr('y1',top).attr('y2',Ht-axh+4));
-  const ax=svg.append('g').attr('class','axis');x.ticks(4).forEach(t=>ax.append('text').attr('x',x(t)).attr('y',Ht-axh+26).attr('text-anchor','middle').text(IE.tickFmt(o.kind||'pct',mx,25)(t)));
+  const ax=svg.append('g').attr('class','axis');x.ticks(4).forEach(t=>ax.append('text').attr('x',x(t)).attr('y',Ht-axh+26*S).attr('text-anchor','middle').text(IE.tickFmt(o.kind||'pct',mx,25)(t)));edgeFix(ax,W);
   if(!narrow)svg.append('text').attr('x',W-4).attr('y',top+14).attr('text-anchor','end').attr('font-size',13).style('fill','rgba(255,255,255,.72)').text(o.gapName||'Difference');
   rows.forEach((r,i)=>{const y0=ys[i],rh=L[i].rh,sub=L[i].sub,row=svg.append('g'),dim='rgba(255,255,255,.72)';
     const cy=narrow?y0+rh-30:y0+(46+sub.length*18)/2+(sub.length?-6:4)+ (rh-(46+sub.length*18))/2;
@@ -392,11 +394,11 @@ IE.dumbbell=function(el,o){
 
 /* ---------- dots: one value per row on a shared axis, with an optional range bar and vertical reference lines (e.g. forecasts against the last actual).
    o: {rows:[{name, sub, v, lo, hi, color, hl, extra}], refs:[{v,label}], min, max, fmt(v), kind, unit, vname, label} ---------- */
-IE.dots=function(el,o){
+IE.dots=function(el,o){const S=AXS(el);
   const rows=o.rows.filter(r=>r.v!=null&&isFinite(r.v)),F=o.fmt||(v=>IE.fmt(v,o.kind||'pct')),refs=o.refs||[];
   csvOf(el,['Name','Detail',(o.vname||'Value')+(o.unit?' ('+o.unit+')':''),'Range low','Range high'],rows.map(r=>[r.name,r.sub||'',cnum(r.v),cnum(r.lo),cnum(r.hi)]));
   el.textContent='';if(!rows.length)return empty(el,o.empty);
-  const W=el.clientWidth||600,narrow=W<560,lw=narrow?0:Math.min(260,W*.32),top=narrow?44:40,axh=34;
+  const W=el.clientWidth||600,narrow=W<560,lw=narrow?0:Math.min(260,W*.32),top=narrow?44:40,axh=34*S;
   const wrap=(t,px,fs)=>{if(!t)return [];const n=Math.max(8,Math.floor(px/(fs*.53))),out=[];let cur='';t.split(' ').forEach(w=>{if(cur&&(cur+' '+w).length>n){out.push(cur);cur=w;}else cur=cur?cur+' '+w:w;});if(cur)out.push(cur);return out;};
   const L=rows.map(r=>{const sub=wrap(r.sub,narrow?W-4:lw-8,14);return {sub,rh:narrow?70+sub.length*18+(r.hi!=null?22:0):Math.max(62,40+sub.length*18)};});
   const ys=[];let acc=top;L.forEach(l=>{ys.push(acc);acc+=l.rh;});const Ht=acc+axh;
@@ -404,8 +406,8 @@ IE.dots=function(el,o){
   const x=d3.scaleLinear().domain([o.min!=null?o.min:d3.min(vals),o.max!=null?o.max:d3.max(vals)]).range([lw+(narrow?16:24),W-(narrow?56:70)]);
   const svg=d3.select(el).append('svg').attr('width',W).attr('height',Ht).attr('role','img').attr('aria-label',o.label||'Dot chart');watermark(svg,o,false);
   svg.append('style').text('.dots-t{paint-order:stroke;stroke:#111;stroke-width:5px;stroke-linejoin:round}');
-  const tk=x.ticks(narrow?4:6),g=svg.append('g').attr('class','gridl');tk.forEach(t=>g.append('line').attr('x1',x(t)).attr('x2',x(t)).attr('y1',top-6).attr('y2',Ht-axh+4));
-  const ax=svg.append('g').attr('class','axis');tk.forEach(t=>ax.append('text').attr('x',x(t)).attr('y',Ht-axh+26).attr('text-anchor','middle').text(F(t)));
+  const tk=x.ticks(narrow?(S>1?3:4):6),g=svg.append('g').attr('class','gridl');tk.forEach(t=>g.append('line').attr('x1',x(t)).attr('x2',x(t)).attr('y1',top-6).attr('y2',Ht-axh+4));
+  const ax=svg.append('g').attr('class','axis');tk.forEach(t=>ax.append('text').attr('x',x(t)).attr('y',Ht-axh+26*S).attr('text-anchor','middle').text(F(t)));edgeFix(ax,W);
   /* reference lines run the full height, labelled at the top; the label sits on whichever side has room */
   refs.forEach(r=>{const xr=x(r.v),lab=r.label+' '+F(r.v),right=xr+10+lab.length*(narrow?7.6:8.2)<W;svg.append('line').attr('x1',xr).attr('x2',xr).attr('y1',top-14).attr('y2',Ht-axh+4).attr('stroke','#fff').attr('stroke-width',2).attr('stroke-dasharray','6 5');
     svg.append('text').attr('x',right?xr+6:xr-6).attr('y',top-20).attr('text-anchor',right?'start':'end').attr('font-size',narrow?14:15).attr('font-weight',600).text(lab);});
@@ -447,7 +449,7 @@ IE.scaleLegend=function(c,kind,noData){const d=h('div',{class:'legend'});const F
   c.cols.forEach((col,i)=>d.appendChild(h('span',{html:IE.sw(col)+esc(L[i])})));d.appendChild(h('span',{html:'<i class="sw" style="background:#161616;border:1px solid #555"></i>'+esc(noData||'no data')}));return d;};
 
 /* ---------- scatter (bubbles sized by o.pts[].size, labelled by .label) ---------- */
-IE.scatterChart=function(el,o){
+IE.scatterChart=function(el,o){const S=AXS(el);
   csvOf(el,['Name',o.xTitle||o.xname||'x',o.yTitle||o.yname||'y'],(o.pts||[]).filter(p=>p.x!=null&&p.y!=null&&isFinite(p.x)&&isFinite(p.y)).map(p=>[p.full||p.name||p.label||'',cnum(p.x),cnum(p.y)]));
   el.textContent='';const pts=o.pts.filter(p=>p.x!=null&&p.y!=null&&isFinite(p.x)&&isFinite(p.y));if(pts.length<2)return empty(el,o.empty);
   const W=el.clientWidth||700,Ht=o.height||Math.min(640,Math.max(380,W*.62)),m={t:20,r:26,b:56,l:70},col=o.color||IE.PAL[0];
@@ -459,7 +461,7 @@ IE.scatterChart=function(el,o){
   const svg=d3.select(el).append('svg').attr('width',W).attr('height',Ht).attr('role','img').attr('aria-label',o.label||'Scatter chart');watermark(svg,o,false);
   const gg=svg.append('g').attr('class','gridl'),ax=svg.append('g').attr('class','axis');
   yt.forEach(t=>{gg.append('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y(t)).attr('y2',y(t));ax.append('text').attr('x',m.l-8).attr('y',y(t)+5).attr('text-anchor','end').text(fy(t));});
-  x.ticks(W>640?7:4).forEach(t=>{gg.append('line').attr('y1',m.t).attr('y2',Ht-m.b).attr('x1',x(t)).attr('x2',x(t));ax.append('text').attr('x',x(t)).attr('y',Ht-m.b+22).attr('text-anchor','middle').text(fx(t));});
+  x.ticks(W>640?7:4).forEach(t=>{gg.append('line').attr('y1',m.t).attr('y2',Ht-m.b).attr('x1',x(t)).attr('x2',x(t));ax.append('text').attr('x',x(t)).attr('y',Ht-m.b+22*S).attr('text-anchor','middle').text(fx(t));});
   edgeFix(ax,W);
   if(x.domain()[0]<0&&x.domain()[1]>0)svg.append('line').attr('stroke','#888').attr('x1',x(0)).attr('x2',x(0)).attr('y1',m.t).attr('y2',Ht-m.b);
   if(y.domain()[0]<0&&y.domain()[1]>0)svg.append('line').attr('stroke','#888').attr('y1',y(0)).attr('y2',y(0)).attr('x1',m.l).attr('x2',W-m.r);

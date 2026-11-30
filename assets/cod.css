@@ -15,7 +15,8 @@
 .cod-int .plot{border:1px solid #262626;border-radius:12px;background:#0e0e0e;padding:14px 12px 8px}
 .cod-int svg{display:block;max-width:100%;overflow:visible}
 .cod-int svg text{fill:#fff;font-family:"IBM Plex Sans",system-ui,sans-serif}
-.cod-int .axis text{font-size:14px;fill:rgba(255,255,255,.78)}
+.cod-int{--axs:1.5}/* axis and tick labels 50% larger than on the dashboards; ie.js scales chart margins to match */
+.cod-int .axis text{font-size:calc(14px * var(--axs,1));fill:rgba(255,255,255,.85)}
 .cod-int .gridl line{stroke:#232323}
 .cod-int .empty{color:rgba(255,255,255,.72);padding:30px 0}
 .sw{width:14px;height:14px;border-radius:3px;display:inline-block;flex:none}

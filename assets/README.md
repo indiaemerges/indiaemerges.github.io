@@ -81,3 +81,5 @@ The tooltip (`IE.tip`) hides by itself on phones when the reader scrolls, taps e
 `IE.PAL` holds the category colours in a fixed order: cyan, yellow, pink, violet, green, white, orange, grey. Give each category the same colour every time it appears, and use white for totals and all-India lines.
 
 Chart of the day type `bars`: grouped bars from a CSV (`series: [[column, name, color]]`), with `group` naming a column whose runs (e.g. financial years) get a second axis line and dividers. `IE.barChart` takes the same as `groups` (one label per bar).
+
+Axis text scale: set the CSS variable `--axs` on a container (the chart of the day uses 1.5) to enlarge axis and tick labels; the line, bar, column, combo, stack, dumbbell, dot and scatter charts scale their margins and tick spacing to match. Dashboards leave it unset (1).
