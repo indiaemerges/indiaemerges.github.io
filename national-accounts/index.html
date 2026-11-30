@@ -38,6 +38,11 @@ let D;
 let SD;
 try{[D,SD]=await Promise.all(['data/nas.json','data/states.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.json();})));}
 catch(e){main.innerHTML='<p class="empty">The data file did not load. Reload the page to try again.</p>';return;}
+/* half years (H1 April to September, H2 October to March): sums of the two published quarters, only where both are published */
+D.h={};for(const b of Object.keys(D.q)){const Q=D.q[b],ix={};Q.periods.forEach((p,i)=>ix[p]=i);const H=[];
+  Q.periods.forEach(p=>{const fy=p.slice(0,7),q=+p.slice(9);if(q===2&&ix[fy+' Q1']!=null)H.push([fy+' H1',ix[fy+' Q1'],ix[p]]);if(q===4&&ix[fy+' Q3']!=null)H.push([fy+' H2',ix[fy+' Q3'],ix[p]]);});
+  const items={};for(const [id,arr] of Object.entries(Q.items))items[id]=arr.map(a=>H.map(([,i,j])=>a[i]!=null&&a[j]!=null?a[i]+a[j]:null));
+  D.h[b]={periods:H.map(x=>x[0]),items};}
 
 /* ================= catalogue ================= */
 const SECT=[['agri','Agriculture, forestry and fishing','Agriculture, fishing','#8FE39A'],['mining','Mining and quarrying','Mining','#A99AF5'],['mfg','Manufacturing','Manufacturing','#6FD3EA'],
@@ -60,15 +65,16 @@ SECT.forEach(([k,n])=>{NAME['gcf.'+k]='Capital formation in '+n.charAt(0).toLowe
 /* ================= periods and values ================= */
 const BASES={b22:{name:'2022-23 base (current series)',short:'2022-23 base'},b11:{name:'2011-12 base, back to 1950-51',short:'2011-12 base'}};
 const QM=[['April','June',0],['July','September',0],['October','December',0],['January','March',1]];
-const isQ=p=>p.length>7;
+const isH=p=>/H[12]$/.test(p),isQ=p=>p.length>7&&!isH(p),isSub=p=>p.length>7;
 const qLab=p=>p.slice(8)+' '+p.slice(0,7);
 const qLong=p=>{const q=+p.slice(9)-1,y=+p.slice(0,4)+QM[q][2];return QM[q][0]+' to '+QM[q][1]+' '+y+' ('+qLab(p)+')';};
-const pLab=p=>isQ(p)?qLab(p):p,pLong=p=>isQ(p)?qLong(p):p;
+const hLong=p=>{const y=+p.slice(0,4);return (p.endsWith('H1')?'April to September '+y:'October '+y+' to March '+(y+1))+' ('+qLab(p)+')';};
+const pLab=p=>isSub(p)?qLab(p):p,pLong=p=>isH(p)?hLong(p):isQ(p)?qLong(p):p;
 const fyLong=p=>p+' (April '+p.slice(0,4)+' to March '+(+p.slice(0,4)+1)+')';
-const alignOf=P=>i=>isQ(P[i])?+P[i].slice(0,4)*4+(+P[i].slice(9)-1):+P[i].slice(0,4);
+const alignOf=P=>i=>isH(P[i])?+P[i].slice(0,4)*2+(+P[i].slice(9)-1):isQ(P[i])?+P[i].slice(0,4)*4+(+P[i].slice(9)-1):+P[i].slice(0,4);
 function per(fr,b){return D[fr][b].periods;}
 const IDX={};function pidx(fr,b){const k=fr+b;if(!IDX[k]){IDX[k]={};per(fr,b).forEach((p,i)=>IDX[k][p]=i);}return IDX[k];}
-function prevI(fr,b,i){const P=per(fr,b),p=P[i];const q=isQ(p)?(+p.slice(0,4)-1)+'-'+String((+p.slice(0,4))%100).padStart(2,'0')+p.slice(7):(+p.slice(0,4)-1)+'-'+String((+p.slice(0,4))%100).padStart(2,'0');const j=pidx(fr,b)[q];return j==null?-1:j;}
+function prevI(fr,b,i){const P=per(fr,b),p=P[i];const q=isSub(p)?(+p.slice(0,4)-1)+'-'+String((+p.slice(0,4))%100).padStart(2,'0')+p.slice(7):(+p.slice(0,4)-1)+'-'+String((+p.slice(0,4))%100).padStart(2,'0');const j=pidx(fr,b)[q];return j==null?-1:j;}
 function L(fr,b,id,c){const it=D[fr][b].items[id];return it?it[c]:null;}
 function lv(fr,b,id,c,i){const a=L(fr,b,id,c);return a&&i>=0&&a[i]!=null?a[i]:null;}
 const has=(fr,b,id)=>!!D[fr][b].items[id];
@@ -112,7 +118,7 @@ const LQ=D.meta.latest.b22_q,LA=D.meta.latest.b22_a;
 const DEF0={g:{base:'b22',freq:'q',a:null,b:null},s:{base:'b22',freq:'q',meas:'g',sel:['gva','gva.agri','gva.mfg','gva.cons','gva.fin'],a:null,b:null},
   d:{base:'b22',freq:'q',meas:'cg',a:null,b:null},v:{base:'b11',a:null,b:null},x:{base:'b22',freq:'q',meas:'g',sel:['gdp','pfce','gfcf'],a:null,b:null},r:{base:'b11',meas:'g',yi:null,state:'Maharashtra'}};
 const SAVED=IE.store.get('ie-nas1',{});const st={};Object.keys(DEF0).forEach(k=>st[k]=Object.assign({},DEF0[k],SAVED[k]||{}));
-Object.values(st).forEach(s=>{if(!BASES[s.base])s.base='b22';if(s.freq&&!['a','q'].includes(s.freq))s.freq='q';});
+Object.values(st).forEach(s=>{if(!BASES[s.base])s.base='b22';if(s.freq&&!['a','q','h'].includes(s.freq))s.freq='q';});
 const save=()=>IE.store.set('ie-nas1',st);
 document.getElementById('asof').textContent='Quarterly GDP to '+qLong(LQ)+' · Annual estimates to '+LA+' · Updated '+D.meta.fetched.slice(0,10);
 
@@ -126,15 +132,15 @@ const later=[];const queue=f=>later.push(f);const flush=()=>{while(later.length)
 function card(title,full){const c=h('div',{class:'card'+(full?' full':'')});c.appendChild(h('h3',{text:title}));return c;}
 const NB=(n,s)=>s;
 const foot=(c,t)=>c.appendChild(h('p',{class:'note',text:t}));
-function axisOpts(P,a,b){const q=isQ(P[a]||P[0]),n=b-a;return {align:alignOf(P),steps:q?null:IE.YEAR_STEPS,minStep:q&&n>14?4:1,tickLabel:q?(i=>n>14?P[i].slice(0,7):qLab(P[i])):null,tipTitle:i=>pLong(P[i])};}
+function axisOpts(P,a,b){const q=isSub(P[a]||P[0]),hh=isH(P[a]||P[0]),n=b-a;return {align:alignOf(P),steps:q?null:IE.YEAR_STEPS,minStep:q&&n>14?(hh?2:4):1,tickLabel:q?(i=>n>14?P[i].slice(0,7):qLab(P[i])):null,tipTitle:i=>pLong(P[i])};}
 // shared bar controls: base, frequency, period range
 function baseCtl(s,onlyAnnual){
   bar.appendChild(IE.ctl('Series',IE.sel(Object.keys(BASES).map(k=>[k,BASES[k].name]),s.base,v=>{s.base=v;s.a=s.b=null;save();render();})));
-  if(!onlyAnnual)bar.appendChild(IE.ctl('Frequency',IE.sel([['q','Quarterly'],['a','Financial year']],s.freq,v=>{s.freq=v;s.a=s.b=null;save();render();})));
+  if(!onlyAnnual)bar.appendChild(IE.ctl('Frequency',IE.sel([['q','Quarterly'],['h','Half year'],['a','Financial year']],s.freq,v=>{s.freq=v;s.a=s.b=null;save();render();})));
 }
 function rangeCtl(s,P,defLen){if(s.a==null||s.b==null||s.b>=P.length||s.a>=s.b){s.b=P.length-1;s.a=defLen?Math.max(0,P.length-defLen):0;}
   bar.appendChild(IE.rangeCtl(P.map(pLab),s.a,s.b,(a,b)=>{s.a=a;s.b=b;save();draw();},'Period shown'));}
-const fqName=fr=>fr==='q'?'quarter':'year';
+const fqName=fr=>fr==='q'?'quarter':fr==='h'?'half year':'year';
 function numbers(head,rows,kind){main.appendChild(h('h3',{text:'The numbers',style:'margin-top:24px'}));
   main.appendChild(h('div',{class:'row'},[IE.copyBtn(()=>IE.toCSV(head,rows))]));
   main.appendChild(IE.table(head,rows.map(r=>[r[0]].concat(r.slice(1).map(v=>v==null?'':kind==='cr'?IE.IN(Math.round(v)):kind==='idx'?v.toFixed(1):(kind==='pp'?(v>0?'+':'')+v.toFixed(2):v.toFixed(1)))))));}
@@ -176,13 +182,13 @@ function vOverview(){
 }
 
 /* ================= Growth ================= */
-function barGrowth(){baseCtl(st.g);rangeCtl(st.g,per(st.g.freq,st.g.base),st.g.freq==='q'?(st.g.base==='b11'?24:20):(st.g.base==='b11'?0:0));}
+function barGrowth(){baseCtl(st.g);rangeCtl(st.g,per(st.g.freq,st.g.base),st.g.freq==='q'?(st.g.base==='b11'?24:20):st.g.freq==='h'?(st.g.base==='b11'?12:10):(st.g.base==='b11'?0:0));}
 function vGrowth(){
   const s=st.g,fr=s.freq,b=s.base,P=per(fr,b),ax=axisOpts(P,s.a,s.b),rng=i=>i>=s.a&&i<=s.b;
   const c=card('GDP growth: real, nominal and prices (% change on a year earlier)',true),lg=h('div'),bb=h('div');c.appendChild(lg);c.appendChild(bb);main.appendChild(c);
   const S=[['g','Real GDP growth','#6FD3EA','Real growth'],['gn','Nominal GDP growth','#F3E67C','Nominal growth'],['infl','GDP deflator inflation','#F590C6','Deflator inflation']].map(([m,n,col,sh])=>({name:n,short:sh,color:col,bold:m==='g',pts:P.map((p,i)=>[i,rng(i)?val(fr,b,'gdp',m,i):null])}));
   IE.growthChart(bb,Object.assign({labels:P.map(pLab),series:S,kind:'pct',unit:'% change on the same '+fqName(fr)+' a year earlier',label:'GDP growth'},ax));
-  foot(c,BASES[b].name+'. Nominal growth is real growth plus the change in prices, measured by the GDP deflator (current-price GDP divided by constant-price GDP). '+(fr==='q'?'Quarterly growth compares a quarter with the same quarter a year earlier.':''));
+  foot(c,BASES[b].name+'. Nominal growth is real growth plus the change in prices, measured by the GDP deflator (current-price GDP divided by constant-price GDP). '+(fr==='q'?'Quarterly growth compares a quarter with the same quarter a year earlier.':fr==='h'?'Half years are the sum of the two published quarters (H1 April to September, H2 October to March), compared with the same half a year earlier.':''));
   const g=h('div',{class:'grid g2',style:'margin-top:18px'});main.appendChild(g);
   { const cc=card('GDP, current and constant prices (₹ crore)'),l2=h('div'),b2=h('div');cc.appendChild(l2);cc.appendChild(b2);g.appendChild(cc);
     const S2=[['cur','At current prices','#F3E67C'],['con','At constant '+(b==='b22'?'2022-23':'2011-12')+' prices','#6FD3EA']].map(([m,n,col])=>({name:n,color:col,pts:P.map((p,i)=>[i,rng(i)?val(fr,b,'gdp',m,i):null])}));
@@ -191,7 +197,7 @@ function vGrowth(){
   { const cc=card('GDP, GVA and national income: real growth (% change on a year earlier)'),l2=h('div'),b2=h('div');cc.appendChild(l2);cc.appendChild(b2);g.appendChild(cc);
     const S2=[['gdp','GDP','#6FD3EA'],['gva','GVA','#F3E67C'],['gni','Gross national income','#8FE39A'],['ndp','Net domestic product','#A99AF5']].filter(x=>has(fr,b,x[0])).map(([id,n,col])=>({name:n,color:col,pts:P.map((p,i)=>[i,rng(i)?val(fr,b,id,'g',i):null])}));
     queue(()=>IE.growthChart(b2,Object.assign({labels:P.map(pLab),series:S2,kind:'pct',unit:'% change on a year earlier, constant prices',label:'GDP, GVA, GNI growth'},ax)));
-    foot(cc,'GDP is GVA plus taxes on products minus subsidies. GNI adds net income earned abroad; NDP subtracts depreciation. '+(fr==='q'?'MoSPI publishes GNI and NDP only for financial years.':'')); }
+    foot(cc,'GDP is GVA plus taxes on products minus subsidies. GNI adds net income earned abroad; NDP subtracts depreciation. '+(fr!=='a'?'MoSPI publishes GNI and NDP only for financial years.':'')); }
   flush();
   const yrs=d3.range(s.a,s.b+1),ids=['gdp','gva','ntp','gni','ndp'].filter(id=>has(fr,b,id));
   const rows=[];ids.forEach(id=>{rows.push([NAME[id]+', ₹ crore, current prices'].concat(yrs.map(i=>val(fr,b,id,'cur',i))));rows.push([NAME[id]+', ₹ crore, constant prices'].concat(yrs.map(i=>val(fr,b,id,'con',i))));rows.push([NAME[id]+', real growth %'].concat(yrs.map(i=>{const v=val(fr,b,id,'g',i);return v==null?null:+v.toFixed(2);})));});
@@ -203,7 +209,7 @@ function vGrowth(){
 /* ================= Sectors ================= */
 const SMEAS=[['pgva','Share of GVA'],['g','Real growth on a year earlier'],['cgva','Contribution to real GVA growth'],['cur','Level, current prices'],['con','Level, constant prices'],['infl','Price change (deflator)']];
 function barSect(){baseCtl(st.s);bar.appendChild(IE.ctl('Measure',IE.sel(SMEAS,st.s.meas,v=>{st.s.meas=v;save();draw();})));
-  rangeCtl(st.s,per(st.s.freq,st.s.base),st.s.freq==='q'?20:(st.s.base==='b11'?0:0));}
+  rangeCtl(st.s,per(st.s.freq,st.s.base),st.s.freq==='q'?20:st.s.freq==='h'?10:(st.s.base==='b11'?0:0));}
 function subIds(fr,b){return Object.keys(D[fr][b].items).filter(id=>/^gva\.[a-z-]+(\.[a-z-]+)?$/.test(id)&&!SECT.some(x=>'gva.'+x[0]===id));}
 const scol={};function sCol(id){if(id==='gva')return '#FFFFFF';if(COLOR[id])return COLOR[id];const used=new Set(st.s.sel.map(x=>scol[x]).filter(Boolean));if(!scol[id]){scol[id]=['#F7A873','#8E949A','#B7E07A','#E0A2F0'].find(c=>!used.has(c))||'#8E949A';}return scol[id];}
 function vSect(){
@@ -217,7 +223,7 @@ function vSect(){
     IE.stackChart(bb,Object.assign({labels:P.map(pLab),keys,kind,unit,line,totalName:m==='pgva'?'Total':m==='cgva'?'Sum of contributions':'Total GVA',noTotal:m==='pgva',max:m==='pgva'?100:null,label:'GVA by sector'},ax));
     foot(c,BASES[b].name+'. Eight broad sectors as MoSPI publishes them. '+(m==='pgva'?'Shares are of the sum of the eight sectors. ':'')+(m==='cgva'?'Each sector’s change on a year earlier as a share of total real GVA a year earlier; the white line is total real GVA growth. ':'')+(b==='b11'?'Before 2004-05 the back-series sectors do not add up exactly to MoSPI’s published GVA total, because MoSPI linked each sector to the 2011-12 base separately; see Sources and methods.':''));
   }else{
-    const opts=[{group:'Total',items:[['gva','Total GVA']]},{group:'Broad sectors',items:SECT.map(x=>['gva.'+x[0],x[1]])},{group:'Detailed industries'+(fr==='q'?' (annual only)':''),items:subIds(fr,b).map(id=>[id,nameOf(id)])}].map(g=>({group:g.group,items:g.items.filter(x=>!s.sel.includes(x[0])&&has(fr,b,x[0]))})).filter(g=>g.items.length);
+    const opts=[{group:'Total',items:[['gva','Total GVA']]},{group:'Broad sectors',items:SECT.map(x=>['gva.'+x[0],x[1]])},{group:'Detailed industries'+(fr!=='a'?' (annual only)':''),items:subIds(fr,b).map(id=>[id,nameOf(id)])}].map(g=>({group:g.group,items:g.items.filter(x=>!s.sel.includes(x[0])&&has(fr,b,x[0]))})).filter(g=>g.items.length);
     Object.keys(scol).forEach(k=>{if(!s.sel.includes(k))delete scol[k];});
     main.appendChild(h('div',{class:'row'},[IE.chips(s.sel.map(id=>({key:id,name:id==='gva'?'Total GVA':nameOf(id)})),k=>{s.sel=s.sel.filter(x=>x!==k);save();draw();},opts,v=>{s.sel.push(v);save();draw();},8,it=>sCol(it.key))]));
     const c=card(MEAS[m].name+' by sector ('+unit+')',true),lg=h('div'),bb=h('div');c.appendChild(lg);c.appendChild(bb);main.appendChild(c);
@@ -245,7 +251,7 @@ function vSect(){
 /* ================= Demand ================= */
 const DMEAS=[['cg','Contribution to real GDP growth'],['pgdp','Share of GDP'],['g','Real growth on a year earlier'],['cur','Level, current prices'],['con','Level, constant prices'],['infl','Price change (deflator)']];
 function barDem(){baseCtl(st.d);bar.appendChild(IE.ctl('Measure',IE.sel(DMEAS,st.d.meas,v=>{st.d.meas=v;save();draw();})));
-  rangeCtl(st.d,per(st.d.freq,st.d.base),st.d.freq==='q'?20:(st.d.base==='b11'?30:0));}
+  rangeCtl(st.d,per(st.d.freq,st.d.base),st.d.freq==='q'?20:st.d.freq==='h'?10:(st.d.base==='b11'?30:0));}
 function vDem(){
   const s=st.d,fr=s.freq,b=s.base,m=s.meas,P=per(fr,b),ax=axisOpts(P,s.a,s.b),rng=i=>i>=s.a&&i<=s.b,kind=MEAS[m].kind,unit=munit(m,b);
   if(m==='cg'||m==='pgdp'){
@@ -319,7 +325,7 @@ function vSave(){
 
 /* ================= All series ================= */
 const XMEAS=[['g','Real growth on a year earlier'],['gn','Nominal growth on a year earlier'],['pgdp','Share of GDP'],['cur','Level, current prices'],['con','Level, constant prices'],['defl','Implicit price deflator'],['infl','Deflator inflation']];
-function barX(){baseCtl(st.x);bar.appendChild(IE.ctl('Measure',IE.sel(XMEAS,st.x.meas,v=>{st.x.meas=v;save();draw();})));rangeCtl(st.x,per(st.x.freq,st.x.base),st.x.freq==='q'?20:0);}
+function barX(){baseCtl(st.x);bar.appendChild(IE.ctl('Measure',IE.sel(XMEAS,st.x.meas,v=>{st.x.meas=v;save();draw();})));rangeCtl(st.x,per(st.x.freq,st.x.base),st.x.freq==='q'?20:st.x.freq==='h'?10:0);}
 function groupsOf(fr,b){const ids=Object.keys(D[fr][b].items);const G=[
   ['Headline',['gdp','gva','ntp','tp','sub','ndp','cfc','gni','pin','gndi','oct']],['Spending (demand)',DEM.map(x=>x[0])],['Sectors (GVA)',SECT.map(x=>'gva.'+x[0])],
   ['Detailed industries (GVA)',ids.filter(id=>/^gva\.[a-z-]+(\.[a-z-]+)?$/.test(id)&&!SECT.some(x=>'gva.'+x[0]===id))],['By institutional sector',ids.filter(id=>id.includes('@')).sort()],['Saving',['sav']],
@@ -336,7 +342,7 @@ function vX(){
   if(m==='g'||m==='gn'||m==='infl')IE.growthChart(bb,Object.assign({labels:P.map(pLab),series:S,kind,unit,label:'National accounts series'},ax));
   else{IE.lineChart(bb,Object.assign({labels:P.map(pLab),series:S,kind,unit,zero:m!=='defl',label:'National accounts series'},ax));if(bb.clientWidth<=640&&S.length>1)lg.appendChild(IE.legend(S,1));}
   const miss=s.sel.filter(id=>!has(fr,b,id));
-  foot(c,BASES[b].name+', '+(fr==='q'?'quarterly':'financial years')+'. Levels are as published by MoSPI; growth rates, shares and deflators are calculated from them. '+(m==='pgdp'?'Imports are shown as a negative share. ':'')+(miss.length?'Not published at this frequency or on this base: '+miss.map(nameOf).join(', ')+'.':''));
+  foot(c,BASES[b].name+', '+(fr==='q'?'quarterly':fr==='h'?'half years, summed from the published quarters':'financial years')+'. Levels are as published by MoSPI; growth rates, shares and deflators are calculated from them. '+(m==='pgdp'?'Imports are shown as a negative share. ':'')+(miss.length?'Not published at this frequency or on this base: '+miss.map(nameOf).join(', ')+'.':''));
   const yrs=d3.range(s.a,s.b+1),rows=s.sel.filter(id=>has(fr,b,id)).map(id=>[nameOf(id)].concat(yrs.map(i=>val(fr,b,id,m,i))));
   numbers(['Series ('+unit+')'].concat(yrs.map(i=>pLab(P[i]))),rows,kind);
 }
