@@ -34,7 +34,7 @@ IE.fmt=function(v,kind){
 IE.tickFmt=function(kind,max,step){const dp=step==null?null:step>=1?0:step>=.1?1:2;
   if(kind==='pct'||kind==='pct2'||kind==='pctx')return v=>d3.format('.'+(dp==null?(max<5?1:0):dp)+'f')(v).replace('-','−')+'%';
   if(kind==='idx'||kind==='x')return d3.format(max<5?'.1f':'.0f');
-  if(kind==='pp')return v=>d3.format(max<5?'.1f':'.0f')(v).replace('-','−');
+  if(kind==='pp')return v=>d3.format('.'+(dp==null?(max<5?1:0):dp)+'f')(v).replace('-','−');
   if(kind==='rs')return v=>max>=2e5?'₹'+d3.format('.1f')(v/1e5)+'L':'₹'+IE.IN(v);
   if(kind==='num'||kind==='pop')return v=>max>=1e7?d3.format('.1f')(v/1e7)+' cr':max>=1e5?d3.format(max<1e6?'.1f':'.0f')(v/1e5)+' lakh':IE.IN(v);
   if(kind==='cr')return v=>max>=2e5?'₹'+d3.format(max<1e6?'.1f':'.0f')(v/1e5)+'L cr':'₹'+IE.IN(v)+' cr';
@@ -210,8 +210,8 @@ IE.barChart=function(el,o){const S=AXS(el);
   svg.append('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y(0)).attr('y2',y(0)).attr('stroke','#fff').attr('stroke-opacity',.7);
   const ln=d3.line().x(p=>xc(p[0])).y(p=>y(p[1]));
   lines.forEach(s=>{const segs=[];let cur=[];s.pts.forEach((p,i)=>{if(i&&p[0]!==s.pts[i-1][0]+1){segs.push(cur);cur=[];}cur.push(p);});segs.push(cur);
-    segs.forEach(sg=>{if(sg.length>1)svg.append('path').attr('d',ln(sg)).attr('fill','none').attr('stroke',s.color).attr('stroke-width',2.5).attr('stroke-dasharray',s.dash||null).attr('stroke-linejoin','round');});
-    if(s.pts.length<=40)s.pts.forEach(p=>svg.append('circle').attr('cx',xc(p[0])).attr('cy',y(p[1])).attr('r',3.5).attr('fill',s.color).attr('stroke','#000').attr('stroke-width',1.5));});
+    segs.forEach(sg=>{if(sg.length>1)svg.append('path').attr('d',ln(sg)).attr('fill','none').attr('stroke',s.color).attr('stroke-width',s.width||2.5).attr('stroke-dasharray',s.dash||null).attr('stroke-linejoin','round');});
+    if(s.pts.length<=40)s.pts.forEach(p=>svg.append('circle').attr('cx',xc(p[0])).attr('cy',y(p[1])).attr('r',s.width?s.width*1.4:3.5).attr('fill',s.color).attr('stroke','#000').attr('stroke-width',1.5));});
   const xa=svg.append('g').attr('class','axis');IE.xTicks(L,a,b,(W-m.l-m.r)/S,o.align,o.minStep,o.steps).forEach(i=>xa.append('text').attr('x',xc(i)).attr('y',Ht-m.b+22*S).attr('text-anchor','middle').text(o.tickLabel?o.tickLabel(i):L[i]));
   edgeFix(xa,W);
   /* o.groups: one label per bar (e.g. the financial year of each quarter); runs of the same label get a second axis line and faint dividers */

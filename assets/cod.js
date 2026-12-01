@@ -18,6 +18,7 @@ async function build(box){
   if(spec.type==='dots')return dots(box,spec,rows);
   if(spec.type==='bars')return bars(box,spec,rows);
   if(spec.type==='hbar')return hbar(box,spec,rows);
+  if(spec.type==='heat')return heat(box,spec,rows);
   const L=rows.map(r=>r[spec.x]),col=c=>rows.map(r=>r[c]===''||r[c]==null?null:+r[c]);
   const st={m:0,view:'total',a:0,b:L.length-1};
   const ui=box.querySelector('.cod-ui'),plot=box.querySelector('.cod-plot'),lg=box.querySelector('.cod-legend');
@@ -98,9 +99,10 @@ function dumb(box,spec,rows){
 function bars(box,spec,rows){
   const plot=box.querySelector('.cod-plot'),lg=box.querySelector('.cod-legend'),num=v=>v===''||v==null?null:+v;
   const S=spec.series.map(s=>({name:s[1],color:s[2],pts:rows.map((r,i)=>[i,num(r[s[0]])])}));
-  lg.innerHTML=S.map(s=>'<span>'+IE.sw(s.color)+IE.esc(s.name)+'</span>').join('');
+  const LN=(spec.lines||[]).map(s=>({name:s[1],color:s[2],width:s[3]||null,pts:rows.map((r,i)=>[i,num(r[s[0]])])}));
+  lg.innerHTML=S.map(s=>'<span>'+IE.sw(s.color)+IE.esc(s.name)+'</span>').join('')+LN.map(s=>'<span>'+IE.sw(s.color,1)+IE.esc(s.name)+'</span>').join('');
   const L=rows.map(r=>r[spec.x]),TP=spec.tip?rows.map(r=>r[spec.tip]):L,G=spec.group?rows.map(r=>r[spec.group]):null;
-  function draw(){IE.barChart(plot,{labels:L,series:S,kind:spec.kind||'pct',unit:spec.unit,groups:G,tipTitle:i=>TP[i],label:spec.title||'Chart',height:window.innerWidth<640?360:460});}
+  function draw(){IE.barChart(plot,{labels:L,series:S,lines:LN,kind:spec.kind||'pct',unit:spec.unit,groups:G,tipTitle:i=>TP[i],label:spec.title||'Chart',height:window.innerWidth<640?360:460});}
   draw();box.classList.add('ready');
   let t,lw=window.innerWidth;window.addEventListener('resize',()=>{if(window.innerWidth===lw)return;lw=window.innerWidth;clearTimeout(t);t=setTimeout(draw,180);});
 }
@@ -123,6 +125,37 @@ function hbar(box,spec,rows){
       const x0=Math.min(x(0),x(d.v)),bw=Math.max(2,Math.abs(x(d.v)-x(0)));g.append('rect').attr('x',x0).attr('y',y0+26).attr('width',bw).attr('height',22).attr('rx',3).attr('fill',d.color);
       g.append('text').attr('x',d.v<0?x(d.v)-6:x(d.v)+6).attr('y',y0+43).attr('text-anchor',d.v<0?'end':'start').attr('font-size',16).attr('font-weight',600).text(F(d.v));
       g.on('mousemove',ev=>IE.tip.show('<div class="t">'+IE.esc(d.full)+'</div><div class="r"><span>'+IE.esc(spec.vname||'Value')+'</span><b>'+F(d.v)+'</b></div>'+(d.extra||'')+(spec.unit?'<div class="m">'+IE.esc(spec.unit)+'</div>':''),ev)).on('mouseleave',IE.tip.hide);});}
+  draw();box.classList.add('ready');
+  let t,lw=window.innerWidth;window.addEventListener('resize',()=>{if(window.innerWidth===lw)return;lw=window.innerWidth;clearTimeout(t);t=setTimeout(draw,180);});
+}
+/* Heatmap table: spec {type:'heat', data, name, group, cols:[[column,label]], hl (index of the column to bold), lim (colour scale stops at ±lim),
+   colors:[negative, zero, positive], unit}. Rows keep the file's order; a new value in the group column starts a heading. */
+function heat(box,spec,rows){
+  const plot=box.querySelector('.cod-plot'),lg=box.querySelector('.cod-legend'),num=v=>v===''||v==null?null:+v,LIM=spec.lim||25;
+  const C=spec.colors||['#F590C6','#2b2b2b','#6FD3EA'],col=d3.scaleLinear().domain([-LIM,0,LIM]).range(C).clamp(true);
+  const F=v=>v==null?'':(v<0?'−':'')+Math.abs(v).toFixed(1);
+  lg.innerHTML='<span style="display:inline-flex;align-items:center;gap:8px">−'+LIM+' or less <i style="display:inline-block;width:150px;height:12px;border-radius:3px;background:linear-gradient(90deg,'+C.join(',')+')"></i> +'+LIM+' or more</span>';
+  const R=rows.map(r=>({g:r[spec.group],name:r[spec.name],v:spec.cols.map(c=>num(r[c[0]]))}));
+  function draw(){
+    IE.csvOf(plot,[spec.group,spec.name].concat(spec.cols.map(c=>c[1].replace(/\n/g,' '))),R.map(r=>[r.g,r.name].concat(r.v)));
+    plot.textContent='';const W=plot.clientWidth||600,narrow=W<560,cw=narrow?Math.min(84,W*.22):Math.min(150,W*.17),gap=narrow?6:12,rh=narrow?40:44,hh=narrow?36:42,top=narrow?46:54;
+    const x0=W-spec.cols.length*cw-(spec.cols.length-1)*gap,lines=[];let y=top,last=null;
+    R.forEach(r=>{if(r.g!==last){lines.push({h:r.g,y});y+=hh;last=r.g;}lines.push({r,y});y+=rh;});
+    const svg=d3.select(plot).append('svg').attr('width',W).attr('height',y+6).attr('role','img').attr('aria-label',spec.title||'Heatmap');IE.watermark(svg,{},false);
+    spec.cols.forEach((c,j)=>{const cx=x0+j*(cw+gap)+cw/2;c[1].split('\n').forEach((t,k,a)=>svg.append('text').attr('x',cx).attr('y',top-8-(a.length-1-k)*(narrow?17:20)).attr('text-anchor','middle').attr('font-size',narrow?15:18).attr('font-weight',600).text(t));});
+    const lw=x0-10,fs=narrow?14:17,maxc=Math.floor(lw/(fs*.52));
+    lines.forEach(l=>{
+      if(l.h!=null){svg.append('text').attr('x',0).attr('y',l.y+hh*.68).attr('font-size',narrow?16:19).attr('font-weight',700).text(l.h);return;}
+      const g=svg.append('g'),r=l.r;g.append('rect').attr('x',0).attr('y',l.y).attr('width',W).attr('height',rh).attr('fill','transparent');
+      /* names that don't fit wrap onto a second line (a third would be cut with an ellipsis) */
+      const ws=r.name.split(' '),ln=[''];ws.forEach(w=>{const c=ln[ln.length-1];if(c&&(c+' '+w).length>maxc)ln.push(w);else ln[ln.length-1]=c?c+' '+w:w;});
+      if(ln.length>2){ln.length=2;ln[1]=ln[1].slice(0,maxc-1)+'…';}
+      ln.forEach((t,k)=>g.append('text').attr('x',0).attr('y',l.y+rh/2+6+(ln.length===2?(k?8:-9):0)).attr('font-size',ln.length===2?fs-1:fs).text(t));
+      r.v.forEach((v,j)=>{const bx=x0+j*(cw+gap),c=v==null?'#111':col(v),rgb=d3.rgb(c),lum=(.299*rgb.r+.587*rgb.g+.114*rgb.b)/255;
+        g.append('rect').attr('x',bx).attr('y',l.y+3).attr('width',cw).attr('height',rh-6).attr('rx',3).attr('fill',c);
+        g.append('text').attr('x',bx+cw/2).attr('y',l.y+rh/2+(narrow?6:7)).attr('text-anchor','middle').attr('font-size',narrow?17:20).attr('font-weight',j===spec.hl?700:400).style('fill',lum>.55?'#000':'#fff').text(F(v));});
+      g.on('mousemove',ev=>IE.tip.show('<div class="t">'+IE.esc(r.name)+'</div>'+spec.cols.map((c,j)=>'<div class="r"><span>'+IE.esc(c[1].replace(/\n/g,' '))+'</span><b>'+F(r.v[j])+'%</b></div>').join('')+(spec.unit?'<div class="m">'+IE.esc(spec.unit)+'</div>':''),ev)).on('mouseleave',IE.tip.hide);});
+  }
   draw();box.classList.add('ready');
   let t,lw=window.innerWidth;window.addEventListener('resize',()=>{if(window.innerWidth===lw)return;lw=window.innerWidth;clearTimeout(t);t=setTimeout(draw,180);});
 }
