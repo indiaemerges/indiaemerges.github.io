@@ -3,10 +3,10 @@
   "date": "2026-12-01",
   "file": "2026-12-01-fpi-gross-flows.png",
   "title": "Foreign investors put a net ₹1.66 lakh crore into India in November",
-  "subtitle": "Foreign portfolio investment by month, all asset classes: gross purchases, gross sales and net investment, ₹ crore, by NSDL reporting date.",
-  "caption": "Foreign portfolio investors bought ₹4.82 lakh crore of Indian securities in November and sold ₹3.17 lakh crore, a net inflow of ₹1.66 lakh crore ($17.7 billion), the largest of any month since at least March. Their sales were the lowest of the nine months shown, and their purchases the second highest after June. Equities took ₹1.56 lakh crore of the net inflow. Even so, foreign investors have still taken out a net ₹64,713 crore in 2026 so far.",
-  "alt": "Bar chart of monthly gross purchases and gross sales by foreign portfolio investors in India, March to November 2026, ₹ crore, with net investment as a line. Purchases: 3,68,498; 3,62,379; 3,25,683; 5,22,380; 4,53,910; 3,59,858; 4,16,261; 3,71,380; 4,82,247. Sales: 4,94,235; 4,33,264; 3,55,167; 5,17,711; 4,13,879; 3,34,366; 4,74,703; 3,95,855; 3,16,693. Net: −1,25,736; −70,885; −29,484; 4,669; 40,031; 25,492; −58,443; −24,475; 1,65,555.",
-  "source": "NSDL FPI Monitor, daily trends in FPI investments, monthly totals, March to November 2026 (data to 30 November 2026)",
+  "subtitle": "Foreign portfolio investment by month in 2026, all asset classes: gross purchases, gross sales and net investment, ₹ crore, by NSDL reporting date.",
+  "caption": "Foreign portfolio investors bought ₹4.82 lakh crore of Indian securities in November and sold ₹3.17 lakh crore, a net inflow of ₹1.66 lakh crore ($17.7 billion), the largest of any month this year. Their sales were the lowest of any month in 2026, and their purchases the second highest after June. Equities took ₹1.56 lakh crore of the net inflow. Even so, the year to date is still a net outflow: foreign investors bought ₹44.04 lakh crore and sold ₹44.68 lakh crore from January to November, taking out a net ₹64,713 crore.",
+  "alt": "Bar chart of monthly gross purchases and gross sales by foreign portfolio investors in India, January to November 2026, ₹ crore, with net investment as a line. Purchases: 3,51,004; 3,89,979; 3,68,498; 3,62,379; 3,25,683; 5,22,380; 4,53,910; 3,59,858; 4,16,261; 3,71,380; 4,82,247. Sales: 3,80,244; 3,52,175; 4,94,235; 4,33,264; 3,55,167; 5,17,711; 4,13,879; 3,34,366; 4,74,703; 3,95,855; 3,16,693. Net: −29,240; 37,804; −1,25,736; −70,885; −29,484; 4,669; 40,031; 25,492; −58,443; −24,475; 1,65,555.",
+  "source": "NSDL FPI Monitor, daily trends in FPI investments, monthly totals, January to November 2026 (data to 30 November 2026)",
   "interactive": {
    "type": "bars",
    "data": "data/2026-12-01-fpi-gross-flows.csv",
@@ -33,7 +33,11 @@
      5.5
     ]
    ],
-   "unit": "₹ crore, all asset classes (equity, debt, hybrid, mutual funds, AIFs)"
+   "unit": "₹ crore, all asset classes (equity, debt, hybrid, mutual funds, AIFs)",
+   "steps": [
+    1,
+    5
+   ]
   }
  },
  {

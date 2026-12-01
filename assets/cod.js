@@ -102,7 +102,7 @@ function bars(box,spec,rows){
   const LN=(spec.lines||[]).map(s=>({name:s[1],color:s[2],width:s[3]||null,pts:rows.map((r,i)=>[i,num(r[s[0]])])}));
   lg.innerHTML=S.map(s=>'<span>'+IE.sw(s.color)+IE.esc(s.name)+'</span>').join('')+LN.map(s=>'<span>'+IE.sw(s.color,1)+IE.esc(s.name)+'</span>').join('');
   const L=rows.map(r=>r[spec.x]),TP=spec.tip?rows.map(r=>r[spec.tip]):L,G=spec.group?rows.map(r=>r[spec.group]):null;
-  function draw(){IE.barChart(plot,{labels:L,series:S,lines:LN,kind:spec.kind||'pct',unit:spec.unit,groups:G,tipTitle:i=>TP[i],label:spec.title||'Chart',height:window.innerWidth<640?360:460});}
+  function draw(){IE.barChart(plot,{labels:L,series:S,lines:LN,kind:spec.kind||'pct',unit:spec.unit,groups:G,steps:spec.steps,tipTitle:i=>TP[i],label:spec.title||'Chart',height:window.innerWidth<640?360:460});}
   draw();box.classList.add('ready');
   let t,lw=window.innerWidth;window.addEventListener('resize',()=>{if(window.innerWidth===lw)return;lw=window.innerWidth;clearTimeout(t);t=setTimeout(draw,180);});
 }
