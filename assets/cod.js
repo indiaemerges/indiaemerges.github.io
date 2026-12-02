@@ -171,8 +171,10 @@ function stack(box,spec,rows){
     plot.textContent='';const W=plot.clientWidth||600,narrow=W<560,fs=narrow?15:19,nf=Math.round((narrow?16:19)*AX),rh=narrow?40:50,bh=narrow?30:38;
     const lw=d3.max(R,r=>String(r.name).length)*nf*.6+10,cw=spec.count?(narrow?62:130):0,top=spec.count?(narrow?44:56):8;
     const tot=d3.max(R,r=>d3.sum(r.v)),x=d3.scaleLinear().domain([0,spec.max||tot]).range([lw,W-cw-(narrow?6:16)]);
-    const Ht=top+R.length*rh+(narrow?34:40)*AX+(spec.xlabel?28*AX:0);
-    const svg=d3.select(plot).append('svg').attr('width',W).attr('height',Ht).attr('role','img').attr('aria-label',spec.title||'Chart');IE.watermark(svg,{},false);
+    const Ht=top+R.length*rh+(narrow?34:40)*AX+(spec.xlabel?28*AX:0)+(narrow?22:0);
+    const svg=d3.select(plot).append('svg').attr('width',W).attr('height',Ht).attr('role','img').attr('aria-label',spec.title||'Chart');
+    /* the bars fill the plot and would hide a centred watermark, so it sits in the free bottom-right corner */
+    svg.append('text').attr('class','wm').attr('aria-hidden','true').style('pointer-events','none').attr('x',W-4).attr('y',Ht-6).attr('text-anchor','end').attr('font-weight',600).style('font-size',(narrow?14:18)+'px').style('fill','rgba(255,255,255,.5)').text('indiaemerges.com');
     if(spec.count)spec.count[1].split('\n').forEach((t,k,a)=>svg.append('text').attr('x',W-cw/2).attr('y',top-10-(a.length-1-k)*(narrow?17:21)).attr('text-anchor','middle').attr('font-size',narrow?14:18).attr('font-weight',700).text(t));
     R.forEach((r,i)=>{const y0=top+i*rh,g=svg.append('g');let c=0;
       g.append('rect').attr('x',0).attr('y',y0).attr('width',W).attr('height',rh).attr('fill','transparent');
