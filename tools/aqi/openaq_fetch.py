@@ -15,7 +15,7 @@ _calls = []
 
 def get(path, **q):
     url = BASE + path + '?' + urllib.parse.urlencode(q)
-    for attempt in range(6):
+    for attempt in range(4):
         now = time.time()
         _calls[:] = [t for t in _calls if now - t < 3600]
         if len(_calls) >= 1900:                       # hourly cap
@@ -61,7 +61,10 @@ def series(kind, sensors, d0, d1, out):
         for i, sid in enumerate(ids):
             page = 1
             while True:
-                res = get(f'sensors/{sid}/{kind}', datetime_from=d0, datetime_to=d1, limit=1000, page=page)['results']
+                try:
+                    res = get(f'sensors/{sid}/{kind}', datetime_from=d0, datetime_to=d1, limit=1000, page=page)['results']
+                except RuntimeError as e:          # one bad sensor should not stop the run
+                    print('skipped sensor', sid, e, flush=True); break
                 for r in res:
                     p, c = r.get('period') or {}, r.get('coverage') or {}
                     w.writerow([sid, (p.get('datetimeFrom') or {}).get('utc'), (p.get('datetimeTo') or {}).get('utc'),
