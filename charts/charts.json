@@ -1,5 +1,63 @@
 [
  {
+  "date": "2026-12-02",
+  "file": "2026-12-02-delhi-aqi-days.png",
+  "title": "Delhi has had fewer days of poor air this year than in any year since 2020",
+  "subtitle": "Days in each air quality index (AQI) category in Delhi, 1 January to 22 November of each year (22 November is the latest date available for 2026).",
+  "caption": "Between 1 January and 22 November, Delhi's daily AQI was poor or worse (above 200) on 106 days in 2026, down from 204 in 2016 and 125 last year. Only 2020, the year of the Covid lockdown, had fewer (102). This year also had the fewest very poor days (29) and severe days (2) since at least 2016, and the most moderate days (157). But clean air is still rare: only 63 days were good or satisfactory, down from 79 last year. The worst weeks of the winter are still to come, so the full-year count will rise.",
+  "alt": "Stacked bar chart of the number of days in each AQI category in Delhi from 1 January to 22 November, 2016 to 2026, with a column for days rated poor or worse. Poor or worse: 2016 204; 2017 174; 2018 168; 2019 151; 2020 102; 2021 129; 2022 166; 2023 120; 2024 126; 2025 125; 2026 106.",
+  "source": "CPCB daily AQI bulletins (4 pm, 24-hour average), compiled by github.com/koushikxy/india-city-air-quality-python. 2015 is left out because the series starts on 1 May 2015.",
+  "interactive": {
+   "type": "stack",
+   "data": "data/2026-12-02-delhi-aqi-days.csv",
+   "name": "year",
+   "segs": [
+    [
+     "good",
+     "Good",
+     "#45C1DA"
+    ],
+    [
+     "satisfactory",
+     "Satisfactory",
+     "#A9E4EF"
+    ],
+    [
+     "moderate",
+     "Moderate",
+     "#FDE28C"
+    ],
+    [
+     "poor",
+     "Poor",
+     "#FCB89E"
+    ],
+    [
+     "very_poor",
+     "Very poor",
+     "#F38EC4"
+    ],
+    [
+     "severe",
+     "Severe",
+     "#D04E9F"
+    ],
+    [
+     "no_data",
+     "No data",
+     "#3a3a3a"
+    ]
+   ],
+   "count": [
+    "poor_or_worse",
+    "Poor or\nworse"
+   ],
+   "max": 330,
+   "xlabel": "Days, 1 January to 22 November",
+   "unit": "Days, 1 January to 22 November. Poor or worse means AQI above 200."
+  }
+ },
+ {
   "date": "2026-12-01",
   "file": "2026-12-01-fpi-gross-flows.png",
   "title": "Foreign investors put a net ₹1.66 lakh crore into India in November",

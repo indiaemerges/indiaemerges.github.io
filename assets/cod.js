@@ -19,6 +19,7 @@ async function build(box){
   if(spec.type==='bars')return bars(box,spec,rows);
   if(spec.type==='hbar')return hbar(box,spec,rows);
   if(spec.type==='heat')return heat(box,spec,rows);
+  if(spec.type==='stack')return stack(box,spec,rows);
   const L=rows.map(r=>r[spec.x]),col=c=>rows.map(r=>r[c]===''||r[c]==null?null:+r[c]);
   const st={m:0,view:'total',a:0,b:L.length-1};
   const ui=box.querySelector('.cod-ui'),plot=box.querySelector('.cod-plot'),lg=box.querySelector('.cod-legend');
@@ -155,6 +156,36 @@ function heat(box,spec,rows){
         g.append('rect').attr('x',bx).attr('y',l.y+3).attr('width',cw).attr('height',rh-6).attr('rx',3).attr('fill',c);
         g.append('text').attr('x',bx+cw/2).attr('y',l.y+rh/2+(narrow?6:7)).attr('text-anchor','middle').attr('font-size',narrow?17:20).attr('font-weight',j===spec.hl?700:400).style('fill',lum>.55?'#000':'#fff').text(F(v));});
       g.on('mousemove',ev=>IE.tip.show('<div class="t">'+IE.esc(r.name)+'</div>'+spec.cols.map((c,j)=>'<div class="r"><span>'+IE.esc(c[1].replace(/\n/g,' '))+'</span><b>'+F(r.v[j])+'%</b></div>').join('')+(spec.unit?'<div class="m">'+IE.esc(spec.unit)+'</div>':''),ev)).on('mouseleave',IE.tip.hide);});
+  }
+  draw();box.classList.add('ready');
+  let t,lw=window.innerWidth;window.addEventListener('resize',()=>{if(window.innerWidth===lw)return;lw=window.innerWidth;clearTimeout(t);t=setTimeout(draw,180);});
+}
+/* Stacked horizontal bars: spec {type:'stack', data, name, segs:[[column,label,color]], count:[column,label], max, step, xlabel, unit}.
+   One bar per row in file order; segments wide enough carry their count; one count column sits at the right. */
+function stack(box,spec,rows){
+  const plot=box.querySelector('.cod-plot'),lg=box.querySelector('.cod-legend'),num=v=>v===''||v==null?0:+v,AX=IE.AXS(box);
+  lg.innerHTML=spec.segs.map(c=>'<span>'+IE.sw(c[2])+IE.esc(c[1])+'</span>').join('');
+  const R=rows.map(r=>({name:r[spec.name],v:spec.segs.map(c=>num(r[c[0]])),n:spec.count?num(r[spec.count[0]]):null}));
+  function draw(){
+    IE.csvOf(plot,[spec.name].concat(spec.segs.map(c=>c[1]),spec.count?[spec.count[1].replace(/\n/g,' ')]:[]),R.map(r=>[r.name].concat(r.v,spec.count?[r.n]:[])));
+    plot.textContent='';const W=plot.clientWidth||600,narrow=W<560,fs=narrow?15:19,nf=Math.round((narrow?16:19)*AX),rh=narrow?40:50,bh=narrow?30:38;
+    const lw=d3.max(R,r=>String(r.name).length)*nf*.6+10,cw=spec.count?(narrow?62:130):0,top=spec.count?(narrow?44:56):8;
+    const tot=d3.max(R,r=>d3.sum(r.v)),x=d3.scaleLinear().domain([0,spec.max||tot]).range([lw,W-cw-(narrow?6:16)]);
+    const Ht=top+R.length*rh+(narrow?34:40)*AX+(spec.xlabel?28*AX:0);
+    const svg=d3.select(plot).append('svg').attr('width',W).attr('height',Ht).attr('role','img').attr('aria-label',spec.title||'Chart');IE.watermark(svg,{},false);
+    if(spec.count)spec.count[1].split('\n').forEach((t,k,a)=>svg.append('text').attr('x',W-cw/2).attr('y',top-10-(a.length-1-k)*(narrow?17:21)).attr('text-anchor','middle').attr('font-size',narrow?14:18).attr('font-weight',700).text(t));
+    R.forEach((r,i)=>{const y0=top+i*rh,g=svg.append('g');let c=0;
+      g.append('rect').attr('x',0).attr('y',y0).attr('width',W).attr('height',rh).attr('fill','transparent');
+      g.append('text').attr('class','axis-n').attr('x',lw-10).attr('y',y0+rh/2+nf*.36).attr('text-anchor','end').attr('font-size',nf).style('fill','rgba(255,255,255,.9)').text(r.name);
+      r.v.forEach((v,j)=>{if(!v)return;const a=x(c),b=x(c+v);c+=v;const col=spec.segs[j][2];
+        g.append('rect').attr('x',a).attr('y',y0+(rh-bh)/2).attr('width',Math.max(1,b-a-(b<x(tot)-1?2:0))).attr('height',bh).attr('fill',col);
+        const t=String(v);if(b-a>=t.length*fs*.62+8){const rgb=d3.rgb(col),lum=(.299*rgb.r+.587*rgb.g+.114*rgb.b)/255;
+          g.append('text').attr('x',(a+b)/2-1).attr('y',y0+rh/2+fs*.36).attr('text-anchor','middle').attr('font-size',fs).style('fill',lum>.5?'#000':'#fff').text(t);}});
+      if(spec.count)g.append('text').attr('x',W-cw/2).attr('y',y0+rh/2+nf*.36).attr('text-anchor','middle').attr('font-size',nf).attr('font-weight',700).text(IE.IN(r.n));
+      g.on('mousemove',ev=>IE.tip.show('<div class="t">'+IE.esc(r.name)+'</div>'+spec.segs.map((s2,j)=>'<div class="r"><span>'+IE.sw(s2[2])+IE.esc(s2[1])+'</span><b>'+r.v[j]+'</b></div>').join('')+(spec.count?'<div class="r"><span><b>'+IE.esc(spec.count[1].replace(/\n/g,' '))+'</b></span><b>'+r.n+'</b></div>':'')+(spec.unit?'<div class="m">'+IE.esc(spec.unit)+'</div>':''),ev)).on('mouseleave',IE.tip.hide);});
+    const xa=svg.append('g').attr('class','axis'),yb=top+R.length*rh,st=spec.step||(narrow?100:50);
+    d3.range(0,(spec.max||tot)+1,st).forEach(v=>xa.append('text').attr('x',x(v)).attr('y',yb+24*AX).attr('text-anchor','middle').text(v));
+    if(spec.xlabel)xa.append('text').attr('x',(x.range()[0]+x.range()[1])/2).attr('y',yb+(narrow?50:54)*AX).attr('text-anchor','middle').text(spec.xlabel);
   }
   draw();box.classList.add('ready');
   let t,lw=window.innerWidth;window.addEventListener('resize',()=>{if(window.innerWidth===lw)return;lw=window.innerWidth;clearTimeout(t);t=setTimeout(draw,180);});

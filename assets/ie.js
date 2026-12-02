@@ -146,7 +146,7 @@ function seriesCSV(el,o,list){const L=o.labels||[];list=(list||[]).filter(Boolea
 const vpts=vals=>(vals||[]).map((v,i)=>[i,v]);
 IE.csvOf=csvOf;
 /* axis text scale: a page can enlarge axis and tick labels with the CSS variable --axs (chart of the day sets 1.5); layouts scale their margins and tick spacing to match */
-const AXS=el=>{const v=el&&el.isConnected?parseFloat(getComputedStyle(el).getPropertyValue('--axs')):NaN;return v>0?v:1;};
+const AXS=IE.AXS=el=>{const v=el&&el.isConnected?parseFloat(getComputedStyle(el).getPropertyValue('--axs')):NaN;return v>0?v:1;};
 IE.lineChart=function(el,o){const S=AXS(el);
   seriesCSV(el,o,o.series);
   const L=o.labels,series=o.series.map(s=>Object.assign({},s,{pts:s.pts.filter(p=>p[1]!=null&&isFinite(p[1]))})).filter(s=>s.pts.length);
