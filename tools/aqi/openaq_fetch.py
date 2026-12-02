@@ -9,7 +9,7 @@ under the free tier's limits (60 a minute, 2,000 an hour) and retried on errors.
 """
 import csv, gzip, json, os, sys, time, urllib.error, urllib.parse, urllib.request
 
-KEY = os.environ['OPENAQ_API_KEY']
+KEY = os.environ.get('OPENAQ_API_KEY') or sys.exit('OPENAQ_API_KEY is not set')
 BASE = 'https://api.openaq.org/v3/'
 _calls = []
 
@@ -29,6 +29,7 @@ def get(path, **q):
                 return json.load(r)
         except urllib.error.HTTPError as e:
             if e.code == 404: return {'results': []}
+            if e.code in (401, 403): sys.exit(f'HTTP {e.code}: the OPENAQ_API_KEY secret is missing or not accepted')
             wait = 65 if e.code == 429 else 5 * (attempt + 1)
             print(f'HTTP {e.code} on {path}; retry in {wait}s', flush=True); time.sleep(wait)
         except Exception as e:
