@@ -2,7 +2,7 @@ name: Refresh air quality data (AQI)
 
 on:
   schedule:
-    - cron: "17 * * * *"   # hourly: OpenAQ hourly estimate; CPCB's bulletin is picked up once it is published (about 4-5 pm IST)
+    - cron: "7 * * * *"   # hourly: OpenAQ hourly estimate; CPCB's bulletin is picked up once it is published (about 4-5 pm IST)
   workflow_dispatch:
 
 permissions:
