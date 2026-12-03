@@ -212,6 +212,18 @@ async function map(box,spec,rows){
   const byState={};rows.forEach(r=>byState[r[spec.state]]=r);
   const num=v=>v===''||v==null?null:+v;
   function controls(){ui.textContent='';if(spec.measures.length>1)ui.appendChild(h('div',{class:'ctl'},[h('span',{class:'lab',text:'Show'}),IE.seg(spec.measures.map((m,k)=>[k,m.label]),st.m,v=>{st.m=v;controls();draw();})]));}
+  if(spec.cat)return catMap();
+  /* categorical map: spec.cat {col (category column), colors {category: colour}, order [categories in legend order], label (number column shown on each state), kind, tip [[column,label,kind]], note (tooltip footnote)} */
+  function catMap(){const C=spec.cat,values={},cats={};rows.forEach(r=>{cats[r[spec.state]]=r[C.col];const v=num(r[C.label]);values[r[spec.state]]=v==null?0:v;});
+    const order=C.order||[...new Set(rows.map(r=>r[C.col]))];
+    lg.innerHTML=order.filter(c=>Object.values(cats).includes(c)).map(c=>'<span>'+IE.sw(C.colors[c]||'#777')+IE.esc(c)+'</span>').join('');
+    function drawC(){IE.mapChart(plot,{values,title:C.labelName||C.label,kind:C.kind,label:spec.title||'Map',fillOf:n=>cats[n]?C.colors[cats[n]]||'#777':null,
+      labelOf:(n,v)=>C.noLabel&&C.noLabel.includes(cats[n])?'':IE.fmtShort(v,C.kind),
+      tipHtml:(geo,n)=>{const r=byState[n];if(!r)return '<div class="t">'+IE.esc(geo)+'</div><div class="m">No data</div>';
+        return '<div class="t">'+IE.esc(geo)+'</div>'+(C.tip||[]).map(t=>{const raw=r[t[0]];const val=t[2]==='text'?IE.esc(raw||'n/a'):IE.fmt(num(raw),t[2]);return '<div class="r"><span>'+IE.esc(t[1])+'</span><b>'+val+'</b></div>';}).join('')+(C.note?'<div class="m">'+IE.esc(C.note)+'</div>':'');}});
+      const cols=Object.keys(rows[0]);IE.csvOf(plot,cols,rows.map(r=>cols.map(c=>r[c])));}
+    drawC();box.classList.add('ready');
+    let t,lw=window.innerWidth;window.addEventListener('resize',()=>{if(window.innerWidth===lw)return;lw=window.innerWidth;clearTimeout(t);t=setTimeout(drawC,180);});}
   function draw(){const M=spec.measures[st.m],values={};rows.forEach(r=>{const v=num(r[M.col]);if(v!=null)values[r[spec.state]]=v;});
     const cl=IE.classer(Object.values(values),null,M.breaks);lg.textContent='';lg.appendChild(IE.scaleLegend(cl,M.kind));
     IE.mapChart(plot,{values,cl,kind:M.kind,title:M.label,unit:M.unit,label:(spec.title||'Map')+': '+M.label,

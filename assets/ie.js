@@ -490,7 +490,8 @@ IE.mapChart=function(el,o){
   const W=el.clientWidth||520,Ht=Math.min(680,W*1.08),proj=d3.geoMercator().fitExtent([[4,4],[W-4,Ht-4]],{type:'FeatureCollection',features:FEAT}),path=d3.geoPath(proj);
   const svg=d3.select(el).append('svg').attr('width',W).attr('height',Ht).attr('role','img').attr('aria-label',o.label||'Map of India by state');watermark(svg,o,true);
   const look=f=>o.lookup?o.lookup(f.properties.n):f.properties.n;
-  svg.selectAll('path').data(FEAT).join('path').attr('d',path).attr('fill',f=>{const v=o.values[look(f)];return v==null||!o.cl?'#161616':o.cl.f(v);}).attr('stroke','#000').attr('stroke-width',.8)
+  const fillOf=n=>{const v=o.values[n];if(o.fillOf)return o.fillOf(n)||'#161616';return v==null||!o.cl?'#161616':o.cl.f(v);};   // fillOf: colour by category instead of value
+  svg.selectAll('path').data(FEAT).join('path').attr('d',path).attr('fill',f=>fillOf(look(f))).attr('stroke','#000').attr('stroke-width',.8)
     .style('cursor',f=>o.onClick&&o.values[look(f)]!=null?'pointer':null)
     .on('mousemove',function(ev,f){const n=look(f),v=o.values[n];d3.select(this).attr('stroke','#fff').attr('stroke-width',1.6).raise();lab.raise();
       IE.tip.show(o.tipHtml?o.tipHtml(f.properties.n,n,v):'<div class="t">'+esc(f.properties.n)+(n!==f.properties.n?' (data for '+esc(n)+')':'')+'</div><div class="r"><span>'+esc(o.title||'')+'</span><b>'+IE.fmt(v,o.kind)+'</b></div>'+(o.unit?'<div class="m">'+esc(o.unit)+'</div>':''),ev);})
@@ -502,7 +503,7 @@ IE.mapChart=function(el,o){
   // a label whose value is shared with another state (e.g. Ladakh showing Jammu and Kashmir) is written once
   const seen=new Set();
   const items=FEAT.map(f=>{const n=look(f),v=o.values[n];if(v==null||!isFinite(v))return null;const c=path.centroid(f),b=path.bounds(f);
-      return {f,n,v,c,b,area:path.area(f),t:lf(v)};}).filter(d=>d&&isFinite(d.c[0])).sort((p,q)=>q.area-p.area);
+      return {f,n,v,c,b,area:path.area(f),t:o.labelOf?o.labelOf(n,v):lf(v)};}).filter(d=>d&&d.t&&isFinite(d.c[0])).sort((p,q)=>q.area-p.area);
   const fits=(r)=>r.x0>=2&&r.x1<=W-2&&r.y0>=2&&r.y1<=Ht-2&&!placed.some(p=>!(r.x1<p.x0||r.x0>p.x1||r.y1<p.y0||r.y0>p.y1));
   const box=(x,y,t)=>{const w=t.length*cw+8,hh=fs+4;return {x0:x-w/2,x1:x+w/2,y0:y-hh/2,y1:y+hh/2};};
   const later=[];
@@ -522,7 +523,7 @@ IE.mapChart=function(el,o){
     if(d.lead){lab.append('line').attr('x1',d.c[0]).attr('y1',d.c[1]).attr('x2',Math.max(d.r.x0,Math.min(d.r.x1,d.c[0]))).attr('y2',d.c[1]<d.r.y0?d.r.y0:d.c[1]>d.r.y1?d.r.y1:y).attr('stroke','#fff').attr('stroke-width',1).attr('stroke-opacity',.75);
       lab.append('circle').attr('cx',d.c[0]).attr('cy',d.c[1]).attr('r',2).attr('fill','#fff');}
     // on a light fill the label is black; on a dark fill or in a callout it is white with a black halo
-    const fc=d.lead||!o.cl?null:d3.rgb(o.cl.f(d.v)),lum=fc?(.2126*fc.r+.7152*fc.g+.0722*fc.b)/255:0,dark=lum>.55;
+    const fc=d.lead||(!o.cl&&!o.fillOf)?null:d3.rgb(fillOf(d.n)),lum=fc?(.2126*fc.r+.7152*fc.g+.0722*fc.b)/255:0,dark=lum>.55;
     lab.append('text').attr('x',x).attr('y',y+fs*.36).attr('text-anchor','middle').attr('font-size',fs).attr('font-weight',600).attr('font-variant-numeric','tabular-nums')
       .attr('paint-order','stroke').attr('stroke',dark?'none':'#000').attr('stroke-width',3).attr('stroke-linejoin','round').style('fill',dark?'#000':'#fff').text(d.t);});
 };
