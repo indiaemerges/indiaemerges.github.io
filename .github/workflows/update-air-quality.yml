@@ -4,9 +4,16 @@ on:
   schedule:
     - cron: "7 * * * *"   # hourly: OpenAQ hourly estimate; CPCB's bulletin is picked up once it is published (about 4-5 pm IST)
   workflow_dispatch:
+    inputs:
+      wait:
+        description: "Wait until 5 past the next hour before running (used when each run starts the next)"
+        default: "false"
 
+# GitHub's hourly schedule has not been firing for this workflow, so each run also starts the
+# next one, which waits until 5 past the hour. The concurrency group keeps at most one waiting.
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: air-quality
@@ -15,8 +22,16 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 110
     steps:
+      - name: Wait for the hour
+        if: inputs.wait == 'true'
+        run: |
+          python3 -c "
+          import datetime as d, time
+          n = d.datetime.utcnow(); t = (n + d.timedelta(hours=1)).replace(minute=5, second=0, microsecond=0)
+          if n.minute < 5: t = n.replace(minute=5, second=0, microsecond=0)
+          print('waiting until', t); time.sleep(max(0, (t - n).total_seconds()))"
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
@@ -38,3 +53,8 @@ jobs:
             git commit -m "Refresh air quality data (CPCB bulletin, OpenAQ)"
             git pull --rebase -q && git push
           fi
+      - name: Start the next run
+        if: ${{ !cancelled() && github.event_name != 'schedule' }}   # cancel a run to stop the chain
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run update-air-quality.yml --ref main -f wait=true
