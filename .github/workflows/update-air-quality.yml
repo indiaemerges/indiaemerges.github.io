@@ -1,0 +1,40 @@
+name: Refresh air quality data (AQI)
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # hourly: OpenAQ hourly estimate; CPCB's bulletin is picked up once it is published (about 4-5 pm IST)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: air-quality
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas pdfplumber requests
+      - name: CPCB daily bulletin
+        run: python tools/aqi/daily.py
+        continue-on-error: true      # the hourly estimate should still update if CPCB's site is down
+      - name: OpenAQ hourly estimate
+        env:
+          OPENAQ_API_KEY: ${{ secrets.OPENAQ_API_KEY }}
+        run: python tools/aqi/hourly.py
+      - name: Commit if changed
+        run: |
+          if [ -n "$(git status --porcelain air-quality/data tools/aqi/data)" ]; then
+            git config user.name "indiaemerges-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add air-quality/data tools/aqi/data
+            git commit -m "Refresh air quality data (CPCB bulletin, OpenAQ)"
+            git pull --rebase -q && git push
+          fi

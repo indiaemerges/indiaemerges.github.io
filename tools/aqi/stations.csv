@@ -1,0 +1,1428 @@
+sensor_id,location_id,name,city,agency,parameter,units,lat,lon
+12235657,860,"Sanjay Palace, Agra - UPPCB",Agra,UPPCB,co,ppb,27.19865833,78.00598056
+12235659,860,"Sanjay Palace, Agra - UPPCB",Agra,UPPCB,no2,ppb,27.19865833,78.00598056
+12235660,860,"Sanjay Palace, Agra - UPPCB",Agra,UPPCB,o3,µg/m³,27.19865833,78.00598056
+12235661,860,"Sanjay Palace, Agra - UPPCB",Agra,UPPCB,pm10,µg/m³,27.19865833,78.00598056
+12235662,860,"Sanjay Palace, Agra - UPPCB",Agra,UPPCB,pm25,µg/m³,27.19865833,78.00598056
+12235664,860,"Sanjay Palace, Agra - UPPCB",Agra,UPPCB,so2,ppb,27.19865833,78.00598056
+12236643,227535,"Manoharpur, Agra - UPPCB",Agra,UPPCB,co,ppb,27.23711,78.01935999999999
+12236645,227535,"Manoharpur, Agra - UPPCB",Agra,UPPCB,no2,ppb,27.23711,78.01935999999999
+12236646,227535,"Manoharpur, Agra - UPPCB",Agra,UPPCB,o3,µg/m³,27.23711,78.01935999999999
+12236647,227535,"Manoharpur, Agra - UPPCB",Agra,UPPCB,pm10,µg/m³,27.23711,78.01935999999999
+12236648,227535,"Manoharpur, Agra - UPPCB",Agra,UPPCB,pm25,µg/m³,27.23711,78.01935999999999
+12236650,227535,"Manoharpur, Agra - UPPCB",Agra,UPPCB,so2,ppb,27.23711,78.01935999999999
+12236652,227931,"Sector-3B Avas Vikas Colony, Agra - UPPCB",Agra,UPPCB,co,ppb,27.19412,77.96236999999999
+12236654,227931,"Sector-3B Avas Vikas Colony, Agra - UPPCB",Agra,UPPCB,no2,ppb,27.19412,77.96236999999999
+12236655,227931,"Sector-3B Avas Vikas Colony, Agra - UPPCB",Agra,UPPCB,o3,µg/m³,27.19412,77.96236999999999
+12236656,227931,"Sector-3B Avas Vikas Colony, Agra - UPPCB",Agra,UPPCB,pm10,µg/m³,27.19412,77.96236999999999
+12236657,227931,"Sector-3B Avas Vikas Colony, Agra - UPPCB",Agra,UPPCB,pm25,µg/m³,27.19412,77.96236999999999
+12236659,227931,"Sector-3B Avas Vikas Colony, Agra - UPPCB",Agra,UPPCB,so2,ppb,27.19412,77.96236999999999
+12236634,228352,"Shastripuram, Agra - UPPCB",Agra,UPPCB,co,ppb,27.19862,77.92066
+12236636,228352,"Shastripuram, Agra - UPPCB",Agra,UPPCB,no2,ppb,27.19862,77.92066
+12236637,228352,"Shastripuram, Agra - UPPCB",Agra,UPPCB,o3,µg/m³,27.19862,77.92066
+12236638,228352,"Shastripuram, Agra - UPPCB",Agra,UPPCB,pm10,µg/m³,27.19862,77.92066
+12236639,228352,"Shastripuram, Agra - UPPCB",Agra,UPPCB,pm25,µg/m³,27.19862,77.92066
+12236641,228352,"Shastripuram, Agra - UPPCB",Agra,UPPCB,so2,ppb,27.19862,77.92066
+12236819,234997,"Dharmapuri, Agra - UPPCB",Agra,UPPCB,co,ppb,27.169338,78.03582
+12236821,234997,"Dharmapuri, Agra - UPPCB",Agra,UPPCB,no2,ppb,27.169338,78.03582
+12236822,234997,"Dharmapuri, Agra - UPPCB",Agra,UPPCB,o3,µg/m³,27.169338,78.03582
+12236823,234997,"Dharmapuri, Agra - UPPCB",Agra,UPPCB,pm10,µg/m³,27.169338,78.03582
+12236824,234997,"Dharmapuri, Agra - UPPCB",Agra,UPPCB,pm25,µg/m³,27.169338,78.03582
+12236826,234997,"Dharmapuri, Agra - UPPCB",Agra,UPPCB,so2,ppb,27.169338,78.03582
+12236747,278159,"Rohta, Agra - UPPCB",Agra,UPPCB,co,ppb,27.106972,78.000111
+12236749,278159,"Rohta, Agra - UPPCB",Agra,UPPCB,no2,ppb,27.106972,78.000111
+12236750,278159,"Rohta, Agra - UPPCB",Agra,UPPCB,o3,µg/m³,27.106972,78.000111
+12236751,278159,"Rohta, Agra - UPPCB",Agra,UPPCB,pm10,µg/m³,27.106972,78.000111
+12236752,278159,"Rohta, Agra - UPPCB",Agra,UPPCB,pm25,µg/m³,27.106972,78.000111
+12236754,278159,"Rohta, Agra - UPPCB",Agra,UPPCB,so2,ppb,27.106972,78.000111
+12235666,5631,"Maninagar, Ahmedabad - GPCB",Ahmedabad,GPCB,co,ppb,23.002657,72.591912
+12235668,5631,"Maninagar, Ahmedabad - GPCB",Ahmedabad,GPCB,no2,ppb,23.002657,72.591912
+12235669,5631,"Maninagar, Ahmedabad - GPCB",Ahmedabad,GPCB,o3,µg/m³,23.002657,72.591912
+12235670,5631,"Maninagar, Ahmedabad - GPCB",Ahmedabad,GPCB,pm10,µg/m³,23.002657,72.591912
+12235671,5631,"Maninagar, Ahmedabad - GPCB",Ahmedabad,GPCB,pm25,µg/m³,23.002657,72.591912
+12235673,5631,"Maninagar, Ahmedabad - GPCB",Ahmedabad,GPCB,so2,ppb,23.002657,72.591912
+12236535,227533,"Rakhial, Ahmedabad - IITM",Ahmedabad,IITM,co,ppb,23.016834,72.625775
+12236537,227533,"Rakhial, Ahmedabad - IITM",Ahmedabad,IITM,no2,ppb,23.016834,72.625775
+12236538,227533,"Rakhial, Ahmedabad - IITM",Ahmedabad,IITM,o3,µg/m³,23.016834,72.625775
+12236539,227533,"Rakhial, Ahmedabad - IITM",Ahmedabad,IITM,pm10,µg/m³,23.016834,72.625775
+12236540,227533,"Rakhial, Ahmedabad - IITM",Ahmedabad,IITM,pm25,µg/m³,23.016834,72.625775
+12236542,227533,"Rakhial, Ahmedabad - IITM",Ahmedabad,IITM,so2,ppb,23.016834,72.625775
+12236526,227534,"Gyaspur, Ahmedabad - IITM",Ahmedabad,IITM,co,ppb,22.977134,72.553024
+12236528,227534,"Gyaspur, Ahmedabad - IITM",Ahmedabad,IITM,no2,ppb,22.977134,72.553024
+12236529,227534,"Gyaspur, Ahmedabad - IITM",Ahmedabad,IITM,o3,µg/m³,22.977134,72.553024
+12236530,227534,"Gyaspur, Ahmedabad - IITM",Ahmedabad,IITM,pm10,µg/m³,22.977134,72.553024
+12236531,227534,"Gyaspur, Ahmedabad - IITM",Ahmedabad,IITM,pm25,µg/m³,22.977134,72.553024
+12236533,227534,"Gyaspur, Ahmedabad - IITM",Ahmedabad,IITM,so2,ppb,22.977134,72.553024
+12236553,227536,"Chandkheda, Ahmedabad - IITM",Ahmedabad,IITM,co,ppb,23.107969,72.574648
+12236555,227536,"Chandkheda, Ahmedabad - IITM",Ahmedabad,IITM,no2,ppb,23.107969,72.574648
+12236556,227536,"Chandkheda, Ahmedabad - IITM",Ahmedabad,IITM,o3,µg/m³,23.107969,72.574648
+12236557,227536,"Chandkheda, Ahmedabad - IITM",Ahmedabad,IITM,pm10,µg/m³,23.107969,72.574648
+12236558,227536,"Chandkheda, Ahmedabad - IITM",Ahmedabad,IITM,pm25,µg/m³,23.107969,72.574648
+12236560,227536,"Chandkheda, Ahmedabad - IITM",Ahmedabad,IITM,so2,ppb,23.107969,72.574648
+12236580,228297,"SVPI Airport Hansol, Ahmedabad - IITM",Ahmedabad,IITM,co,ppb,23.076793,72.627874
+12236582,228297,"SVPI Airport Hansol, Ahmedabad - IITM",Ahmedabad,IITM,no2,ppb,23.076793,72.627874
+12236583,228297,"SVPI Airport Hansol, Ahmedabad - IITM",Ahmedabad,IITM,o3,µg/m³,23.076793,72.627874
+12236584,228297,"SVPI Airport Hansol, Ahmedabad - IITM",Ahmedabad,IITM,pm10,µg/m³,23.076793,72.627874
+12236585,228297,"SVPI Airport Hansol, Ahmedabad - IITM",Ahmedabad,IITM,pm25,µg/m³,23.076793,72.627874
+12236587,228297,"SVPI Airport Hansol, Ahmedabad - IITM",Ahmedabad,IITM,so2,ppb,23.076793,72.627874
+12236571,228300,"SAC ISRO Satellite, Ahmedabad - IITM",Ahmedabad,IITM,co,ppb,23.023389,72.515201
+12236573,228300,"SAC ISRO Satellite, Ahmedabad - IITM",Ahmedabad,IITM,no2,ppb,23.023389,72.515201
+12236574,228300,"SAC ISRO Satellite, Ahmedabad - IITM",Ahmedabad,IITM,o3,µg/m³,23.023389,72.515201
+12236575,228300,"SAC ISRO Satellite, Ahmedabad - IITM",Ahmedabad,IITM,pm10,µg/m³,23.023389,72.515201
+12236576,228300,"SAC ISRO Satellite, Ahmedabad - IITM",Ahmedabad,IITM,pm25,µg/m³,23.023389,72.515201
+12236578,228300,"SAC ISRO Satellite, Ahmedabad - IITM",Ahmedabad,IITM,so2,ppb,23.023389,72.515201
+12236562,228303,"SAC ISRO Bopal, Ahmedabad - IITM",Ahmedabad,IITM,co,ppb,23.041137,72.456691
+12236564,228303,"SAC ISRO Bopal, Ahmedabad - IITM",Ahmedabad,IITM,no2,ppb,23.041137,72.456691
+12236565,228303,"SAC ISRO Bopal, Ahmedabad - IITM",Ahmedabad,IITM,o3,µg/m³,23.041137,72.456691
+12236566,228303,"SAC ISRO Bopal, Ahmedabad - IITM",Ahmedabad,IITM,pm10,µg/m³,23.041137,72.456691
+12236567,228303,"SAC ISRO Bopal, Ahmedabad - IITM",Ahmedabad,IITM,pm25,µg/m³,23.041137,72.456691
+12236569,228303,"SAC ISRO Bopal, Ahmedabad - IITM",Ahmedabad,IITM,so2,ppb,23.041137,72.456691
+12236544,301387,"Raikhad, Ahmedabad - IITM",Ahmedabad,IITM,co,ppb,23.020509,72.579261
+12236546,301387,"Raikhad, Ahmedabad - IITM",Ahmedabad,IITM,no2,ppb,23.020509,72.579261
+12236547,301387,"Raikhad, Ahmedabad - IITM",Ahmedabad,IITM,o3,µg/m³,23.020509,72.579261
+12236548,301387,"Raikhad, Ahmedabad - IITM",Ahmedabad,IITM,pm10,µg/m³,23.020509,72.579261
+12236549,301387,"Raikhad, Ahmedabad - IITM",Ahmedabad,IITM,pm25,µg/m³,23.020509,72.579261
+12236551,301387,"Raikhad, Ahmedabad - IITM",Ahmedabad,IITM,so2,ppb,23.020509,72.579261
+12235438,5551,"Golden Temple, Amritsar - PPCB",Amritsar,PPCB,co,ppb,31.62,74.876512
+12235440,5551,"Golden Temple, Amritsar - PPCB",Amritsar,PPCB,no2,ppb,31.62,74.876512
+12235441,5551,"Golden Temple, Amritsar - PPCB",Amritsar,PPCB,o3,µg/m³,31.62,74.876512
+12235442,5551,"Golden Temple, Amritsar - PPCB",Amritsar,PPCB,pm10,µg/m³,31.62,74.876512
+12235443,5551,"Golden Temple, Amritsar - PPCB",Amritsar,PPCB,pm25,µg/m³,31.62,74.876512
+12235445,5551,"Golden Temple, Amritsar - PPCB",Amritsar,PPCB,so2,ppb,31.62,74.876512
+12235386,5642,"More Chowk Waluj, Aurangabad - MPCB",Aurangabad (Maharashtra),MPCB,co,ppb,19.8389439,75.244448
+12235388,5642,"More Chowk Waluj, Aurangabad - MPCB",Aurangabad (Maharashtra),MPCB,no2,ppb,19.8389439,75.244448
+12235389,5642,"More Chowk Waluj, Aurangabad - MPCB",Aurangabad (Maharashtra),MPCB,o3,µg/m³,19.8389439,75.244448
+12235390,5642,"More Chowk Waluj, Aurangabad - MPCB",Aurangabad (Maharashtra),MPCB,pm10,µg/m³,19.8389439,75.244448
+12235391,5642,"More Chowk Waluj, Aurangabad - MPCB",Aurangabad (Maharashtra),MPCB,pm25,µg/m³,19.8389439,75.244448
+12235393,5642,"More Chowk Waluj, Aurangabad - MPCB",Aurangabad (Maharashtra),MPCB,so2,ppb,19.8389439,75.244448
+12238181,3409460,"MIDC Chilkalthana, Aurangabad - MPCB",Aurangabad (Maharashtra),MPCB,co,ppb,19.87562,75.38731
+12238183,3409460,"MIDC Chilkalthana, Aurangabad - MPCB",Aurangabad (Maharashtra),MPCB,no2,ppb,19.87562,75.38731
+12238184,3409460,"MIDC Chilkalthana, Aurangabad - MPCB",Aurangabad (Maharashtra),MPCB,o3,µg/m³,19.87562,75.38731
+12238185,3409460,"MIDC Chilkalthana, Aurangabad - MPCB",Aurangabad (Maharashtra),MPCB,pm10,µg/m³,19.87562,75.38731
+12238186,3409460,"MIDC Chilkalthana, Aurangabad - MPCB",Aurangabad (Maharashtra),MPCB,pm25,µg/m³,19.87562,75.38731
+12238188,3409460,"MIDC Chilkalthana, Aurangabad - MPCB",Aurangabad (Maharashtra),MPCB,so2,ppb,19.87562,75.38731
+12238190,3409461,"Rachnakar Colony, Aurangabad - MPCB",Aurangabad (Maharashtra),MPCB,co,ppb,19.863756,75.321188
+12238192,3409461,"Rachnakar Colony, Aurangabad - MPCB",Aurangabad (Maharashtra),MPCB,no2,ppb,19.863756,75.321188
+12238193,3409461,"Rachnakar Colony, Aurangabad - MPCB",Aurangabad (Maharashtra),MPCB,o3,µg/m³,19.863756,75.321188
+12238194,3409461,"Rachnakar Colony, Aurangabad - MPCB",Aurangabad (Maharashtra),MPCB,pm10,µg/m³,19.863756,75.321188
+12238195,3409461,"Rachnakar Colony, Aurangabad - MPCB",Aurangabad (Maharashtra),MPCB,pm25,µg/m³,19.863756,75.321188
+12238197,3409461,"Rachnakar Colony, Aurangabad - MPCB",Aurangabad (Maharashtra),MPCB,so2,ppb,19.863756,75.321188
+12235358,5548,"BTM Layout, Bengaluru - CPCB",Bengaluru,CPCB,no2,ppb,12.9135218,77.5950804
+12235359,5548,"BTM Layout, Bengaluru - CPCB",Bengaluru,CPCB,o3,µg/m³,12.9135218,77.5950804
+12235360,5548,"BTM Layout, Bengaluru - CPCB",Bengaluru,CPCB,pm10,µg/m³,12.9135218,77.5950804
+12235361,5548,"BTM Layout, Bengaluru - CPCB",Bengaluru,CPCB,pm25,µg/m³,12.9135218,77.5950804
+12235363,5548,"BTM Layout, Bengaluru - CPCB",Bengaluru,CPCB,so2,ppb,12.9135218,77.5950804
+12235374,5574,"City Railway Station, Bengaluru - KSPCB",Bengaluru,KSPCB,co,ppb,12.9756843,77.5660749
+12235376,5574,"City Railway Station, Bengaluru - KSPCB",Bengaluru,KSPCB,no2,ppb,12.9756843,77.5660749
+12235377,5574,"City Railway Station, Bengaluru - KSPCB",Bengaluru,KSPCB,pm10,µg/m³,12.9756843,77.5660749
+12235378,5574,"City Railway Station, Bengaluru - KSPCB",Bengaluru,KSPCB,so2,ppb,12.9756843,77.5660749
+12235365,5607,"Peenya, Bengaluru - CPCB",Bengaluru,CPCB,co,ppb,13.0270199,77.494094
+12235367,5607,"Peenya, Bengaluru - CPCB",Bengaluru,CPCB,no2,ppb,13.0270199,77.494094
+12235368,5607,"Peenya, Bengaluru - CPCB",Bengaluru,CPCB,o3,µg/m³,13.0270199,77.494094
+12235369,5607,"Peenya, Bengaluru - CPCB",Bengaluru,CPCB,pm10,µg/m³,13.0270199,77.494094
+12235370,5607,"Peenya, Bengaluru - CPCB",Bengaluru,CPCB,pm25,µg/m³,13.0270199,77.494094
+12235372,5607,"Peenya, Bengaluru - CPCB",Bengaluru,CPCB,so2,ppb,13.0270199,77.494094
+12235379,5644,"Sanegurava Halli, Bengaluru - KSPCB",Bengaluru,KSPCB,co,ppb,12.990328,77.5431385
+12235381,5644,"Sanegurava Halli, Bengaluru - KSPCB",Bengaluru,KSPCB,no2,ppb,12.990328,77.5431385
+12235382,5644,"Sanegurava Halli, Bengaluru - KSPCB",Bengaluru,KSPCB,pm10,µg/m³,12.990328,77.5431385
+12235384,5644,"Sanegurava Halli, Bengaluru - KSPCB",Bengaluru,KSPCB,so2,ppb,12.990328,77.5431385
+12235262,6973,"Jayanagar 5th Block, Bengaluru - KSPCB",Bengaluru,KSPCB,co,ppb,12.920984,77.584908
+12235264,6973,"Jayanagar 5th Block, Bengaluru - KSPCB",Bengaluru,KSPCB,no2,ppb,12.920984,77.584908
+12235265,6973,"Jayanagar 5th Block, Bengaluru - KSPCB",Bengaluru,KSPCB,o3,µg/m³,12.920984,77.584908
+12235266,6973,"Jayanagar 5th Block, Bengaluru - KSPCB",Bengaluru,KSPCB,pm10,µg/m³,12.920984,77.584908
+12235267,6973,"Jayanagar 5th Block, Bengaluru - KSPCB",Bengaluru,KSPCB,pm25,µg/m³,12.920984,77.584908
+12235269,6973,"Jayanagar 5th Block, Bengaluru - KSPCB",Bengaluru,KSPCB,so2,ppb,12.920984,77.584908
+12235235,6974,"Bapuji Nagar, Bengaluru - KSPCB",Bengaluru,KSPCB,co,ppb,12.951913,77.539784
+12235237,6974,"Bapuji Nagar, Bengaluru - KSPCB",Bengaluru,KSPCB,no2,ppb,12.951913,77.539784
+12235238,6974,"Bapuji Nagar, Bengaluru - KSPCB",Bengaluru,KSPCB,o3,µg/m³,12.951913,77.539784
+12235239,6974,"Bapuji Nagar, Bengaluru - KSPCB",Bengaluru,KSPCB,pm10,µg/m³,12.951913,77.539784
+12235240,6974,"Bapuji Nagar, Bengaluru - KSPCB",Bengaluru,KSPCB,pm25,µg/m³,12.951913,77.539784
+12235242,6974,"Bapuji Nagar, Bengaluru - KSPCB",Bengaluru,KSPCB,so2,ppb,12.951913,77.539784
+12235280,6975,"Silk Board, Bengaluru - KSPCB",Bengaluru,KSPCB,co,ppb,12.917348,77.622813
+12235282,6975,"Silk Board, Bengaluru - KSPCB",Bengaluru,KSPCB,no2,ppb,12.917348,77.622813
+12235283,6975,"Silk Board, Bengaluru - KSPCB",Bengaluru,KSPCB,o3,µg/m³,12.917348,77.622813
+12235284,6975,"Silk Board, Bengaluru - KSPCB",Bengaluru,KSPCB,pm10,µg/m³,12.917348,77.622813
+12235285,6975,"Silk Board, Bengaluru - KSPCB",Bengaluru,KSPCB,pm25,µg/m³,12.917348,77.622813
+12235287,6975,"Silk Board, Bengaluru - KSPCB",Bengaluru,KSPCB,so2,ppb,12.917348,77.622813
+12235253,6983,"Hombegowda Nagar, Bengaluru - KSPCB",Bengaluru,KSPCB,co,ppb,12.938539,77.5901
+12235255,6983,"Hombegowda Nagar, Bengaluru - KSPCB",Bengaluru,KSPCB,no2,ppb,12.938539,77.5901
+12235256,6983,"Hombegowda Nagar, Bengaluru - KSPCB",Bengaluru,KSPCB,o3,µg/m³,12.938539,77.5901
+12235257,6983,"Hombegowda Nagar, Bengaluru - KSPCB",Bengaluru,KSPCB,pm10,µg/m³,12.938539,77.5901
+12235258,6983,"Hombegowda Nagar, Bengaluru - KSPCB",Bengaluru,KSPCB,pm25,µg/m³,12.938539,77.5901
+12235260,6983,"Hombegowda Nagar, Bengaluru - KSPCB",Bengaluru,KSPCB,so2,ppb,12.938539,77.5901
+12235244,6984,"Hebbal, Bengaluru - KSPCB",Bengaluru,KSPCB,co,ppb,13.029152,77.585901
+12235246,6984,"Hebbal, Bengaluru - KSPCB",Bengaluru,KSPCB,no2,ppb,13.029152,77.585901
+12235247,6984,"Hebbal, Bengaluru - KSPCB",Bengaluru,KSPCB,o3,µg/m³,13.029152,77.585901
+12235248,6984,"Hebbal, Bengaluru - KSPCB",Bengaluru,KSPCB,pm10,µg/m³,13.029152,77.585901
+12235249,6984,"Hebbal, Bengaluru - KSPCB",Bengaluru,KSPCB,pm25,µg/m³,13.029152,77.585901
+12235251,6984,"Hebbal, Bengaluru - KSPCB",Bengaluru,KSPCB,so2,ppb,13.029152,77.585901
+12237568,3409385,"RVCE-Mailasandra, Bengaluru - KSPCB",Bengaluru,KSPCB,co,ppb,12.921418,77.502466
+12237570,3409385,"RVCE-Mailasandra, Bengaluru - KSPCB",Bengaluru,KSPCB,no2,ppb,12.921418,77.502466
+12237571,3409385,"RVCE-Mailasandra, Bengaluru - KSPCB",Bengaluru,KSPCB,o3,µg/m³,12.921418,77.502466
+12237572,3409385,"RVCE-Mailasandra, Bengaluru - KSPCB",Bengaluru,KSPCB,pm10,µg/m³,12.921418,77.502466
+12237573,3409385,"RVCE-Mailasandra, Bengaluru - KSPCB",Bengaluru,KSPCB,pm25,µg/m³,12.921418,77.502466
+12237575,3409385,"RVCE-Mailasandra, Bengaluru - KSPCB",Bengaluru,KSPCB,so2,ppb,12.921418,77.502466
+12237595,3409388,"Kasturi Nagar, Bengaluru - KSPCB",Bengaluru,KSPCB,co,ppb,13.003872,77.664217
+12237597,3409388,"Kasturi Nagar, Bengaluru - KSPCB",Bengaluru,KSPCB,no2,ppb,13.003872,77.664217
+12237598,3409388,"Kasturi Nagar, Bengaluru - KSPCB",Bengaluru,KSPCB,o3,µg/m³,13.003872,77.664217
+12237599,3409388,"Kasturi Nagar, Bengaluru - KSPCB",Bengaluru,KSPCB,pm10,µg/m³,13.003872,77.664217
+12237600,3409388,"Kasturi Nagar, Bengaluru - KSPCB",Bengaluru,KSPCB,pm25,µg/m³,13.003872,77.664217
+12237602,3409388,"Kasturi Nagar, Bengaluru - KSPCB",Bengaluru,KSPCB,so2,ppb,13.003872,77.664217
+12237640,3409393,"Shivapura_Peenya, Bengaluru - KSPCB",Bengaluru,KSPCB,co,ppb,13.0246342,77.5080115
+12237642,3409393,"Shivapura_Peenya, Bengaluru - KSPCB",Bengaluru,KSPCB,no2,ppb,13.0246342,77.5080115
+12237643,3409393,"Shivapura_Peenya, Bengaluru - KSPCB",Bengaluru,KSPCB,o3,µg/m³,13.0246342,77.5080115
+12237644,3409393,"Shivapura_Peenya, Bengaluru - KSPCB",Bengaluru,KSPCB,pm10,µg/m³,13.0246342,77.5080115
+12237645,3409393,"Shivapura_Peenya, Bengaluru - KSPCB",Bengaluru,KSPCB,pm25,µg/m³,13.0246342,77.5080115
+12237647,3409393,"Shivapura_Peenya, Bengaluru - KSPCB",Bengaluru,KSPCB,so2,ppb,13.0246342,77.5080115
+12243003,3409434,"Jigani, Bengaluru - KSPCB",Bengaluru,KSPCB,co,ppb,12.7816279,77.6299145
+12243005,3409434,"Jigani, Bengaluru - KSPCB",Bengaluru,KSPCB,no2,ppb,12.7816279,77.6299145
+12243006,3409434,"Jigani, Bengaluru - KSPCB",Bengaluru,KSPCB,o3,µg/m³,12.7816279,77.6299145
+12243007,3409434,"Jigani, Bengaluru - KSPCB",Bengaluru,KSPCB,pm10,µg/m³,12.7816279,77.6299145
+12243008,3409434,"Jigani, Bengaluru - KSPCB",Bengaluru,KSPCB,pm25,µg/m³,12.7816279,77.6299145
+12243010,3409434,"Jigani, Bengaluru - KSPCB",Bengaluru,KSPCB,so2,ppb,12.7816279,77.6299145
+12236016,10913,"T T Nagar, Bhopal - MPPCB",Bhopal,MPPCB,co,ppb,23.233584,77.400574
+12236018,10913,"T T Nagar, Bhopal - MPPCB",Bhopal,MPPCB,no2,ppb,23.233584,77.400574
+12236019,10913,"T T Nagar, Bhopal - MPPCB",Bhopal,MPPCB,o3,µg/m³,23.233584,77.400574
+12236020,10913,"T T Nagar, Bhopal - MPPCB",Bhopal,MPPCB,pm10,µg/m³,23.233584,77.400574
+12236021,10913,"T T Nagar, Bhopal - MPPCB",Bhopal,MPPCB,pm25,µg/m³,23.233584,77.400574
+12236023,10913,"T T Nagar, Bhopal - MPPCB",Bhopal,MPPCB,so2,ppb,23.233584,77.400574
+12237353,361378,"Paryavaran Parisar, Bhopal - MPPCB",Bhopal,MPPCB,co,ppb,23.210494,77.425409
+12237355,361378,"Paryavaran Parisar, Bhopal - MPPCB",Bhopal,MPPCB,no2,ppb,23.210494,77.425409
+12237356,361378,"Paryavaran Parisar, Bhopal - MPPCB",Bhopal,MPPCB,o3,µg/m³,23.210494,77.425409
+12237357,361378,"Paryavaran Parisar, Bhopal - MPPCB",Bhopal,MPPCB,pm10,µg/m³,23.210494,77.425409
+12237358,361378,"Paryavaran Parisar, Bhopal - MPPCB",Bhopal,MPPCB,pm25,µg/m³,23.210494,77.425409
+12237360,361378,"Paryavaran Parisar, Bhopal - MPPCB",Bhopal,MPPCB,so2,ppb,23.210494,77.425409
+12237806,3409413,"Idgah Hills, Bhopal - MPPCB",Bhopal,MPPCB,co,ppb,23.264759,77.381568
+12237808,3409413,"Idgah Hills, Bhopal - MPPCB",Bhopal,MPPCB,no2,ppb,23.264759,77.381568
+12237809,3409413,"Idgah Hills, Bhopal - MPPCB",Bhopal,MPPCB,o3,µg/m³,23.264759,77.381568
+12237810,3409413,"Idgah Hills, Bhopal - MPPCB",Bhopal,MPPCB,pm10,µg/m³,23.264759,77.381568
+12237811,3409413,"Idgah Hills, Bhopal - MPPCB",Bhopal,MPPCB,pm25,µg/m³,23.264759,77.381568
+12237813,3409413,"Idgah Hills, Bhopal - MPPCB",Bhopal,MPPCB,so2,ppb,23.264759,77.381568
+12238517,3409505,"Lingraj Mandir, Bhubaneswar - OSPCB",Bhubaneswar,OSPCB,co,ppb,20.24079,85.836784
+12238519,3409505,"Lingraj Mandir, Bhubaneswar - OSPCB",Bhubaneswar,OSPCB,no2,ppb,20.24079,85.836784
+12238520,3409505,"Lingraj Mandir, Bhubaneswar - OSPCB",Bhubaneswar,OSPCB,o3,µg/m³,20.24079,85.836784
+12238521,3409505,"Lingraj Mandir, Bhubaneswar - OSPCB",Bhubaneswar,OSPCB,pm10,µg/m³,20.24079,85.836784
+12238522,3409505,"Lingraj Mandir, Bhubaneswar - OSPCB",Bhubaneswar,OSPCB,pm25,µg/m³,20.24079,85.836784
+12238524,3409505,"Lingraj Mandir, Bhubaneswar - OSPCB",Bhubaneswar,OSPCB,so2,ppb,20.24079,85.836784
+12238544,3409508,"Patia, Bhubaneswar - OSPCB",Bhubaneswar,OSPCB,co,ppb,20.34652,85.8163
+12238546,3409508,"Patia, Bhubaneswar - OSPCB",Bhubaneswar,OSPCB,no2,ppb,20.34652,85.8163
+12238547,3409508,"Patia, Bhubaneswar - OSPCB",Bhubaneswar,OSPCB,o3,µg/m³,20.34652,85.8163
+12238548,3409508,"Patia, Bhubaneswar - OSPCB",Bhubaneswar,OSPCB,pm10,µg/m³,20.34652,85.8163
+12238549,3409508,"Patia, Bhubaneswar - OSPCB",Bhubaneswar,OSPCB,pm25,µg/m³,20.34652,85.8163
+12238551,3409508,"Patia, Bhubaneswar - OSPCB",Bhubaneswar,OSPCB,so2,ppb,20.34652,85.8163
+12235971,10914,"Sector-25, Chandigarh - CPCC",Chandigarh,CPCC,co,ppb,30.751462,76.762879
+12235973,10914,"Sector-25, Chandigarh - CPCC",Chandigarh,CPCC,no2,ppb,30.751462,76.762879
+12235974,10914,"Sector-25, Chandigarh - CPCC",Chandigarh,CPCC,o3,µg/m³,30.751462,76.762879
+12235975,10914,"Sector-25, Chandigarh - CPCC",Chandigarh,CPCC,pm10,µg/m³,30.751462,76.762879
+12235976,10914,"Sector-25, Chandigarh - CPCC",Chandigarh,CPCC,pm25,µg/m³,30.751462,76.762879
+12235978,10914,"Sector-25, Chandigarh - CPCC",Chandigarh,CPCC,so2,ppb,30.751462,76.762879
+12236801,233415,"Sector 22, Chandigarh - CPCC",Chandigarh,CPCC,co,ppb,30.735567,76.77571400000001
+12236803,233415,"Sector 22, Chandigarh - CPCC",Chandigarh,CPCC,no2,ppb,30.735567,76.77571400000001
+12236804,233415,"Sector 22, Chandigarh - CPCC",Chandigarh,CPCC,o3,µg/m³,30.735567,76.77571400000001
+12236805,233415,"Sector 22, Chandigarh - CPCC",Chandigarh,CPCC,pm10,µg/m³,30.735567,76.77571400000001
+12236806,233415,"Sector 22, Chandigarh - CPCC",Chandigarh,CPCC,pm25,µg/m³,30.735567,76.77571400000001
+12236808,233415,"Sector 22, Chandigarh - CPCC",Chandigarh,CPCC,so2,ppb,30.735567,76.77571400000001
+12237003,278418,"Sector-53, Chandigarh - CPCC",Chandigarh,CPCC,co,ppb,30.719859000000003,76.738637
+12237005,278418,"Sector-53, Chandigarh - CPCC",Chandigarh,CPCC,no2,ppb,30.719859000000003,76.738637
+12237006,278418,"Sector-53, Chandigarh - CPCC",Chandigarh,CPCC,o3,µg/m³,30.719859000000003,76.738637
+12237007,278418,"Sector-53, Chandigarh - CPCC",Chandigarh,CPCC,pm10,µg/m³,30.719859000000003,76.738637
+12237008,278418,"Sector-53, Chandigarh - CPCC",Chandigarh,CPCC,pm25,µg/m³,30.719859000000003,76.738637
+12237010,278418,"Sector-53, Chandigarh - CPCC",Chandigarh,CPCC,so2,ppb,30.719859000000003,76.738637
+12235648,2586,"Manali, Chennai - CPCB",Chennai,CPCB,co,ppb,13.164544,80.26285
+12235650,2586,"Manali, Chennai - CPCB",Chennai,CPCB,no2,ppb,13.164544,80.26285
+12235651,2586,"Manali, Chennai - CPCB",Chennai,CPCB,o3,µg/m³,13.164544,80.26285
+12235652,2586,"Manali, Chennai - CPCB",Chennai,CPCB,pm10,µg/m³,13.164544,80.26285
+12235653,2586,"Manali, Chennai - CPCB",Chennai,CPCB,pm25,µg/m³,13.164544,80.26285
+12235655,2586,"Manali, Chennai - CPCB",Chennai,CPCB,so2,ppb,13.164544,80.26285
+12235526,5655,"Velachery Res. Area, Chennai - CPCB",Chennai,CPCB,co,ppb,13.0052189,80.2398125
+12235528,5655,"Velachery Res. Area, Chennai - CPCB",Chennai,CPCB,no2,ppb,13.0052189,80.2398125
+12235529,5655,"Velachery Res. Area, Chennai - CPCB",Chennai,CPCB,o3,µg/m³,13.0052189,80.2398125
+12235530,5655,"Velachery Res. Area, Chennai - CPCB",Chennai,CPCB,pm10,µg/m³,13.0052189,80.2398125
+12235531,5655,"Velachery Res. Area, Chennai - CPCB",Chennai,CPCB,pm25,µg/m³,13.0052189,80.2398125
+12235533,5655,"Velachery Res. Area, Chennai - CPCB",Chennai,CPCB,so2,ppb,13.0052189,80.2398125
+12235791,10780,"Manali Village, Chennai - TNPCB",Chennai,TNPCB,co,ppb,13.1662,80.2584
+12235793,10780,"Manali Village, Chennai - TNPCB",Chennai,TNPCB,no2,ppb,13.1662,80.2584
+12235794,10780,"Manali Village, Chennai - TNPCB",Chennai,TNPCB,o3,µg/m³,13.1662,80.2584
+12235795,10780,"Manali Village, Chennai - TNPCB",Chennai,TNPCB,pm10,µg/m³,13.1662,80.2584
+12235796,10780,"Manali Village, Chennai - TNPCB",Chennai,TNPCB,pm25,µg/m³,13.1662,80.2584
+12235798,10780,"Manali Village, Chennai - TNPCB",Chennai,TNPCB,so2,ppb,13.1662,80.2584
+12236294,11578,"Royapuram, Chennai - TNPCB",Chennai,TNPCB,co,ppb,13.1036,80.2909
+12236296,11578,"Royapuram, Chennai - TNPCB",Chennai,TNPCB,no2,ppb,13.1036,80.2909
+12236297,11578,"Royapuram, Chennai - TNPCB",Chennai,TNPCB,o3,µg/m³,13.1036,80.2909
+12236298,11578,"Royapuram, Chennai - TNPCB",Chennai,TNPCB,pm10,µg/m³,13.1036,80.2909
+12236299,11578,"Royapuram, Chennai - TNPCB",Chennai,TNPCB,pm25,µg/m³,13.1036,80.2909
+12236301,11578,"Royapuram, Chennai - TNPCB",Chennai,TNPCB,so2,ppb,13.1036,80.2909
+12236303,11579,"Kodungaiyur, Chennai - TNPCB",Chennai,TNPCB,co,ppb,13.1278,80.2642
+12236305,11579,"Kodungaiyur, Chennai - TNPCB",Chennai,TNPCB,no2,ppb,13.1278,80.2642
+12236306,11579,"Kodungaiyur, Chennai - TNPCB",Chennai,TNPCB,o3,µg/m³,13.1278,80.2642
+12236307,11579,"Kodungaiyur, Chennai - TNPCB",Chennai,TNPCB,pm10,µg/m³,13.1278,80.2642
+12236308,11579,"Kodungaiyur, Chennai - TNPCB",Chennai,TNPCB,pm25,µg/m³,13.1278,80.2642
+12236310,11579,"Kodungaiyur, Chennai - TNPCB",Chennai,TNPCB,so2,ppb,13.1278,80.2642
+12236272,11581,"Arumbakkam, Chennai - TNPCB",Chennai,TNPCB,no2,ppb,13.0664,80.2112
+12236273,11581,"Arumbakkam, Chennai - TNPCB",Chennai,TNPCB,pm10,µg/m³,13.0664,80.2112
+12236274,11581,"Arumbakkam, Chennai - TNPCB",Chennai,TNPCB,pm25,µg/m³,13.0664,80.2112
+12236276,11581,"Arumbakkam, Chennai - TNPCB",Chennai,TNPCB,so2,ppb,13.0664,80.2112
+12236285,12046,"Perungudi, Chennai - TNPCB",Chennai,TNPCB,co,ppb,12.9533,80.2357
+12236287,12046,"Perungudi, Chennai - TNPCB",Chennai,TNPCB,no2,ppb,12.9533,80.2357
+12236288,12046,"Perungudi, Chennai - TNPCB",Chennai,TNPCB,o3,µg/m³,12.9533,80.2357
+12236289,12046,"Perungudi, Chennai - TNPCB",Chennai,TNPCB,pm10,µg/m³,12.9533,80.2357
+12236290,12046,"Perungudi, Chennai - TNPCB",Chennai,TNPCB,pm25,µg/m³,12.9533,80.2357
+12236292,12046,"Perungudi, Chennai - TNPCB",Chennai,TNPCB,so2,ppb,12.9533,80.2357
+12235800,8914,"SIDCO Kurichi, Coimbatore - TNPCB",Coimbatore,TNPCB,co,ppb,10.942451,76.978996
+12235802,8914,"SIDCO Kurichi, Coimbatore - TNPCB",Coimbatore,TNPCB,no2,ppb,10.942451,76.978996
+12235803,8914,"SIDCO Kurichi, Coimbatore - TNPCB",Coimbatore,TNPCB,o3,µg/m³,10.942451,76.978996
+12235804,8914,"SIDCO Kurichi, Coimbatore - TNPCB",Coimbatore,TNPCB,pm10,µg/m³,10.942451,76.978996
+12235805,8914,"SIDCO Kurichi, Coimbatore - TNPCB",Coimbatore,TNPCB,pm25,µg/m³,10.942451,76.978996
+12235807,8914,"SIDCO Kurichi, Coimbatore - TNPCB",Coimbatore,TNPCB,so2,ppb,10.942451,76.978996
+12237075,317035,"Doon University, Dehradun - UKPCB",Dehradun,UKPCB,co,ppb,30.269444,78.044167
+12237077,317035,"Doon University, Dehradun - UKPCB",Dehradun,UKPCB,no2,ppb,30.269444,78.044167
+12237078,317035,"Doon University, Dehradun - UKPCB",Dehradun,UKPCB,o3,µg/m³,30.269444,78.044167
+12237079,317035,"Doon University, Dehradun - UKPCB",Dehradun,UKPCB,pm10,µg/m³,30.269444,78.044167
+12237080,317035,"Doon University, Dehradun - UKPCB",Dehradun,UKPCB,pm25,µg/m³,30.269444,78.044167
+12237082,317035,"Doon University, Dehradun - UKPCB",Dehradun,UKPCB,so2,ppb,30.269444,78.044167
+12234782,17,"R K Puram, Delhi - DPCC",Delhi,DPCC,co,ppb,28.563262,77.186937
+12234784,17,"R K Puram, Delhi - DPCC",Delhi,DPCC,no2,ppb,28.563262,77.186937
+12234785,17,"R K Puram, Delhi - DPCC",Delhi,DPCC,o3,µg/m³,28.563262,77.186937
+12234786,17,"R K Puram, Delhi - DPCC",Delhi,DPCC,pm10,µg/m³,28.563262,77.186937
+12234787,17,"R K Puram, Delhi - DPCC",Delhi,DPCC,pm25,µg/m³,28.563262,77.186937
+12234789,17,"R K Puram, Delhi - DPCC",Delhi,DPCC,so2,ppb,28.563262,77.186937
+12234791,50,"Punjabi Bagh, Delhi - DPCC",Delhi,DPCC,co,ppb,28.674045,77.131023
+12234793,50,"Punjabi Bagh, Delhi - DPCC",Delhi,DPCC,no2,ppb,28.674045,77.131023
+12234794,50,"Punjabi Bagh, Delhi - DPCC",Delhi,DPCC,o3,µg/m³,28.674045,77.131023
+12234795,50,"Punjabi Bagh, Delhi - DPCC",Delhi,DPCC,pm10,µg/m³,28.674045,77.131023
+12234796,50,"Punjabi Bagh, Delhi - DPCC",Delhi,DPCC,pm25,µg/m³,28.674045,77.131023
+12234798,50,"Punjabi Bagh, Delhi - DPCC",Delhi,DPCC,so2,ppb,28.674045,77.131023
+12235605,235,"Anand Vihar, New Delhi - DPCC",Delhi,DPCC,co,ppb,28.646835,77.316032
+12235607,235,"Anand Vihar, New Delhi - DPCC",Delhi,DPCC,no2,ppb,28.646835,77.316032
+12235608,235,"Anand Vihar, New Delhi - DPCC",Delhi,DPCC,o3,µg/m³,28.646835,77.316032
+12235609,235,"Anand Vihar, New Delhi - DPCC",Delhi,DPCC,pm10,µg/m³,28.646835,77.316032
+12235610,235,"Anand Vihar, New Delhi - DPCC",Delhi,DPCC,pm25,µg/m³,28.646835,77.316032
+12235612,235,"Anand Vihar, New Delhi - DPCC",Delhi,DPCC,so2,ppb,28.646835,77.316032
+12234697,5404,"Pusa, Delhi - IMD",Delhi,IMD,co,ppb,28.639645,77.146263
+12234699,5404,"Pusa, Delhi - IMD",Delhi,IMD,no2,ppb,28.639645,77.146263
+12234700,5404,"Pusa, Delhi - IMD",Delhi,IMD,o3,µg/m³,28.639645,77.146263
+12234701,5404,"Pusa, Delhi - IMD",Delhi,IMD,pm10,µg/m³,28.639645,77.146263
+12234702,5404,"Pusa, Delhi - IMD",Delhi,IMD,pm25,µg/m³,28.639645,77.146263
+12234679,5541,"Burari Crossing, New Delhi - IMD",Delhi,IMD,co,ppb,28.7256504,77.2011573
+12234681,5541,"Burari Crossing, New Delhi - IMD",Delhi,IMD,no2,ppb,28.7256504,77.2011573
+12234682,5541,"Burari Crossing, New Delhi - IMD",Delhi,IMD,o3,µg/m³,28.7256504,77.2011573
+12234683,5541,"Burari Crossing, New Delhi - IMD",Delhi,IMD,pm10,µg/m³,28.7256504,77.2011573
+12234684,5541,"Burari Crossing, New Delhi - IMD",Delhi,IMD,pm25,µg/m³,28.7256504,77.2011573
+12234703,5570,"Aya Nagar, New Delhi - IMD",Delhi,IMD,co,ppb,28.474261,77.131606
+12234705,5570,"Aya Nagar, New Delhi - IMD",Delhi,IMD,no2,ppb,28.474261,77.131606
+12234706,5570,"Aya Nagar, New Delhi - IMD",Delhi,IMD,o3,µg/m³,28.474261,77.131606
+12234707,5570,"Aya Nagar, New Delhi - IMD",Delhi,IMD,pm10,µg/m³,28.474261,77.131606
+12234708,5570,"Aya Nagar, New Delhi - IMD",Delhi,IMD,pm25,µg/m³,28.474261,77.131606
+12234764,5586,"Sirifort, Delhi - CPCB",Delhi,CPCB,co,ppb,28.5504249,77.2159377
+12234766,5586,"Sirifort, Delhi - CPCB",Delhi,CPCB,no2,ppb,28.5504249,77.2159377
+12234767,5586,"Sirifort, Delhi - CPCB",Delhi,CPCB,o3,µg/m³,28.5504249,77.2159377
+12234768,5586,"Sirifort, Delhi - CPCB",Delhi,CPCB,pm10,µg/m³,28.5504249,77.2159377
+12234769,5586,"Sirifort, Delhi - CPCB",Delhi,CPCB,pm25,µg/m³,28.5504249,77.2159377
+12234771,5586,"Sirifort, Delhi - CPCB",Delhi,CPCB,so2,ppb,28.5504249,77.2159377
+12234685,5610,"North Campus, DU, Delhi - IMD",Delhi,IMD,co,ppb,28.6573814,77.1585447
+12234687,5610,"North Campus, DU, Delhi - IMD",Delhi,IMD,no2,ppb,28.6573814,77.1585447
+12234688,5610,"North Campus, DU, Delhi - IMD",Delhi,IMD,o3,µg/m³,28.6573814,77.1585447
+12234689,5610,"North Campus, DU, Delhi - IMD",Delhi,IMD,pm10,µg/m³,28.6573814,77.1585447
+12234690,5610,"North Campus, DU, Delhi - IMD",Delhi,IMD,pm25,µg/m³,28.6573814,77.1585447
+12234748,5613,"ITO, New Delhi - CPCB",Delhi,CPCB,co,ppb,28.628624,77.24106
+12234750,5613,"ITO, New Delhi - CPCB",Delhi,CPCB,no2,ppb,28.628624,77.24106
+12234751,5613,"ITO, New Delhi - CPCB",Delhi,CPCB,o3,µg/m³,28.628624,77.24106
+12234752,5613,"ITO, New Delhi - CPCB",Delhi,CPCB,pm10,µg/m³,28.628624,77.24106
+12234753,5613,"ITO, New Delhi - CPCB",Delhi,CPCB,pm25,µg/m³,28.628624,77.24106
+12234754,5613,"ITO, New Delhi - CPCB",Delhi,CPCB,so2,ppb,28.628624,77.24106
+12234739,5622,"NSIT Dwarka, Delhi - CPCB",Delhi,CPCB,co,ppb,28.60909,77.0325413
+12234741,5622,"NSIT Dwarka, Delhi - CPCB",Delhi,CPCB,no2,ppb,28.60909,77.0325413
+12234742,5622,"NSIT Dwarka, Delhi - CPCB",Delhi,CPCB,o3,µg/m³,28.60909,77.0325413
+12234743,5622,"NSIT Dwarka, Delhi - CPCB",Delhi,CPCB,pm10,µg/m³,28.60909,77.0325413
+12234744,5622,"NSIT Dwarka, Delhi - CPCB",Delhi,CPCB,pm25,µg/m³,28.60909,77.0325413
+12234746,5622,"NSIT Dwarka, Delhi - CPCB",Delhi,CPCB,so2,ppb,28.60909,77.0325413
+12234755,5626,"DTU, New Delhi - CPCB",Delhi,CPCB,co,ppb,28.7500499,77.1112615
+12234757,5626,"DTU, New Delhi - CPCB",Delhi,CPCB,no2,ppb,28.7500499,77.1112615
+12234758,5626,"DTU, New Delhi - CPCB",Delhi,CPCB,o3,µg/m³,28.7500499,77.1112615
+12234759,5626,"DTU, New Delhi - CPCB",Delhi,CPCB,pm10,µg/m³,28.7500499,77.1112615
+12234760,5626,"DTU, New Delhi - CPCB",Delhi,CPCB,pm25,µg/m³,28.7500499,77.1112615
+12234762,5626,"DTU, New Delhi - CPCB",Delhi,CPCB,so2,ppb,28.7500499,77.1112615
+12234673,5627,"CRRI Mathura Road, New Delhi - IMD",Delhi,IMD,co,ppb,28.5512005,77.2735737
+12234675,5627,"CRRI Mathura Road, New Delhi - IMD",Delhi,IMD,no2,ppb,28.5512005,77.2735737
+12234676,5627,"CRRI Mathura Road, New Delhi - IMD",Delhi,IMD,o3,µg/m³,28.5512005,77.2735737
+12234677,5627,"CRRI Mathura Road, New Delhi - IMD",Delhi,IMD,pm10,µg/m³,28.5512005,77.2735737
+12234678,5627,"CRRI Mathura Road, New Delhi - IMD",Delhi,IMD,pm25,µg/m³,28.5512005,77.2735737
+12234721,5630,"Shadipur, Delhi - CPCB",Delhi,CPCB,co,ppb,28.6514781,77.1473105
+12234723,5630,"Shadipur, Delhi - CPCB",Delhi,CPCB,no2,ppb,28.6514781,77.1473105
+12234724,5630,"Shadipur, Delhi - CPCB",Delhi,CPCB,o3,µg/m³,28.6514781,77.1473105
+12234725,5630,"Shadipur, Delhi - CPCB",Delhi,CPCB,pm10,µg/m³,28.6514781,77.1473105
+12234726,5630,"Shadipur, Delhi - CPCB",Delhi,CPCB,pm25,µg/m³,28.6514781,77.1473105
+12234728,5630,"Shadipur, Delhi - CPCB",Delhi,CPCB,so2,ppb,28.6514781,77.1473105
+12234709,5634,"Lodhi Road, New Delhi - IMD",Delhi,IMD,co,ppb,28.5918245,77.2273074
+12234711,5634,"Lodhi Road, New Delhi - IMD",Delhi,IMD,no2,ppb,28.5918245,77.2273074
+12234712,5634,"Lodhi Road, New Delhi - IMD",Delhi,IMD,o3,µg/m³,28.5918245,77.2273074
+12234713,5634,"Lodhi Road, New Delhi - IMD",Delhi,IMD,pm10,µg/m³,28.5918245,77.2273074
+12234714,5634,"Lodhi Road, New Delhi - IMD",Delhi,IMD,pm25,µg/m³,28.5918245,77.2273074
+12234691,5650,"IGI Airport (T3), Delhi - IMD",Delhi,IMD,co,ppb,28.5627763,77.1180053
+12234693,5650,"IGI Airport (T3), Delhi - IMD",Delhi,IMD,no2,ppb,28.5627763,77.1180053
+12234694,5650,"IGI Airport (T3), Delhi - IMD",Delhi,IMD,o3,µg/m³,28.5627763,77.1180053
+12234695,5650,"IGI Airport (T3), Delhi - IMD",Delhi,IMD,pm10,µg/m³,28.5627763,77.1180053
+12234696,5650,"IGI Airport (T3), Delhi - IMD",Delhi,IMD,pm25,µg/m³,28.5627763,77.1180053
+12235316,6356,"Pusa, Delhi - DPCC",Delhi,DPCC,co,ppb,28.639645,77.146262
+12235318,6356,"Pusa, Delhi - DPCC",Delhi,DPCC,no2,ppb,28.639645,77.146262
+12235319,6356,"Pusa, Delhi - DPCC",Delhi,DPCC,o3,µg/m³,28.639645,77.146262
+12235320,6356,"Pusa, Delhi - DPCC",Delhi,DPCC,pm10,µg/m³,28.639645,77.146262
+12235321,6356,"Pusa, Delhi - DPCC",Delhi,DPCC,pm25,µg/m³,28.639645,77.146262
+12235323,6356,"Pusa, Delhi - DPCC",Delhi,DPCC,so2,ppb,28.639645,77.146262
+12234773,6358,"Mandir Marg, New Delhi - DPCC",Delhi,DPCC,co,ppb,28.636429,77.201067
+12234775,6358,"Mandir Marg, New Delhi - DPCC",Delhi,DPCC,no2,ppb,28.636429,77.201067
+12234776,6358,"Mandir Marg, New Delhi - DPCC",Delhi,DPCC,o3,µg/m³,28.636429,77.201067
+12234777,6358,"Mandir Marg, New Delhi - DPCC",Delhi,DPCC,pm10,µg/m³,28.636429,77.201067
+12234778,6358,"Mandir Marg, New Delhi - DPCC",Delhi,DPCC,pm25,µg/m³,28.636429,77.201067
+12234780,6358,"Mandir Marg, New Delhi - DPCC",Delhi,DPCC,so2,ppb,28.636429,77.201067
+12234730,6359,"IHBAS, Dilshad Garden,New Delhi - CPCB",Delhi,CPCB,co,ppb,28.6811736,77.3025234
+12234732,6359,"IHBAS, Dilshad Garden,New Delhi - CPCB",Delhi,CPCB,no2,ppb,28.6811736,77.3025234
+12234733,6359,"IHBAS, Dilshad Garden,New Delhi - CPCB",Delhi,CPCB,o3,µg/m³,28.6811736,77.3025234
+12234734,6359,"IHBAS, Dilshad Garden,New Delhi - CPCB",Delhi,CPCB,pm10,µg/m³,28.6811736,77.3025234
+12234735,6359,"IHBAS, Dilshad Garden,New Delhi - CPCB",Delhi,CPCB,pm25,µg/m³,28.6811736,77.3025234
+12234737,6359,"IHBAS, Dilshad Garden,New Delhi - CPCB",Delhi,CPCB,so2,ppb,28.6811736,77.3025234
+12235042,6929,"Major Dhyan Chand National Stadium, Delhi - DPCC",Delhi,DPCC,co,ppb,28.611281,77.237738
+12235044,6929,"Major Dhyan Chand National Stadium, Delhi - DPCC",Delhi,DPCC,no2,ppb,28.611281,77.237738
+12235045,6929,"Major Dhyan Chand National Stadium, Delhi - DPCC",Delhi,DPCC,o3,µg/m³,28.611281,77.237738
+12235046,6929,"Major Dhyan Chand National Stadium, Delhi - DPCC",Delhi,DPCC,pm10,µg/m³,28.611281,77.237738
+12235047,6929,"Major Dhyan Chand National Stadium, Delhi - DPCC",Delhi,DPCC,pm25,µg/m³,28.611281,77.237738
+12235049,6929,"Major Dhyan Chand National Stadium, Delhi - DPCC",Delhi,DPCC,so2,ppb,28.611281,77.237738
+12235015,6931,"Dwarka-Sector 8, Delhi - DPCC",Delhi,DPCC,co,ppb,28.5710274,77.0719006
+12235017,6931,"Dwarka-Sector 8, Delhi - DPCC",Delhi,DPCC,no2,ppb,28.5710274,77.0719006
+12235018,6931,"Dwarka-Sector 8, Delhi - DPCC",Delhi,DPCC,o3,µg/m³,28.5710274,77.0719006
+12235019,6931,"Dwarka-Sector 8, Delhi - DPCC",Delhi,DPCC,pm10,µg/m³,28.5710274,77.0719006
+12235020,6931,"Dwarka-Sector 8, Delhi - DPCC",Delhi,DPCC,pm25,µg/m³,28.5710274,77.0719006
+12235022,6931,"Dwarka-Sector 8, Delhi - DPCC",Delhi,DPCC,so2,ppb,28.5710274,77.0719006
+12235693,6932,"Alipur, Delhi - DPCC",Delhi,DPCC,co,ppb,28.815329,77.15301
+12235695,6932,"Alipur, Delhi - DPCC",Delhi,DPCC,no2,ppb,28.815329,77.15301
+12235696,6932,"Alipur, Delhi - DPCC",Delhi,DPCC,o3,µg/m³,28.815329,77.15301
+12235697,6932,"Alipur, Delhi - DPCC",Delhi,DPCC,pm10,µg/m³,28.815329,77.15301
+12235698,6932,"Alipur, Delhi - DPCC",Delhi,DPCC,pm25,µg/m³,28.815329,77.15301
+12235700,6932,"Alipur, Delhi - DPCC",Delhi,DPCC,so2,ppb,28.815329,77.15301
+12235006,6934,"Dr. Karni Singh Shooting Range, Delhi - DPCC",Delhi,DPCC,co,ppb,28.498571,77.26484
+12235008,6934,"Dr. Karni Singh Shooting Range, Delhi - DPCC",Delhi,DPCC,no2,ppb,28.498571,77.26484
+12235009,6934,"Dr. Karni Singh Shooting Range, Delhi - DPCC",Delhi,DPCC,o3,µg/m³,28.498571,77.26484
+12235010,6934,"Dr. Karni Singh Shooting Range, Delhi - DPCC",Delhi,DPCC,pm10,µg/m³,28.498571,77.26484
+12235011,6934,"Dr. Karni Singh Shooting Range, Delhi - DPCC",Delhi,DPCC,pm25,µg/m³,28.498571,77.26484
+12235013,6934,"Dr. Karni Singh Shooting Range, Delhi - DPCC",Delhi,DPCC,so2,ppb,28.498571,77.26484
+12235128,6938,"Vivek Vihar, Delhi - DPCC",Delhi,DPCC,co,ppb,28.672342,77.31526
+12235130,6938,"Vivek Vihar, Delhi - DPCC",Delhi,DPCC,no2,ppb,28.672342,77.31526
+12235131,6938,"Vivek Vihar, Delhi - DPCC",Delhi,DPCC,o3,µg/m³,28.672342,77.31526
+12235132,6938,"Vivek Vihar, Delhi - DPCC",Delhi,DPCC,pm10,µg/m³,28.672342,77.31526
+12235133,6938,"Vivek Vihar, Delhi - DPCC",Delhi,DPCC,pm25,µg/m³,28.672342,77.31526
+12235135,6938,"Vivek Vihar, Delhi - DPCC",Delhi,DPCC,so2,ppb,28.672342,77.31526
+12235033,6957,"Jawaharlal Nehru Stadium, Delhi - DPCC",Delhi,DPCC,co,ppb,28.58028,77.233829
+12235035,6957,"Jawaharlal Nehru Stadium, Delhi - DPCC",Delhi,DPCC,no2,ppb,28.58028,77.233829
+12235036,6957,"Jawaharlal Nehru Stadium, Delhi - DPCC",Delhi,DPCC,o3,µg/m³,28.58028,77.233829
+12235037,6957,"Jawaharlal Nehru Stadium, Delhi - DPCC",Delhi,DPCC,pm10,µg/m³,28.58028,77.233829
+12235038,6957,"Jawaharlal Nehru Stadium, Delhi - DPCC",Delhi,DPCC,pm25,µg/m³,28.58028,77.233829
+12235040,6957,"Jawaharlal Nehru Stadium, Delhi - DPCC",Delhi,DPCC,so2,ppb,28.58028,77.233829
+12235096,6960,"Patparganj, Delhi - DPCC",Delhi,DPCC,co,ppb,28.623748,77.287205
+12235098,6960,"Patparganj, Delhi - DPCC",Delhi,DPCC,no2,ppb,28.623748,77.287205
+12235099,6960,"Patparganj, Delhi - DPCC",Delhi,DPCC,o3,µg/m³,28.623748,77.287205
+12235100,6960,"Patparganj, Delhi - DPCC",Delhi,DPCC,pm10,µg/m³,28.623748,77.287205
+12235101,6960,"Patparganj, Delhi - DPCC",Delhi,DPCC,pm25,µg/m³,28.623748,77.287205
+12235103,6960,"Patparganj, Delhi - DPCC",Delhi,DPCC,so2,ppb,28.623748,77.287205
+12235024,8235,"Jahangirpuri, Delhi - DPCC",Delhi,DPCC,co,ppb,28.73282,77.170633
+12235026,8235,"Jahangirpuri, Delhi - DPCC",Delhi,DPCC,no2,ppb,28.73282,77.170633
+12235027,8235,"Jahangirpuri, Delhi - DPCC",Delhi,DPCC,o3,µg/m³,28.73282,77.170633
+12235028,8235,"Jahangirpuri, Delhi - DPCC",Delhi,DPCC,pm10,µg/m³,28.73282,77.170633
+12235029,8235,"Jahangirpuri, Delhi - DPCC",Delhi,DPCC,pm25,µg/m³,28.73282,77.170633
+12235031,8235,"Jahangirpuri, Delhi - DPCC",Delhi,DPCC,so2,ppb,28.73282,77.170633
+12235069,8239,"Okhla Phase-2, Delhi - DPCC",Delhi,DPCC,co,ppb,28.530785,77.271255
+12235071,8239,"Okhla Phase-2, Delhi - DPCC",Delhi,DPCC,no2,ppb,28.530785,77.271255
+12235072,8239,"Okhla Phase-2, Delhi - DPCC",Delhi,DPCC,o3,µg/m³,28.530785,77.271255
+12235073,8239,"Okhla Phase-2, Delhi - DPCC",Delhi,DPCC,pm10,µg/m³,28.530785,77.271255
+12235074,8239,"Okhla Phase-2, Delhi - DPCC",Delhi,DPCC,pm25,µg/m³,28.530785,77.271255
+12235076,8239,"Okhla Phase-2, Delhi - DPCC",Delhi,DPCC,so2,ppb,28.530785,77.271255
+12235078,8365,"Nehru Nagar, Delhi - DPCC",Delhi,DPCC,co,ppb,28.56789,77.250515
+12235080,8365,"Nehru Nagar, Delhi - DPCC",Delhi,DPCC,no2,ppb,28.56789,77.250515
+12235081,8365,"Nehru Nagar, Delhi - DPCC",Delhi,DPCC,o3,µg/m³,28.56789,77.250515
+12235082,8365,"Nehru Nagar, Delhi - DPCC",Delhi,DPCC,pm10,µg/m³,28.56789,77.250515
+12235083,8365,"Nehru Nagar, Delhi - DPCC",Delhi,DPCC,pm25,µg/m³,28.56789,77.250515
+12235085,8365,"Nehru Nagar, Delhi - DPCC",Delhi,DPCC,so2,ppb,28.56789,77.250515
+12235289,8472,"Bawana, Delhi - DPCC",Delhi,DPCC,co,ppb,28.7762,77.051074
+12235291,8472,"Bawana, Delhi - DPCC",Delhi,DPCC,no2,ppb,28.7762,77.051074
+12235292,8472,"Bawana, Delhi - DPCC",Delhi,DPCC,o3,µg/m³,28.7762,77.051074
+12235293,8472,"Bawana, Delhi - DPCC",Delhi,DPCC,pm10,µg/m³,28.7762,77.051074
+12235294,8472,"Bawana, Delhi - DPCC",Delhi,DPCC,pm25,µg/m³,28.7762,77.051074
+12235296,8472,"Bawana, Delhi - DPCC",Delhi,DPCC,so2,ppb,28.7762,77.051074
+12235105,8475,"Sonia Vihar, Delhi - DPCC",Delhi,DPCC,co,ppb,28.710508,77.249485
+12235107,8475,"Sonia Vihar, Delhi - DPCC",Delhi,DPCC,no2,ppb,28.710508,77.249485
+12235108,8475,"Sonia Vihar, Delhi - DPCC",Delhi,DPCC,o3,µg/m³,28.710508,77.249485
+12235109,8475,"Sonia Vihar, Delhi - DPCC",Delhi,DPCC,pm10,µg/m³,28.710508,77.249485
+12235110,8475,"Sonia Vihar, Delhi - DPCC",Delhi,DPCC,pm25,µg/m³,28.710508,77.249485
+12235112,8475,"Sonia Vihar, Delhi - DPCC",Delhi,DPCC,so2,ppb,28.710508,77.249485
+12235119,8915,"Wazirpur, Delhi - DPCC",Delhi,DPCC,co,ppb,28.699793,77.165453
+12235121,8915,"Wazirpur, Delhi - DPCC",Delhi,DPCC,no2,ppb,28.699793,77.165453
+12235122,8915,"Wazirpur, Delhi - DPCC",Delhi,DPCC,o3,µg/m³,28.699793,77.165453
+12235123,8915,"Wazirpur, Delhi - DPCC",Delhi,DPCC,pm10,µg/m³,28.699793,77.165453
+12235124,8915,"Wazirpur, Delhi - DPCC",Delhi,DPCC,pm25,µg/m³,28.699793,77.165453
+12235126,8915,"Wazirpur, Delhi - DPCC",Delhi,DPCC,so2,ppb,28.699793,77.165453
+12234997,8917,"Ashok Vihar, Delhi - DPCC",Delhi,DPCC,co,ppb,28.695381,77.181665
+12234999,8917,"Ashok Vihar, Delhi - DPCC",Delhi,DPCC,no2,ppb,28.695381,77.181665
+12235000,8917,"Ashok Vihar, Delhi - DPCC",Delhi,DPCC,o3,µg/m³,28.695381,77.181665
+12235001,8917,"Ashok Vihar, Delhi - DPCC",Delhi,DPCC,pm10,µg/m³,28.695381,77.181665
+12235002,8917,"Ashok Vihar, Delhi - DPCC",Delhi,DPCC,pm25,µg/m³,28.695381,77.181665
+12235004,8917,"Ashok Vihar, Delhi - DPCC",Delhi,DPCC,so2,ppb,28.695381,77.181665
+12235307,10484,"Sri Aurobindo Marg, Delhi - DPCC",Delhi,DPCC,co,ppb,28.531346,77.190156
+12235309,10484,"Sri Aurobindo Marg, Delhi - DPCC",Delhi,DPCC,no2,ppb,28.531346,77.190156
+12235310,10484,"Sri Aurobindo Marg, Delhi - DPCC",Delhi,DPCC,o3,µg/m³,28.531346,77.190156
+12235311,10484,"Sri Aurobindo Marg, Delhi - DPCC",Delhi,DPCC,pm10,µg/m³,28.531346,77.190156
+12235312,10484,"Sri Aurobindo Marg, Delhi - DPCC",Delhi,DPCC,pm25,µg/m³,28.531346,77.190156
+12235314,10484,"Sri Aurobindo Marg, Delhi - DPCC",Delhi,DPCC,so2,ppb,28.531346,77.190156
+12235051,10485,"Narela, Delhi - DPCC",Delhi,DPCC,co,ppb,28.822836,77.101981
+12235053,10485,"Narela, Delhi - DPCC",Delhi,DPCC,no2,ppb,28.822836,77.101981
+12235054,10485,"Narela, Delhi - DPCC",Delhi,DPCC,o3,µg/m³,28.822836,77.101981
+12235055,10485,"Narela, Delhi - DPCC",Delhi,DPCC,pm10,µg/m³,28.822836,77.101981
+12235056,10485,"Narela, Delhi - DPCC",Delhi,DPCC,pm25,µg/m³,28.822836,77.101981
+12235058,10485,"Narela, Delhi - DPCC",Delhi,DPCC,so2,ppb,28.822836,77.101981
+12235298,10486,"Mundka, Delhi - DPCC",Delhi,DPCC,co,ppb,28.684678,77.076574
+12235300,10486,"Mundka, Delhi - DPCC",Delhi,DPCC,no2,ppb,28.684678,77.076574
+12235301,10486,"Mundka, Delhi - DPCC",Delhi,DPCC,o3,µg/m³,28.684678,77.076574
+12235302,10486,"Mundka, Delhi - DPCC",Delhi,DPCC,pm10,µg/m³,28.684678,77.076574
+12235303,10486,"Mundka, Delhi - DPCC",Delhi,DPCC,pm25,µg/m³,28.684678,77.076574
+12235305,10486,"Mundka, Delhi - DPCC",Delhi,DPCC,so2,ppb,28.684678,77.076574
+12235060,10488,"Najafgarh, Delhi - DPCC",Delhi,DPCC,co,ppb,28.570173,76.933762
+12235062,10488,"Najafgarh, Delhi - DPCC",Delhi,DPCC,no2,ppb,28.570173,76.933762
+12235063,10488,"Najafgarh, Delhi - DPCC",Delhi,DPCC,o3,µg/m³,28.570173,76.933762
+12235064,10488,"Najafgarh, Delhi - DPCC",Delhi,DPCC,pm10,µg/m³,28.570173,76.933762
+12235065,10488,"Najafgarh, Delhi - DPCC",Delhi,DPCC,pm25,µg/m³,28.570173,76.933762
+12235067,10488,"Najafgarh, Delhi - DPCC",Delhi,DPCC,so2,ppb,28.570173,76.933762
+12235087,10831,"Rohini, Delhi - DPCC",Delhi,DPCC,co,ppb,28.732528,77.11992
+12235089,10831,"Rohini, Delhi - DPCC",Delhi,DPCC,no2,ppb,28.732528,77.11992
+12235090,10831,"Rohini, Delhi - DPCC",Delhi,DPCC,o3,µg/m³,28.732528,77.11992
+12235091,10831,"Rohini, Delhi - DPCC",Delhi,DPCC,pm10,µg/m³,28.732528,77.11992
+12235092,10831,"Rohini, Delhi - DPCC",Delhi,DPCC,pm25,µg/m³,28.732528,77.11992
+12235094,10831,"Rohini, Delhi - DPCC",Delhi,DPCC,so2,ppb,28.732528,77.11992
+12236356,11603,"Chandni Chowk, Delhi - IITM",Delhi,IITM,co,ppb,28.656756,77.227234
+12236358,11603,"Chandni Chowk, Delhi - IITM",Delhi,IITM,no2,ppb,28.656756,77.227234
+12236359,11603,"Chandni Chowk, Delhi - IITM",Delhi,IITM,o3,µg/m³,28.656756,77.227234
+12236360,11603,"Chandni Chowk, Delhi - IITM",Delhi,IITM,pm10,µg/m³,28.656756,77.227234
+12236361,11603,"Chandni Chowk, Delhi - IITM",Delhi,IITM,pm25,µg/m³,28.656756,77.227234
+12236363,11603,"Chandni Chowk, Delhi - IITM",Delhi,IITM,so2,ppb,28.656756,77.227234
+12236374,11607,"Lodhi Road, Delhi - IITM",Delhi,IITM,no2,ppb,28.588333,77.221667
+12236375,11607,"Lodhi Road, Delhi - IITM",Delhi,IITM,pm10,µg/m³,28.588333,77.221667
+12236376,11607,"Lodhi Road, Delhi - IITM",Delhi,IITM,pm25,µg/m³,28.588333,77.221667
+12236378,11607,"Lodhi Road, Delhi - IITM",Delhi,IITM,so2,ppb,28.588333,77.221667
+14769468,6148686,"IIT Delhi, Delhi - IITM",Delhi,IITM,co,ppb,28.54246,77.191651
+14769470,6148686,"IIT Delhi, Delhi - IITM",Delhi,IITM,no2,ppb,28.54246,77.191651
+14769472,6148686,"IIT Delhi, Delhi - IITM",Delhi,IITM,o3,µg/m³,28.54246,77.191651
+14769473,6148686,"IIT Delhi, Delhi - IITM",Delhi,IITM,pm10,µg/m³,28.54246,77.191651
+14769474,6148686,"IIT Delhi, Delhi - IITM",Delhi,IITM,pm25,µg/m³,28.54246,77.191651
+15554202,6254594,"Talkatora Garden, Delhi - DPCC",Delhi,DPCC,co,ppb,28.62181,77.1944633
+15554204,6254594,"Talkatora Garden, Delhi - DPCC",Delhi,DPCC,no2,ppb,28.62181,77.1944633
+15554206,6254594,"Talkatora Garden, Delhi - DPCC",Delhi,DPCC,o3,µg/m³,28.62181,77.1944633
+15554207,6254594,"Talkatora Garden, Delhi - DPCC",Delhi,DPCC,pm10,µg/m³,28.62181,77.1944633
+15554208,6254594,"Talkatora Garden, Delhi - DPCC",Delhi,DPCC,pm25,µg/m³,28.62181,77.1944633
+15554210,6254594,"Talkatora Garden, Delhi - DPCC",Delhi,DPCC,so2,ppb,28.62181,77.1944633
+15554698,6254663,"JNU, Delhi - DPCC",Delhi,DPCC,co,ppb,28.540721,77.168544
+15554700,6254663,"JNU, Delhi - DPCC",Delhi,DPCC,no2,ppb,28.540721,77.168544
+15554702,6254663,"JNU, Delhi - DPCC",Delhi,DPCC,o3,µg/m³,28.540721,77.168544
+15554703,6254663,"JNU, Delhi - DPCC",Delhi,DPCC,pm10,µg/m³,28.540721,77.168544
+15554704,6254663,"JNU, Delhi - DPCC",Delhi,DPCC,pm25,µg/m³,28.540721,77.168544
+15554706,6254663,"JNU, Delhi - DPCC",Delhi,DPCC,so2,ppb,28.540721,77.168544
+15554710,6254664,"NSUT Jaffarpur, Delhi - DPCC",Delhi,DPCC,co,ppb,28.594004,76.909423
+15554712,6254664,"NSUT Jaffarpur, Delhi - DPCC",Delhi,DPCC,no2,ppb,28.594004,76.909423
+15554714,6254664,"NSUT Jaffarpur, Delhi - DPCC",Delhi,DPCC,o3,µg/m³,28.594004,76.909423
+15554715,6254664,"NSUT Jaffarpur, Delhi - DPCC",Delhi,DPCC,pm10,µg/m³,28.594004,76.909423
+15554716,6254664,"NSUT Jaffarpur, Delhi - DPCC",Delhi,DPCC,pm25,µg/m³,28.594004,76.909423
+15554718,6254664,"NSUT Jaffarpur, Delhi - DPCC",Delhi,DPCC,so2,ppb,28.594004,76.909423
+15554722,6254665,"Commonwealth Sports Complex, Delhi - DPCC",Delhi,DPCC,co,ppb,28.615828,77.271992
+15554724,6254665,"Commonwealth Sports Complex, Delhi - DPCC",Delhi,DPCC,no2,ppb,28.615828,77.271992
+15554726,6254665,"Commonwealth Sports Complex, Delhi - DPCC",Delhi,DPCC,o3,µg/m³,28.615828,77.271992
+15554727,6254665,"Commonwealth Sports Complex, Delhi - DPCC",Delhi,DPCC,pm10,µg/m³,28.615828,77.271992
+15554728,6254665,"Commonwealth Sports Complex, Delhi - DPCC",Delhi,DPCC,pm25,µg/m³,28.615828,77.271992
+15554730,6254665,"Commonwealth Sports Complex, Delhi - DPCC",Delhi,DPCC,so2,ppb,28.615828,77.271992
+15554734,6254666,"IGNOU_Maidan Garhi, Delhi - DPCC",Delhi,DPCC,co,ppb,28.493624,77.201159
+15554736,6254666,"IGNOU_Maidan Garhi, Delhi - DPCC",Delhi,DPCC,no2,ppb,28.493624,77.201159
+15554738,6254666,"IGNOU_Maidan Garhi, Delhi - DPCC",Delhi,DPCC,o3,µg/m³,28.493624,77.201159
+15554739,6254666,"IGNOU_Maidan Garhi, Delhi - DPCC",Delhi,DPCC,pm10,µg/m³,28.493624,77.201159
+15554740,6254666,"IGNOU_Maidan Garhi, Delhi - DPCC",Delhi,DPCC,pm25,µg/m³,28.493624,77.201159
+15554742,6254666,"IGNOU_Maidan Garhi, Delhi - DPCC",Delhi,DPCC,so2,ppb,28.493624,77.201159
+15578285,6257818,"Cantonment Area, Delhi - DPCC",Delhi,DPCC,co,ppb,28.594169,77.1251
+15578287,6257818,"Cantonment Area, Delhi - DPCC",Delhi,DPCC,no2,ppb,28.594169,77.1251
+15578289,6257818,"Cantonment Area, Delhi - DPCC",Delhi,DPCC,o3,µg/m³,28.594169,77.1251
+15578290,6257818,"Cantonment Area, Delhi - DPCC",Delhi,DPCC,pm10,µg/m³,28.594169,77.1251
+15578291,6257818,"Cantonment Area, Delhi - DPCC",Delhi,DPCC,pm25,µg/m³,28.594169,77.1251
+15578293,6257818,"Cantonment Area, Delhi - DPCC",Delhi,DPCC,so2,ppb,28.594169,77.1251
+12236231,10820,"Sector 30, Faridabad - HSPCB",Faridabad,HSPCB,co,ppb,28.4417,77.3217
+12236233,10820,"Sector 30, Faridabad - HSPCB",Faridabad,HSPCB,no2,ppb,28.4417,77.3217
+12236234,10820,"Sector 30, Faridabad - HSPCB",Faridabad,HSPCB,o3,µg/m³,28.4417,77.3217
+12236235,10820,"Sector 30, Faridabad - HSPCB",Faridabad,HSPCB,pm10,µg/m³,28.4417,77.3217
+12236236,10820,"Sector 30, Faridabad - HSPCB",Faridabad,HSPCB,pm25,µg/m³,28.4417,77.3217
+12236238,10820,"Sector 30, Faridabad - HSPCB",Faridabad,HSPCB,so2,ppb,28.4417,77.3217
+12236240,10908,"Sector 11, Faridabad - HSPCB",Faridabad,HSPCB,co,ppb,28.376058,77.315741
+12236242,10908,"Sector 11, Faridabad - HSPCB",Faridabad,HSPCB,no2,ppb,28.376058,77.315741
+12236243,10908,"Sector 11, Faridabad - HSPCB",Faridabad,HSPCB,o3,µg/m³,28.376058,77.315741
+12236244,10908,"Sector 11, Faridabad - HSPCB",Faridabad,HSPCB,pm10,µg/m³,28.376058,77.315741
+12236245,10908,"Sector 11, Faridabad - HSPCB",Faridabad,HSPCB,pm25,µg/m³,28.376058,77.315741
+12236247,10908,"Sector 11, Faridabad - HSPCB",Faridabad,HSPCB,so2,ppb,28.376058,77.315741
+12236222,10920,"New Industrial Town, Faridabad - HSPCB",Faridabad,HSPCB,co,ppb,28.39072,77.30059
+12236224,10920,"New Industrial Town, Faridabad - HSPCB",Faridabad,HSPCB,no2,ppb,28.39072,77.30059
+12236225,10920,"New Industrial Town, Faridabad - HSPCB",Faridabad,HSPCB,o3,µg/m³,28.39072,77.30059
+12236226,10920,"New Industrial Town, Faridabad - HSPCB",Faridabad,HSPCB,pm10,µg/m³,28.39072,77.30059
+12236227,10920,"New Industrial Town, Faridabad - HSPCB",Faridabad,HSPCB,pm25,µg/m³,28.39072,77.30059
+12236229,10920,"New Industrial Town, Faridabad - HSPCB",Faridabad,HSPCB,so2,ppb,28.39072,77.30059
+12235155,5665,"Vasundhara, Ghaziabad - UPPCB",Ghaziabad,UPPCB,co,ppb,28.6603346,77.3572563
+12235157,5665,"Vasundhara, Ghaziabad - UPPCB",Ghaziabad,UPPCB,no2,ppb,28.6603346,77.3572563
+12235158,5665,"Vasundhara, Ghaziabad - UPPCB",Ghaziabad,UPPCB,o3,µg/m³,28.6603346,77.3572563
+12235159,5665,"Vasundhara, Ghaziabad - UPPCB",Ghaziabad,UPPCB,pm10,µg/m³,28.6603346,77.3572563
+12235160,5665,"Vasundhara, Ghaziabad - UPPCB",Ghaziabad,UPPCB,pm25,µg/m³,28.6603346,77.3572563
+12235162,5665,"Vasundhara, Ghaziabad - UPPCB",Ghaziabad,UPPCB,so2,ppb,28.6603346,77.3572563
+12235774,6924,"Indirapuram, Ghaziabad - UPPCB",Ghaziabad,UPPCB,co,ppb,28.646233,77.358075
+12235776,6924,"Indirapuram, Ghaziabad - UPPCB",Ghaziabad,UPPCB,no2,ppb,28.646233,77.358075
+12235777,6924,"Indirapuram, Ghaziabad - UPPCB",Ghaziabad,UPPCB,o3,µg/m³,28.646233,77.358075
+12235778,6924,"Indirapuram, Ghaziabad - UPPCB",Ghaziabad,UPPCB,pm10,µg/m³,28.646233,77.358075
+12235779,6924,"Indirapuram, Ghaziabad - UPPCB",Ghaziabad,UPPCB,pm25,µg/m³,28.646233,77.358075
+12235781,6924,"Indirapuram, Ghaziabad - UPPCB",Ghaziabad,UPPCB,so2,ppb,28.646233,77.358075
+12235783,7005,"Loni, Ghaziabad - UPPCB",Ghaziabad,UPPCB,co,ppb,28.757294,77.278792
+12235785,7005,"Loni, Ghaziabad - UPPCB",Ghaziabad,UPPCB,no2,ppb,28.757294,77.278792
+12264381,7005,"Loni, Ghaziabad - UPPCB",Ghaziabad,UPPCB,o3,µg/m³,28.757294,77.278792
+12235786,7005,"Loni, Ghaziabad - UPPCB",Ghaziabad,UPPCB,pm10,µg/m³,28.757294,77.278792
+12235787,7005,"Loni, Ghaziabad - UPPCB",Ghaziabad,UPPCB,pm25,µg/m³,28.757294,77.278792
+12235789,7005,"Loni, Ghaziabad - UPPCB",Ghaziabad,UPPCB,so2,ppb,28.757294,77.278792
+12235765,10919,"Sanjay Nagar, Ghaziabad - UPPCB",Ghaziabad,UPPCB,co,ppb,28.685382,77.453839
+12235767,10919,"Sanjay Nagar, Ghaziabad - UPPCB",Ghaziabad,UPPCB,no2,ppb,28.685382,77.453839
+12235768,10919,"Sanjay Nagar, Ghaziabad - UPPCB",Ghaziabad,UPPCB,o3,µg/m³,28.685382,77.453839
+12235769,10919,"Sanjay Nagar, Ghaziabad - UPPCB",Ghaziabad,UPPCB,pm10,µg/m³,28.685382,77.453839
+12235770,10919,"Sanjay Nagar, Ghaziabad - UPPCB",Ghaziabad,UPPCB,pm25,µg/m³,28.685382,77.453839
+12235772,10919,"Sanjay Nagar, Ghaziabad - UPPCB",Ghaziabad,UPPCB,so2,ppb,28.685382,77.453839
+15890335,6299678,"Ved Vihar-Loni, Ghaziabad - UPPCB",Ghaziabad,UPPCB,co,ppb,28.739153,77.273668
+15890337,6299678,"Ved Vihar-Loni, Ghaziabad - UPPCB",Ghaziabad,UPPCB,no2,ppb,28.739153,77.273668
+15890339,6299678,"Ved Vihar-Loni, Ghaziabad - UPPCB",Ghaziabad,UPPCB,o3,µg/m³,28.739153,77.273668
+15890340,6299678,"Ved Vihar-Loni, Ghaziabad - UPPCB",Ghaziabad,UPPCB,pm10,µg/m³,28.739153,77.273668
+15890341,6299678,"Ved Vihar-Loni, Ghaziabad - UPPCB",Ghaziabad,UPPCB,pm25,µg/m³,28.739153,77.273668
+15890343,6299678,"Ved Vihar-Loni, Ghaziabad - UPPCB",Ghaziabad,UPPCB,so2,ppb,28.739153,77.273668
+15978427,6311324,"Govindpuram, Ghaziabad - UPPCB",Ghaziabad,UPPCB,co,ppb,28.694528,77.494705
+15978429,6311324,"Govindpuram, Ghaziabad - UPPCB",Ghaziabad,UPPCB,no2,ppb,28.694528,77.494705
+15978431,6311324,"Govindpuram, Ghaziabad - UPPCB",Ghaziabad,UPPCB,o3,µg/m³,28.694528,77.494705
+15978432,6311324,"Govindpuram, Ghaziabad - UPPCB",Ghaziabad,UPPCB,pm10,µg/m³,28.694528,77.494705
+15978433,6311324,"Govindpuram, Ghaziabad - UPPCB",Ghaziabad,UPPCB,pm25,µg/m³,28.694528,77.494705
+15978435,6311324,"Govindpuram, Ghaziabad - UPPCB",Ghaziabad,UPPCB,so2,ppb,28.694528,77.494705
+14258983,301,"Vikas Sadan, Gurugram - HSPCB",Gurugram,HSPCB,co,ppb,28.4501238,77.0263051
+14258985,301,"Vikas Sadan, Gurugram - HSPCB",Gurugram,HSPCB,no2,ppb,28.4501238,77.0263051
+14258986,301,"Vikas Sadan, Gurugram - HSPCB",Gurugram,HSPCB,o3,µg/m³,28.4501238,77.0263051
+14258987,301,"Vikas Sadan, Gurugram - HSPCB",Gurugram,HSPCB,pm10,µg/m³,28.4501238,77.0263051
+14258988,301,"Vikas Sadan, Gurugram - HSPCB",Gurugram,HSPCB,pm25,µg/m³,28.4501238,77.0263051
+14258990,301,"Vikas Sadan, Gurugram - HSPCB",Gurugram,HSPCB,so2,ppb,28.4501238,77.0263051
+12236254,10825,"Sector-51, Gurugram - HSPCB",Gurugram,HSPCB,co,ppb,28.4227,77.0667
+12236256,10825,"Sector-51, Gurugram - HSPCB",Gurugram,HSPCB,no2,ppb,28.4227,77.0667
+12236257,10825,"Sector-51, Gurugram - HSPCB",Gurugram,HSPCB,o3,µg/m³,28.4227,77.0667
+12236258,10825,"Sector-51, Gurugram - HSPCB",Gurugram,HSPCB,pm10,µg/m³,28.4227,77.0667
+12236259,10825,"Sector-51, Gurugram - HSPCB",Gurugram,HSPCB,pm25,µg/m³,28.4227,77.0667
+12236261,10825,"Sector-51, Gurugram - HSPCB",Gurugram,HSPCB,so2,ppb,28.4227,77.0667
+14516015,10900,"Teri Gram, Gurugram - HSPCB",Gurugram,HSPCB,co,ppb,28.4275,77.1465
+14573420,10900,"Teri Gram, Gurugram - HSPCB",Gurugram,HSPCB,no2,ppb,28.4275,77.1465
+12236249,10900,"Teri Gram, Gurugram - HSPCB",Gurugram,HSPCB,o3,µg/m³,28.4275,77.1465
+12236250,10900,"Teri Gram, Gurugram - HSPCB",Gurugram,HSPCB,pm10,µg/m³,28.4275,77.1465
+12236251,10900,"Teri Gram, Gurugram - HSPCB",Gurugram,HSPCB,pm25,µg/m³,28.4275,77.1465
+14516016,10900,"Teri Gram, Gurugram - HSPCB",Gurugram,HSPCB,so2,ppb,28.4275,77.1465
+12235702,10921,"NISE Gwal Pahari, Gurugram - IMD",Gurugram,IMD,co,ppb,28.422681,77.148944
+12235704,10921,"NISE Gwal Pahari, Gurugram - IMD",Gurugram,IMD,no2,ppb,28.422681,77.148944
+12235705,10921,"NISE Gwal Pahari, Gurugram - IMD",Gurugram,IMD,o3,µg/m³,28.422681,77.148944
+12235706,10921,"NISE Gwal Pahari, Gurugram - IMD",Gurugram,IMD,pm10,µg/m³,28.422681,77.148944
+12235707,10921,"NISE Gwal Pahari, Gurugram - IMD",Gurugram,IMD,pm25,µg/m³,28.422681,77.148944
+12235756,10903,"Railway Colony, Guwahati - APCB",Guwahati,APCB,co,ppb,26.181742,91.78063
+12235759,10903,"Railway Colony, Guwahati - APCB",Guwahati,APCB,o3,µg/m³,26.181742,91.78063
+12235760,10903,"Railway Colony, Guwahati - APCB",Guwahati,APCB,pm10,µg/m³,26.181742,91.78063
+12235761,10903,"Railway Colony, Guwahati - APCB",Guwahati,APCB,pm25,µg/m³,26.181742,91.78063
+12235763,10903,"Railway Colony, Guwahati - APCB",Guwahati,APCB,so2,ppb,26.181742,91.78063
+12236485,42240,"Pan Bazaar, Guwahati - APCB",Guwahati,APCB,co,ppb,26.1875,91.744194
+12236487,42240,"Pan Bazaar, Guwahati - APCB",Guwahati,APCB,no2,ppb,26.1875,91.744194
+12236488,42240,"Pan Bazaar, Guwahati - APCB",Guwahati,APCB,o3,µg/m³,26.1875,91.744194
+12236489,42240,"Pan Bazaar, Guwahati - APCB",Guwahati,APCB,pm10,µg/m³,26.1875,91.744194
+12236490,42240,"Pan Bazaar, Guwahati - APCB",Guwahati,APCB,pm25,µg/m³,26.1875,91.744194
+12236491,42240,"Pan Bazaar, Guwahati - APCB",Guwahati,APCB,so2,ppb,26.1875,91.744194
+12237362,3409360,"IITG, Guwahati - PCBA",Guwahati,PCBA,co,ppb,26.202863600000004,91.70046436
+12237364,3409360,"IITG, Guwahati - PCBA",Guwahati,PCBA,no2,ppb,26.202863600000004,91.70046436
+12237365,3409360,"IITG, Guwahati - PCBA",Guwahati,PCBA,o3,µg/m³,26.202863600000004,91.70046436
+12237366,3409360,"IITG, Guwahati - PCBA",Guwahati,PCBA,pm10,µg/m³,26.202863600000004,91.70046436
+12237367,3409360,"IITG, Guwahati - PCBA",Guwahati,PCBA,pm25,µg/m³,26.202863600000004,91.70046436
+12237369,3409360,"IITG, Guwahati - PCBA",Guwahati,PCBA,so2,ppb,26.202863600000004,91.70046436
+12237613,3409390,"LGBI Airport, Guwahati - PCBA",Guwahati,PCBA,co,ppb,26.10887,91.589544
+12237615,3409390,"LGBI Airport, Guwahati - PCBA",Guwahati,PCBA,no2,ppb,26.10887,91.589544
+12237616,3409390,"LGBI Airport, Guwahati - PCBA",Guwahati,PCBA,o3,µg/m³,26.10887,91.589544
+12237617,3409390,"LGBI Airport, Guwahati - PCBA",Guwahati,PCBA,pm10,µg/m³,26.10887,91.589544
+12237618,3409390,"LGBI Airport, Guwahati - PCBA",Guwahati,PCBA,pm25,µg/m³,26.10887,91.589544
+12237620,3409390,"LGBI Airport, Guwahati - PCBA",Guwahati,PCBA,so2,ppb,26.10887,91.589544
+12236148,10907,"City Center, Gwalior - MPPCB",Gwalior,MPPCB,co,ppb,26.203442,78.193251
+12236150,10907,"City Center, Gwalior - MPPCB",Gwalior,MPPCB,no2,ppb,26.203442,78.193251
+12236151,10907,"City Center, Gwalior - MPPCB",Gwalior,MPPCB,o3,µg/m³,26.203442,78.193251
+12236152,10907,"City Center, Gwalior - MPPCB",Gwalior,MPPCB,pm10,µg/m³,26.203442,78.193251
+12236153,10907,"City Center, Gwalior - MPPCB",Gwalior,MPPCB,pm25,µg/m³,26.203442,78.193251
+12236155,10907,"City Center, Gwalior - MPPCB",Gwalior,MPPCB,so2,ppb,26.203442,78.193251
+12239612,3409369,"Maharaj Bada, Gwalior - MPPCB",Gwalior,MPPCB,co,ppb,26.200388,78.14771400000001
+12237435,3409369,"Maharaj Bada, Gwalior - MPPCB",Gwalior,MPPCB,no2,ppb,26.200388,78.14771400000001
+12237436,3409369,"Maharaj Bada, Gwalior - MPPCB",Gwalior,MPPCB,o3,µg/m³,26.200388,78.14771400000001
+12237437,3409369,"Maharaj Bada, Gwalior - MPPCB",Gwalior,MPPCB,pm10,µg/m³,26.200388,78.14771400000001
+12237438,3409369,"Maharaj Bada, Gwalior - MPPCB",Gwalior,MPPCB,pm25,µg/m³,26.200388,78.14771400000001
+12237440,3409369,"Maharaj Bada, Gwalior - MPPCB",Gwalior,MPPCB,so2,ppb,26.200388,78.14771400000001
+12237471,3409374,"Deen Dayal Nagar, Gwalior - MPPCB",Gwalior,MPPCB,co,ppb,26.259242,78.216432
+12237473,3409374,"Deen Dayal Nagar, Gwalior - MPPCB",Gwalior,MPPCB,no2,ppb,26.259242,78.216432
+12237474,3409374,"Deen Dayal Nagar, Gwalior - MPPCB",Gwalior,MPPCB,o3,µg/m³,26.259242,78.216432
+12237475,3409374,"Deen Dayal Nagar, Gwalior - MPPCB",Gwalior,MPPCB,pm10,µg/m³,26.259242,78.216432
+12237476,3409374,"Deen Dayal Nagar, Gwalior - MPPCB",Gwalior,MPPCB,pm25,µg/m³,26.259242,78.216432
+12237478,3409374,"Deen Dayal Nagar, Gwalior - MPPCB",Gwalior,MPPCB,so2,ppb,26.259242,78.216432
+12234970,5614,"Padmapukur, Howrah - WBPCB",Howrah,WBPCB,co,ppb,22.5687319,88.2797276
+12234972,5614,"Padmapukur, Howrah - WBPCB",Howrah,WBPCB,no2,ppb,22.5687319,88.2797276
+12234973,5614,"Padmapukur, Howrah - WBPCB",Howrah,WBPCB,o3,µg/m³,22.5687319,88.2797276
+12234974,5614,"Padmapukur, Howrah - WBPCB",Howrah,WBPCB,pm10,µg/m³,22.5687319,88.2797276
+12234975,5614,"Padmapukur, Howrah - WBPCB",Howrah,WBPCB,pm25,µg/m³,22.5687319,88.2797276
+12234977,5614,"Padmapukur, Howrah - WBPCB",Howrah,WBPCB,so2,ppb,22.5687319,88.2797276
+12235809,6946,"Belur Math, Howrah - WBPCB",Howrah,WBPCB,co,ppb,22.629801,88.352017
+12235811,6946,"Belur Math, Howrah - WBPCB",Howrah,WBPCB,no2,ppb,22.629801,88.352017
+12235812,6946,"Belur Math, Howrah - WBPCB",Howrah,WBPCB,o3,µg/m³,22.629801,88.352017
+12235813,6946,"Belur Math, Howrah - WBPCB",Howrah,WBPCB,pm10,µg/m³,22.629801,88.352017
+12235814,6946,"Belur Math, Howrah - WBPCB",Howrah,WBPCB,pm25,µg/m³,22.629801,88.352017
+12235816,6946,"Belur Math, Howrah - WBPCB",Howrah,WBPCB,so2,ppb,22.629801,88.352017
+12235491,10844,"Ghusuri, Howrah - WBPCB",Howrah,WBPCB,co,ppb,22.611968,88.347422
+12235493,10844,"Ghusuri, Howrah - WBPCB",Howrah,WBPCB,no2,ppb,22.611968,88.347422
+12235494,10844,"Ghusuri, Howrah - WBPCB",Howrah,WBPCB,o3,µg/m³,22.611968,88.347422
+12235495,10844,"Ghusuri, Howrah - WBPCB",Howrah,WBPCB,pm10,µg/m³,22.611968,88.347422
+12235496,10844,"Ghusuri, Howrah - WBPCB",Howrah,WBPCB,pm25,µg/m³,22.611968,88.347422
+12235498,10844,"Ghusuri, Howrah - WBPCB",Howrah,WBPCB,so2,ppb,22.611968,88.347422
+12243953,3409524,"Botanical Garden, Howrah - WBPCB",Howrah,WBPCB,co,ppb,22.554954,88.292568
+12243955,3409524,"Botanical Garden, Howrah - WBPCB",Howrah,WBPCB,no2,ppb,22.554954,88.292568
+12243956,3409524,"Botanical Garden, Howrah - WBPCB",Howrah,WBPCB,o3,µg/m³,22.554954,88.292568
+12243957,3409524,"Botanical Garden, Howrah - WBPCB",Howrah,WBPCB,pm10,µg/m³,22.554954,88.292568
+12243958,3409524,"Botanical Garden, Howrah - WBPCB",Howrah,WBPCB,pm25,µg/m³,22.554954,88.292568
+12243960,3409524,"Botanical Garden, Howrah - WBPCB",Howrah,WBPCB,so2,ppb,22.554954,88.292568
+12244861,3409530,"Dasnagar, Howrah - WBPCB",Howrah,WBPCB,co,ppb,22.6025571,88.3105664
+12244863,3409530,"Dasnagar, Howrah - WBPCB",Howrah,WBPCB,no2,ppb,22.6025571,88.3105664
+12244864,3409530,"Dasnagar, Howrah - WBPCB",Howrah,WBPCB,o3,µg/m³,22.6025571,88.3105664
+12244865,3409530,"Dasnagar, Howrah - WBPCB",Howrah,WBPCB,pm10,µg/m³,22.6025571,88.3105664
+12244866,3409530,"Dasnagar, Howrah - WBPCB",Howrah,WBPCB,pm25,µg/m³,22.6025571,88.3105664
+12244868,3409530,"Dasnagar, Howrah - WBPCB",Howrah,WBPCB,so2,ppb,22.6025571,88.3105664
+12235578,407,"Zoo Park, Hyderabad - TSPCB",Hyderabad,TSPCB,co,ppb,17.349694,78.451437
+12235580,407,"Zoo Park, Hyderabad - TSPCB",Hyderabad,TSPCB,no2,ppb,17.349694,78.451437
+12235581,407,"Zoo Park, Hyderabad - TSPCB",Hyderabad,TSPCB,o3,µg/m³,17.349694,78.451437
+12235582,407,"Zoo Park, Hyderabad - TSPCB",Hyderabad,TSPCB,pm10,µg/m³,17.349694,78.451437
+12235583,407,"Zoo Park, Hyderabad - TSPCB",Hyderabad,TSPCB,pm25,µg/m³,17.349694,78.451437
+12235585,407,"Zoo Park, Hyderabad - TSPCB",Hyderabad,TSPCB,so2,ppb,17.349694,78.451437
+12235395,5599,"Bollaram Industrial Area, Hyderabad - TSPCB",Hyderabad,TSPCB,co,ppb,17.540891,78.358528
+12235397,5599,"Bollaram Industrial Area, Hyderabad - TSPCB",Hyderabad,TSPCB,no2,ppb,17.540891,78.358528
+12235398,5599,"Bollaram Industrial Area, Hyderabad - TSPCB",Hyderabad,TSPCB,o3,µg/m³,17.540891,78.358528
+12235399,5599,"Bollaram Industrial Area, Hyderabad - TSPCB",Hyderabad,TSPCB,pm10,µg/m³,17.540891,78.358528
+12235400,5599,"Bollaram Industrial Area, Hyderabad - TSPCB",Hyderabad,TSPCB,pm25,µg/m³,17.540891,78.358528
+12235402,5599,"Bollaram Industrial Area, Hyderabad - TSPCB",Hyderabad,TSPCB,so2,ppb,17.540891,78.358528
+12242116,5623,"Central University, Hyderabad - TSPCB",Hyderabad,TSPCB,co,ppb,17.460103,78.334361
+12242118,5623,"Central University, Hyderabad - TSPCB",Hyderabad,TSPCB,no2,ppb,17.460103,78.334361
+12242119,5623,"Central University, Hyderabad - TSPCB",Hyderabad,TSPCB,o3,µg/m³,17.460103,78.334361
+12242120,5623,"Central University, Hyderabad - TSPCB",Hyderabad,TSPCB,pm10,µg/m³,17.460103,78.334361
+12242121,5623,"Central University, Hyderabad - TSPCB",Hyderabad,TSPCB,pm25,µg/m³,17.460103,78.334361
+12242123,5623,"Central University, Hyderabad - TSPCB",Hyderabad,TSPCB,so2,ppb,17.460103,78.334361
+12235500,5624,"IDA Pashamylaram, Hyderabad - TSPCB",Hyderabad,TSPCB,co,ppb,17.5316895,78.218939
+12235502,5624,"IDA Pashamylaram, Hyderabad - TSPCB",Hyderabad,TSPCB,no2,ppb,17.5316895,78.218939
+12235503,5624,"IDA Pashamylaram, Hyderabad - TSPCB",Hyderabad,TSPCB,o3,µg/m³,17.5316895,78.218939
+12235504,5624,"IDA Pashamylaram, Hyderabad - TSPCB",Hyderabad,TSPCB,pm10,µg/m³,17.5316895,78.218939
+12235505,5624,"IDA Pashamylaram, Hyderabad - TSPCB",Hyderabad,TSPCB,pm25,µg/m³,17.5316895,78.218939
+12235507,5624,"IDA Pashamylaram, Hyderabad - TSPCB",Hyderabad,TSPCB,so2,ppb,17.5316895,78.218939
+12235404,5645,"ICRISAT Patancheru, Hyderabad - TSPCB",Hyderabad,TSPCB,co,ppb,17.5184,78.278777
+12235406,5645,"ICRISAT Patancheru, Hyderabad - TSPCB",Hyderabad,TSPCB,no2,ppb,17.5184,78.278777
+12235407,5645,"ICRISAT Patancheru, Hyderabad - TSPCB",Hyderabad,TSPCB,o3,µg/m³,17.5184,78.278777
+12235408,5645,"ICRISAT Patancheru, Hyderabad - TSPCB",Hyderabad,TSPCB,pm10,µg/m³,17.5184,78.278777
+12235409,5645,"ICRISAT Patancheru, Hyderabad - TSPCB",Hyderabad,TSPCB,pm25,µg/m³,17.5184,78.278777
+12235411,5645,"ICRISAT Patancheru, Hyderabad - TSPCB",Hyderabad,TSPCB,so2,ppb,17.5184,78.278777
+12242125,5647,"Sanathnagar, Hyderabad - TSPCB",Hyderabad,TSPCB,co,ppb,17.4559458,78.4332152
+12242127,5647,"Sanathnagar, Hyderabad - TSPCB",Hyderabad,TSPCB,no2,ppb,17.4559458,78.4332152
+12242128,5647,"Sanathnagar, Hyderabad - TSPCB",Hyderabad,TSPCB,o3,µg/m³,17.4559458,78.4332152
+12242129,5647,"Sanathnagar, Hyderabad - TSPCB",Hyderabad,TSPCB,pm25,µg/m³,17.4559458,78.4332152
+12242131,5647,"Sanathnagar, Hyderabad - TSPCB",Hyderabad,TSPCB,so2,ppb,17.4559458,78.4332152
+12237093,344103,"ECIL Kapra, Hyderabad - TSPCB",Hyderabad,TSPCB,co,ppb,17.470431,78.566959
+12237095,344103,"ECIL Kapra, Hyderabad - TSPCB",Hyderabad,TSPCB,no2,ppb,17.470431,78.566959
+12237096,344103,"ECIL Kapra, Hyderabad - TSPCB",Hyderabad,TSPCB,o3,µg/m³,17.470431,78.566959
+12237097,344103,"ECIL Kapra, Hyderabad - TSPCB",Hyderabad,TSPCB,pm10,µg/m³,17.470431,78.566959
+12237098,344103,"ECIL Kapra, Hyderabad - TSPCB",Hyderabad,TSPCB,pm25,µg/m³,17.470431,78.566959
+12237100,344103,"ECIL Kapra, Hyderabad - TSPCB",Hyderabad,TSPCB,so2,ppb,17.470431,78.566959
+12237120,344104,"Kompally Municipal Office, Hyderabad - TSPCB",Hyderabad,TSPCB,co,ppb,17.544898999999997,78.486949
+12237122,344104,"Kompally Municipal Office, Hyderabad - TSPCB",Hyderabad,TSPCB,no2,ppb,17.544898999999997,78.486949
+12237123,344104,"Kompally Municipal Office, Hyderabad - TSPCB",Hyderabad,TSPCB,o3,µg/m³,17.544898999999997,78.486949
+12237124,344104,"Kompally Municipal Office, Hyderabad - TSPCB",Hyderabad,TSPCB,pm10,µg/m³,17.544898999999997,78.486949
+12237125,344104,"Kompally Municipal Office, Hyderabad - TSPCB",Hyderabad,TSPCB,pm25,µg/m³,17.544898999999997,78.486949
+12237127,344104,"Kompally Municipal Office, Hyderabad - TSPCB",Hyderabad,TSPCB,so2,ppb,17.544898999999997,78.486949
+12237111,344140,"Somajiguda, Hyderabad - TSPCB",Hyderabad,TSPCB,co,ppb,17.417094,78.457437
+12237113,344140,"Somajiguda, Hyderabad - TSPCB",Hyderabad,TSPCB,no2,ppb,17.417094,78.457437
+12237114,344140,"Somajiguda, Hyderabad - TSPCB",Hyderabad,TSPCB,o3,µg/m³,17.417094,78.457437
+12237115,344140,"Somajiguda, Hyderabad - TSPCB",Hyderabad,TSPCB,pm10,µg/m³,17.417094,78.457437
+12237116,344140,"Somajiguda, Hyderabad - TSPCB",Hyderabad,TSPCB,pm25,µg/m³,17.417094,78.457437
+12237118,344140,"Somajiguda, Hyderabad - TSPCB",Hyderabad,TSPCB,so2,ppb,17.417094,78.457437
+12237129,344142,"Nacharam_TSIIC IALA, Hyderabad - TSPCB",Hyderabad,TSPCB,co,ppb,17.429398,78.569354
+12237131,344142,"Nacharam_TSIIC IALA, Hyderabad - TSPCB",Hyderabad,TSPCB,no2,ppb,17.429398,78.569354
+12237132,344142,"Nacharam_TSIIC IALA, Hyderabad - TSPCB",Hyderabad,TSPCB,o3,µg/m³,17.429398,78.569354
+12237133,344142,"Nacharam_TSIIC IALA, Hyderabad - TSPCB",Hyderabad,TSPCB,pm10,µg/m³,17.429398,78.569354
+12237134,344142,"Nacharam_TSIIC IALA, Hyderabad - TSPCB",Hyderabad,TSPCB,pm25,µg/m³,17.429398,78.569354
+12237136,344142,"Nacharam_TSIIC IALA, Hyderabad - TSPCB",Hyderabad,TSPCB,so2,ppb,17.429398,78.569354
+12237102,344144,"IITH Kandi, Hyderabad - TSPCB",Hyderabad,TSPCB,co,ppb,17.585704999999997,78.126199
+12237104,344144,"IITH Kandi, Hyderabad - TSPCB",Hyderabad,TSPCB,no2,ppb,17.585704999999997,78.126199
+12237105,344144,"IITH Kandi, Hyderabad - TSPCB",Hyderabad,TSPCB,o3,µg/m³,17.585704999999997,78.126199
+12237106,344144,"IITH Kandi, Hyderabad - TSPCB",Hyderabad,TSPCB,pm10,µg/m³,17.585704999999997,78.126199
+12237107,344144,"IITH Kandi, Hyderabad - TSPCB",Hyderabad,TSPCB,pm25,µg/m³,17.585704999999997,78.126199
+12237109,344144,"IITH Kandi, Hyderabad - TSPCB",Hyderabad,TSPCB,so2,ppb,17.585704999999997,78.126199
+12242159,346257,"Ramachandrapuram, Hyderabad - TSPCB",Hyderabad,TSPCB,co,ppb,17.528544,78.28619499999999
+12242161,346257,"Ramachandrapuram, Hyderabad - TSPCB",Hyderabad,TSPCB,no2,ppb,17.528544,78.28619499999999
+12242162,346257,"Ramachandrapuram, Hyderabad - TSPCB",Hyderabad,TSPCB,o3,µg/m³,17.528544,78.28619499999999
+12242163,346257,"Ramachandrapuram, Hyderabad - TSPCB",Hyderabad,TSPCB,pm10,µg/m³,17.528544,78.28619499999999
+12242164,346257,"Ramachandrapuram, Hyderabad - TSPCB",Hyderabad,TSPCB,pm25,µg/m³,17.528544,78.28619499999999
+12242166,346257,"Ramachandrapuram, Hyderabad - TSPCB",Hyderabad,TSPCB,so2,ppb,17.528544,78.28619499999999
+12237156,346258,"Kokapet, Hyderabad - TSPCB",Hyderabad,TSPCB,co,ppb,17.393559,78.33919399999999
+12237158,346258,"Kokapet, Hyderabad - TSPCB",Hyderabad,TSPCB,no2,ppb,17.393559,78.33919399999999
+12237159,346258,"Kokapet, Hyderabad - TSPCB",Hyderabad,TSPCB,o3,µg/m³,17.393559,78.33919399999999
+12237160,346258,"Kokapet, Hyderabad - TSPCB",Hyderabad,TSPCB,pm10,µg/m³,17.393559,78.33919399999999
+12237161,346258,"Kokapet, Hyderabad - TSPCB",Hyderabad,TSPCB,pm25,µg/m³,17.393559,78.33919399999999
+12237163,346258,"Kokapet, Hyderabad - TSPCB",Hyderabad,TSPCB,so2,ppb,17.393559,78.33919399999999
+12237084,352465,"New Malakpet, Hyderabad - TSPCB",Hyderabad,TSPCB,co,ppb,17.37206,78.50864
+12237086,352465,"New Malakpet, Hyderabad - TSPCB",Hyderabad,TSPCB,no2,ppb,17.37206,78.50864
+12237087,352465,"New Malakpet, Hyderabad - TSPCB",Hyderabad,TSPCB,o3,µg/m³,17.37206,78.50864
+12237088,352465,"New Malakpet, Hyderabad - TSPCB",Hyderabad,TSPCB,pm10,µg/m³,17.37206,78.50864
+12237089,352465,"New Malakpet, Hyderabad - TSPCB",Hyderabad,TSPCB,pm25,µg/m³,17.37206,78.50864
+12237091,352465,"New Malakpet, Hyderabad - TSPCB",Hyderabad,TSPCB,so2,ppb,17.37206,78.50864
+12236025,7292,"Chhoti Gwaltoli, Indore - MPPCB",Indore,MPPCB,co,ppb,22.431,75.5213
+12236027,7292,"Chhoti Gwaltoli, Indore - MPPCB",Indore,MPPCB,no2,ppb,22.431,75.5213
+12236028,7292,"Chhoti Gwaltoli, Indore - MPPCB",Indore,MPPCB,o3,µg/m³,22.431,75.5213
+12236029,7292,"Chhoti Gwaltoli, Indore - MPPCB",Indore,MPPCB,pm10,µg/m³,22.431,75.5213
+12236030,7292,"Chhoti Gwaltoli, Indore - MPPCB",Indore,MPPCB,pm25,µg/m³,22.431,75.5213
+12236032,7292,"Chhoti Gwaltoli, Indore - MPPCB",Indore,MPPCB,so2,ppb,22.431,75.5213
+12238472,3409498,"Residency Area, Indore - IMC",Indore,IMC,co,ppb,22.7084,75.8815
+12238474,3409498,"Residency Area, Indore - IMC",Indore,IMC,no2,ppb,22.7084,75.8815
+12238475,3409498,"Residency Area, Indore - IMC",Indore,IMC,o3,µg/m³,22.7084,75.8815
+12238476,3409498,"Residency Area, Indore - IMC",Indore,IMC,pm10,µg/m³,22.7084,75.8815
+12238477,3409498,"Residency Area, Indore - IMC",Indore,IMC,pm25,µg/m³,22.7084,75.8815
+12238479,3409498,"Residency Area, Indore - IMC",Indore,IMC,so2,ppb,22.7084,75.8815
+12238481,3409499,"Regional Park, Indore - MPPCB",Indore,MPPCB,co,ppb,22.678,75.8559
+12238483,3409499,"Regional Park, Indore - MPPCB",Indore,MPPCB,no2,ppb,22.678,75.8559
+12238484,3409499,"Regional Park, Indore - MPPCB",Indore,MPPCB,o3,µg/m³,22.678,75.8559
+12238485,3409499,"Regional Park, Indore - MPPCB",Indore,MPPCB,pm10,µg/m³,22.678,75.8559
+12238486,3409499,"Regional Park, Indore - MPPCB",Indore,MPPCB,pm25,µg/m³,22.678,75.8559
+12238488,3409499,"Regional Park, Indore - MPPCB",Indore,MPPCB,so2,ppb,22.678,75.8559
+12815117,3409500,"Maguda Nagar, Indore - IMC",Indore,IMC,co,ppb,22.7524,75.8872
+12815119,3409500,"Maguda Nagar, Indore - IMC",Indore,IMC,no2,ppb,22.7524,75.8872
+12815120,3409500,"Maguda Nagar, Indore - IMC",Indore,IMC,o3,µg/m³,22.7524,75.8872
+12815121,3409500,"Maguda Nagar, Indore - IMC",Indore,IMC,pm10,µg/m³,22.7524,75.8872
+12815122,3409500,"Maguda Nagar, Indore - IMC",Indore,IMC,pm25,µg/m³,22.7524,75.8872
+12815124,3409500,"Maguda Nagar, Indore - IMC",Indore,IMC,so2,ppb,22.7524,75.8872
+12238490,3409501,"Airport Area, Indore - IMC",Indore,IMC,co,ppb,22.7289,75.8076
+12238492,3409501,"Airport Area, Indore - IMC",Indore,IMC,no2,ppb,22.7289,75.8076
+12238493,3409501,"Airport Area, Indore - IMC",Indore,IMC,o3,µg/m³,22.7289,75.8076
+12238494,3409501,"Airport Area, Indore - IMC",Indore,IMC,pm10,µg/m³,22.7289,75.8076
+12238495,3409501,"Airport Area, Indore - IMC",Indore,IMC,pm25,µg/m³,22.7289,75.8076
+12238497,3409501,"Airport Area, Indore - IMC",Indore,IMC,so2,ppb,22.7289,75.8076
+12234871,5612,"Shastri Nagar, Jaipur - RSPCB",Jaipur,RSPCB,co,ppb,26.9502929,75.730943
+12234873,5612,"Shastri Nagar, Jaipur - RSPCB",Jaipur,RSPCB,no2,ppb,26.9502929,75.730943
+12234874,5612,"Shastri Nagar, Jaipur - RSPCB",Jaipur,RSPCB,o3,µg/m³,26.9502929,75.730943
+12234875,5612,"Shastri Nagar, Jaipur - RSPCB",Jaipur,RSPCB,pm10,µg/m³,26.9502929,75.730943
+12234876,5612,"Shastri Nagar, Jaipur - RSPCB",Jaipur,RSPCB,pm25,µg/m³,26.9502929,75.730943
+12234878,5612,"Shastri Nagar, Jaipur - RSPCB",Jaipur,RSPCB,so2,ppb,26.9502929,75.730943
+12234800,5633,"Police Commissionerate, Jaipur - RSPCB",Jaipur,RSPCB,co,ppb,26.9164092,75.7994901
+12234802,5633,"Police Commissionerate, Jaipur - RSPCB",Jaipur,RSPCB,no2,ppb,26.9164092,75.7994901
+12234803,5633,"Police Commissionerate, Jaipur - RSPCB",Jaipur,RSPCB,o3,µg/m³,26.9164092,75.7994901
+12234804,5633,"Police Commissionerate, Jaipur - RSPCB",Jaipur,RSPCB,pm10,µg/m³,26.9164092,75.7994901
+12234805,5633,"Police Commissionerate, Jaipur - RSPCB",Jaipur,RSPCB,pm25,µg/m³,26.9164092,75.7994901
+12234807,5633,"Police Commissionerate, Jaipur - RSPCB",Jaipur,RSPCB,so2,ppb,26.9164092,75.7994901
+12234845,5635,"Adarsh Nagar, Jaipur - RSPCB",Jaipur,RSPCB,co,ppb,26.902909,75.836858
+12234847,5635,"Adarsh Nagar, Jaipur - RSPCB",Jaipur,RSPCB,no2,ppb,26.902909,75.836858
+12234848,5635,"Adarsh Nagar, Jaipur - RSPCB",Jaipur,RSPCB,o3,µg/m³,26.902909,75.836858
+12234849,5635,"Adarsh Nagar, Jaipur - RSPCB",Jaipur,RSPCB,pm10,µg/m³,26.902909,75.836858
+12234850,5635,"Adarsh Nagar, Jaipur - RSPCB",Jaipur,RSPCB,pm25,µg/m³,26.902909,75.836858
+12234851,5635,"Adarsh Nagar, Jaipur - RSPCB",Jaipur,RSPCB,so2,ppb,26.902909,75.836858
+12237946,3409430,"Mansarovar Sector-12, Jaipur - RSPCB",Jaipur,RSPCB,co,ppb,26.843698,75.766894
+12237948,3409430,"Mansarovar Sector-12, Jaipur - RSPCB",Jaipur,RSPCB,no2,ppb,26.843698,75.766894
+12237949,3409430,"Mansarovar Sector-12, Jaipur - RSPCB",Jaipur,RSPCB,o3,µg/m³,26.843698,75.766894
+12237950,3409430,"Mansarovar Sector-12, Jaipur - RSPCB",Jaipur,RSPCB,pm10,µg/m³,26.843698,75.766894
+12237951,3409430,"Mansarovar Sector-12, Jaipur - RSPCB",Jaipur,RSPCB,pm25,µg/m³,26.843698,75.766894
+12237953,3409430,"Mansarovar Sector-12, Jaipur - RSPCB",Jaipur,RSPCB,so2,ppb,26.843698,75.766894
+12237964,3409432,"Sector-2 Murlipura, Jaipur - RSPCB",Jaipur,RSPCB,co,ppb,26.960669,75.771817
+12237966,3409432,"Sector-2 Murlipura, Jaipur - RSPCB",Jaipur,RSPCB,no2,ppb,26.960669,75.771817
+12237967,3409432,"Sector-2 Murlipura, Jaipur - RSPCB",Jaipur,RSPCB,o3,µg/m³,26.960669,75.771817
+12237968,3409432,"Sector-2 Murlipura, Jaipur - RSPCB",Jaipur,RSPCB,pm10,µg/m³,26.960669,75.771817
+12237969,3409432,"Sector-2 Murlipura, Jaipur - RSPCB",Jaipur,RSPCB,pm25,µg/m³,26.960669,75.771817
+12237971,3409432,"Sector-2 Murlipura, Jaipur - RSPCB",Jaipur,RSPCB,so2,ppb,26.960669,75.771817
+12237973,3409433,"RIICO Sitapura, Jaipur - RSPCB",Jaipur,RSPCB,co,ppb,26.786682,75.827928
+12237975,3409433,"RIICO Sitapura, Jaipur - RSPCB",Jaipur,RSPCB,no2,ppb,26.786682,75.827928
+12237976,3409433,"RIICO Sitapura, Jaipur - RSPCB",Jaipur,RSPCB,o3,µg/m³,26.786682,75.827928
+12237977,3409433,"RIICO Sitapura, Jaipur - RSPCB",Jaipur,RSPCB,pm10,µg/m³,26.786682,75.827928
+12237978,3409433,"RIICO Sitapura, Jaipur - RSPCB",Jaipur,RSPCB,pm25,µg/m³,26.786682,75.827928
+12237980,3409433,"RIICO Sitapura, Jaipur - RSPCB",Jaipur,RSPCB,so2,ppb,26.786682,75.827928
+12234809,5587,"Collectorate, Jodhpur - RSPCB",Jodhpur,RSPCB,co,ppb,26.268249,73.0193853
+12234811,5587,"Collectorate, Jodhpur - RSPCB",Jodhpur,RSPCB,no2,ppb,26.268249,73.0193853
+12234812,5587,"Collectorate, Jodhpur - RSPCB",Jodhpur,RSPCB,o3,µg/m³,26.268249,73.0193853
+12234813,5587,"Collectorate, Jodhpur - RSPCB",Jodhpur,RSPCB,pm10,µg/m³,26.268249,73.0193853
+12234814,5587,"Collectorate, Jodhpur - RSPCB",Jodhpur,RSPCB,pm25,µg/m³,26.268249,73.0193853
+12234816,5587,"Collectorate, Jodhpur - RSPCB",Jodhpur,RSPCB,so2,ppb,26.268249,73.0193853
+12237707,3409401,"Samrat Ashok Udhyan, Jodhpur - RSPCB",Jodhpur,RSPCB,co,ppb,26.253384000000004,72.97657099999999
+12237709,3409401,"Samrat Ashok Udhyan, Jodhpur - RSPCB",Jodhpur,RSPCB,no2,ppb,26.253384000000004,72.97657099999999
+12237710,3409401,"Samrat Ashok Udhyan, Jodhpur - RSPCB",Jodhpur,RSPCB,o3,µg/m³,26.253384000000004,72.97657099999999
+12237711,3409401,"Samrat Ashok Udhyan, Jodhpur - RSPCB",Jodhpur,RSPCB,pm10,µg/m³,26.253384000000004,72.97657099999999
+12237712,3409401,"Samrat Ashok Udhyan, Jodhpur - RSPCB",Jodhpur,RSPCB,pm25,µg/m³,26.253384000000004,72.97657099999999
+12237714,3409401,"Samrat Ashok Udhyan, Jodhpur - RSPCB",Jodhpur,RSPCB,so2,ppb,26.253384000000004,72.97657099999999
+12237901,3409425,"Jhalamand, Jodhpur - RSPCB",Jodhpur,RSPCB,co,ppb,26.215415000000004,73.07015600000001
+12237903,3409425,"Jhalamand, Jodhpur - RSPCB",Jodhpur,RSPCB,no2,ppb,26.215415000000004,73.07015600000001
+12237904,3409425,"Jhalamand, Jodhpur - RSPCB",Jodhpur,RSPCB,o3,µg/m³,26.215415000000004,73.07015600000001
+12237905,3409425,"Jhalamand, Jodhpur - RSPCB",Jodhpur,RSPCB,pm10,µg/m³,26.215415000000004,73.07015600000001
+12237906,3409425,"Jhalamand, Jodhpur - RSPCB",Jodhpur,RSPCB,pm25,µg/m³,26.215415000000004,73.07015600000001
+12237908,3409425,"Jhalamand, Jodhpur - RSPCB",Jodhpur,RSPCB,so2,ppb,26.215415000000004,73.07015600000001
+12237955,3409431,"Digari Kalan, Jodhpur - RSPCB",Jodhpur,RSPCB,co,ppb,26.29581,73.08228299999999
+12237957,3409431,"Digari Kalan, Jodhpur - RSPCB",Jodhpur,RSPCB,no2,ppb,26.29581,73.08228299999999
+12237958,3409431,"Digari Kalan, Jodhpur - RSPCB",Jodhpur,RSPCB,o3,µg/m³,26.29581,73.08228299999999
+12237959,3409431,"Digari Kalan, Jodhpur - RSPCB",Jodhpur,RSPCB,pm10,µg/m³,26.29581,73.08228299999999
+12237960,3409431,"Digari Kalan, Jodhpur - RSPCB",Jodhpur,RSPCB,pm25,µg/m³,26.29581,73.08228299999999
+12237962,3409431,"Digari Kalan, Jodhpur - RSPCB",Jodhpur,RSPCB,so2,ppb,26.29581,73.08228299999999
+12238054,3409445,"Mandor, Jodhpur - RSPCB",Jodhpur,RSPCB,co,ppb,26.358805,73.047444
+12238056,3409445,"Mandor, Jodhpur - RSPCB",Jodhpur,RSPCB,no2,ppb,26.358805,73.047444
+12238057,3409445,"Mandor, Jodhpur - RSPCB",Jodhpur,RSPCB,o3,µg/m³,26.358805,73.047444
+12238058,3409445,"Mandor, Jodhpur - RSPCB",Jodhpur,RSPCB,pm10,µg/m³,26.358805,73.047444
+12238059,3409445,"Mandor, Jodhpur - RSPCB",Jodhpur,RSPCB,pm25,µg/m³,26.358805,73.047444
+12238061,3409445,"Mandor, Jodhpur - RSPCB",Jodhpur,RSPCB,so2,ppb,26.358805,73.047444
+12235509,5662,"Nehru Nagar, Kanpur - UPPCB",Kanpur,UPPCB,co,ppb,26.4703136,80.3229863
+12235510,5662,"Nehru Nagar, Kanpur - UPPCB",Kanpur,UPPCB,no2,ppb,26.4703136,80.3229863
+12235511,5662,"Nehru Nagar, Kanpur - UPPCB",Kanpur,UPPCB,o3,µg/m³,26.4703136,80.3229863
+12235512,5662,"Nehru Nagar, Kanpur - UPPCB",Kanpur,UPPCB,pm10,µg/m³,26.4703136,80.3229863
+12235513,5662,"Nehru Nagar, Kanpur - UPPCB",Kanpur,UPPCB,pm25,µg/m³,26.4703136,80.3229863
+12235515,5662,"Nehru Nagar, Kanpur - UPPCB",Kanpur,UPPCB,so2,ppb,26.4703136,80.3229863
+12236688,229252,"NSI Kalyanpur, Kanpur - UPPCB",Kanpur,UPPCB,co,ppb,26.509954,80.249612
+12236690,229252,"NSI Kalyanpur, Kanpur - UPPCB",Kanpur,UPPCB,no2,ppb,26.509954,80.249612
+12236691,229252,"NSI Kalyanpur, Kanpur - UPPCB",Kanpur,UPPCB,o3,µg/m³,26.509954,80.249612
+12236692,229252,"NSI Kalyanpur, Kanpur - UPPCB",Kanpur,UPPCB,pm10,µg/m³,26.509954,80.249612
+12236693,229252,"NSI Kalyanpur, Kanpur - UPPCB",Kanpur,UPPCB,pm25,µg/m³,26.509954,80.249612
+12236695,229252,"NSI Kalyanpur, Kanpur - UPPCB",Kanpur,UPPCB,so2,ppb,26.509954,80.249612
+12236810,234568,"FTI Kidwai Nagar, Kanpur - UPPCB",Kanpur,UPPCB,co,ppb,26.428282,80.327067
+12236812,234568,"FTI Kidwai Nagar, Kanpur - UPPCB",Kanpur,UPPCB,no2,ppb,26.428282,80.327067
+12236813,234568,"FTI Kidwai Nagar, Kanpur - UPPCB",Kanpur,UPPCB,o3,µg/m³,26.428282,80.327067
+12236814,234568,"FTI Kidwai Nagar, Kanpur - UPPCB",Kanpur,UPPCB,pm10,µg/m³,26.428282,80.327067
+12236815,234568,"FTI Kidwai Nagar, Kanpur - UPPCB",Kanpur,UPPCB,pm25,µg/m³,26.428282,80.327067
+12236817,234568,"FTI Kidwai Nagar, Kanpur - UPPCB",Kanpur,UPPCB,so2,ppb,26.428282,80.327067
+12235882,6950,"Jadavpur, Kolkata - WBPCB",Kolkata,WBPCB,co,ppb,22.49929,88.36917
+12235884,6950,"Jadavpur, Kolkata - WBPCB",Kolkata,WBPCB,no2,ppb,22.49929,88.36917
+12235885,6950,"Jadavpur, Kolkata - WBPCB",Kolkata,WBPCB,o3,µg/m³,22.49929,88.36917
+12235886,6950,"Jadavpur, Kolkata - WBPCB",Kolkata,WBPCB,pm10,µg/m³,22.49929,88.36917
+12235887,6950,"Jadavpur, Kolkata - WBPCB",Kolkata,WBPCB,pm25,µg/m³,22.49929,88.36917
+12235889,6950,"Jadavpur, Kolkata - WBPCB",Kolkata,WBPCB,so2,ppb,22.49929,88.36917
+12235873,6981,"Fort William, Kolkata - WBPCB",Kolkata,WBPCB,co,ppb,22.55664,88.342674
+12235875,6981,"Fort William, Kolkata - WBPCB",Kolkata,WBPCB,no2,ppb,22.55664,88.342674
+12235876,6981,"Fort William, Kolkata - WBPCB",Kolkata,WBPCB,o3,µg/m³,22.55664,88.342674
+12235877,6981,"Fort William, Kolkata - WBPCB",Kolkata,WBPCB,pm10,µg/m³,22.55664,88.342674
+12235878,6981,"Fort William, Kolkata - WBPCB",Kolkata,WBPCB,pm25,µg/m³,22.55664,88.342674
+12235880,6981,"Fort William, Kolkata - WBPCB",Kolkata,WBPCB,so2,ppb,22.55664,88.342674
+12235675,10633,"Victoria, Kolkata - WBPCB",Kolkata,WBPCB,co,ppb,22.5448082,88.3403691
+12235677,10633,"Victoria, Kolkata - WBPCB",Kolkata,WBPCB,no2,ppb,22.5448082,88.3403691
+12235678,10633,"Victoria, Kolkata - WBPCB",Kolkata,WBPCB,o3,µg/m³,22.5448082,88.3403691
+12235679,10633,"Victoria, Kolkata - WBPCB",Kolkata,WBPCB,pm10,µg/m³,22.5448082,88.3403691
+12235680,10633,"Victoria, Kolkata - WBPCB",Kolkata,WBPCB,pm25,µg/m³,22.5448082,88.3403691
+12235682,10633,"Victoria, Kolkata - WBPCB",Kolkata,WBPCB,so2,ppb,22.5448082,88.3403691
+12235989,10851,"Bidhannagar, Kolkata - WBPCB",Kolkata,WBPCB,co,ppb,22.58157048,88.41002457
+12235991,10851,"Bidhannagar, Kolkata - WBPCB",Kolkata,WBPCB,no2,ppb,22.58157048,88.41002457
+12235992,10851,"Bidhannagar, Kolkata - WBPCB",Kolkata,WBPCB,o3,µg/m³,22.58157048,88.41002457
+12235993,10851,"Bidhannagar, Kolkata - WBPCB",Kolkata,WBPCB,pm10,µg/m³,22.58157048,88.41002457
+12235994,10851,"Bidhannagar, Kolkata - WBPCB",Kolkata,WBPCB,pm25,µg/m³,22.58157048,88.41002457
+12235996,10851,"Bidhannagar, Kolkata - WBPCB",Kolkata,WBPCB,so2,ppb,22.58157048,88.41002457
+12235962,10904,"Rabindra Sarobar, Kolkata - WBPCB",Kolkata,WBPCB,co,ppb,22.51106,88.35142
+12235964,10904,"Rabindra Sarobar, Kolkata - WBPCB",Kolkata,WBPCB,no2,ppb,22.51106,88.35142
+12235965,10904,"Rabindra Sarobar, Kolkata - WBPCB",Kolkata,WBPCB,o3,µg/m³,22.51106,88.35142
+12235966,10904,"Rabindra Sarobar, Kolkata - WBPCB",Kolkata,WBPCB,pm10,µg/m³,22.51106,88.35142
+12235967,10904,"Rabindra Sarobar, Kolkata - WBPCB",Kolkata,WBPCB,pm25,µg/m³,22.51106,88.35142
+12235969,10904,"Rabindra Sarobar, Kolkata - WBPCB",Kolkata,WBPCB,so2,ppb,22.51106,88.35142
+12236007,10918,"Ballygunge, Kolkata - WBPCB",Kolkata,WBPCB,co,ppb,22.5367507,88.3638022
+12236009,10918,"Ballygunge, Kolkata - WBPCB",Kolkata,WBPCB,no2,ppb,22.5367507,88.3638022
+12236010,10918,"Ballygunge, Kolkata - WBPCB",Kolkata,WBPCB,o3,µg/m³,22.5367507,88.3638022
+12236011,10918,"Ballygunge, Kolkata - WBPCB",Kolkata,WBPCB,pm10,µg/m³,22.5367507,88.3638022
+12236012,10918,"Ballygunge, Kolkata - WBPCB",Kolkata,WBPCB,pm25,µg/m³,22.5367507,88.3638022
+12236014,10918,"Ballygunge, Kolkata - WBPCB",Kolkata,WBPCB,so2,ppb,22.5367507,88.3638022
+12235560,3409320,"Rabindra Bharati University, Kolkata - WBPCB",Kolkata,WBPCB,co,ppb,22.627875,88.3804
+12235562,3409320,"Rabindra Bharati University, Kolkata - WBPCB",Kolkata,WBPCB,no2,ppb,22.627875,88.3804
+12235563,3409320,"Rabindra Bharati University, Kolkata - WBPCB",Kolkata,WBPCB,o3,µg/m³,22.627875,88.3804
+12235564,3409320,"Rabindra Bharati University, Kolkata - WBPCB",Kolkata,WBPCB,pm10,µg/m³,22.627875,88.3804
+12235565,3409320,"Rabindra Bharati University, Kolkata - WBPCB",Kolkata,WBPCB,pm25,µg/m³,22.627875,88.3804
+12235567,3409320,"Rabindra Bharati University, Kolkata - WBPCB",Kolkata,WBPCB,so2,ppb,22.627875,88.3804
+12235569,2456,"Talkatora District Industries Center, Lucknow - CPCB",Lucknow,CPCB,co,ppb,26.83399722,80.8917361
+12235571,2456,"Talkatora District Industries Center, Lucknow - CPCB",Lucknow,CPCB,no2,ppb,26.83399722,80.8917361
+12235572,2456,"Talkatora District Industries Center, Lucknow - CPCB",Lucknow,CPCB,o3,µg/m³,26.83399722,80.8917361
+12235573,2456,"Talkatora District Industries Center, Lucknow - CPCB",Lucknow,CPCB,pm10,µg/m³,26.83399722,80.8917361
+12235574,2456,"Talkatora District Industries Center, Lucknow - CPCB",Lucknow,CPCB,pm25,µg/m³,26.83399722,80.8917361
+12235576,2456,"Talkatora District Industries Center, Lucknow - CPCB",Lucknow,CPCB,so2,ppb,26.83399722,80.8917361
+12235517,5659,"Lalbagh, Lucknow - CPCB",Lucknow,CPCB,co,ppb,26.8458805,80.9365541
+12235519,5659,"Lalbagh, Lucknow - CPCB",Lucknow,CPCB,no2,ppb,26.8458805,80.9365541
+12235520,5659,"Lalbagh, Lucknow - CPCB",Lucknow,CPCB,o3,µg/m³,26.8458805,80.9365541
+12235521,5659,"Lalbagh, Lucknow - CPCB",Lucknow,CPCB,pm10,µg/m³,26.8458805,80.9365541
+12235522,5659,"Lalbagh, Lucknow - CPCB",Lucknow,CPCB,pm25,µg/m³,26.8458805,80.9365541
+12235524,5659,"Lalbagh, Lucknow - CPCB",Lucknow,CPCB,so2,ppb,26.8458805,80.9365541
+12235980,7140,"Gomti Nagar, Lucknow - UPPCB",Lucknow,UPPCB,co,ppb,26.86812,81.005119
+12235982,7140,"Gomti Nagar, Lucknow - UPPCB",Lucknow,UPPCB,no2,ppb,26.86812,81.005119
+12235983,7140,"Gomti Nagar, Lucknow - UPPCB",Lucknow,UPPCB,o3,µg/m³,26.86812,81.005119
+12235984,7140,"Gomti Nagar, Lucknow - UPPCB",Lucknow,UPPCB,pm10,µg/m³,26.86812,81.005119
+12235985,7140,"Gomti Nagar, Lucknow - UPPCB",Lucknow,UPPCB,pm25,µg/m³,26.86812,81.005119
+12235987,7140,"Gomti Nagar, Lucknow - UPPCB",Lucknow,UPPCB,so2,ppb,26.86812,81.005119
+12236616,227386,"B R Ambedkar University, Lucknow - UPPCB",Lucknow,UPPCB,co,ppb,26.766433000000003,80.927299
+12236618,227386,"B R Ambedkar University, Lucknow - UPPCB",Lucknow,UPPCB,no2,ppb,26.766433000000003,80.927299
+12236619,227386,"B R Ambedkar University, Lucknow - UPPCB",Lucknow,UPPCB,o3,µg/m³,26.766433000000003,80.927299
+12236620,227386,"B R Ambedkar University, Lucknow - UPPCB",Lucknow,UPPCB,pm10,µg/m³,26.766433000000003,80.927299
+12236621,227386,"B R Ambedkar University, Lucknow - UPPCB",Lucknow,UPPCB,pm25,µg/m³,26.766433000000003,80.927299
+12236623,227386,"B R Ambedkar University, Lucknow - UPPCB",Lucknow,UPPCB,so2,ppb,26.766433000000003,80.927299
+12236625,229404,"Kukrail Picnic Spot-1, Lucknow - UPPCB",Lucknow,UPPCB,co,ppb,26.90723,80.98579000000001
+12236627,229404,"Kukrail Picnic Spot-1, Lucknow - UPPCB",Lucknow,UPPCB,no2,ppb,26.90723,80.98579000000001
+12236628,229404,"Kukrail Picnic Spot-1, Lucknow - UPPCB",Lucknow,UPPCB,o3,µg/m³,26.90723,80.98579000000001
+12236629,229404,"Kukrail Picnic Spot-1, Lucknow - UPPCB",Lucknow,UPPCB,pm10,µg/m³,26.90723,80.98579000000001
+12236630,229404,"Kukrail Picnic Spot-1, Lucknow - UPPCB",Lucknow,UPPCB,pm25,µg/m³,26.90723,80.98579000000001
+12236632,229404,"Kukrail Picnic Spot-1, Lucknow - UPPCB",Lucknow,UPPCB,so2,ppb,26.90723,80.98579000000001
+12235473,3409318,"Central School, Lucknow - CPCB",Lucknow,CPCB,co,ppb,26.8821003,80.9302753
+12235475,3409318,"Central School, Lucknow - CPCB",Lucknow,CPCB,no2,ppb,26.8821003,80.9302753
+12235476,3409318,"Central School, Lucknow - CPCB",Lucknow,CPCB,o3,µg/m³,26.8821003,80.9302753
+12235477,3409318,"Central School, Lucknow - CPCB",Lucknow,CPCB,pm10,µg/m³,26.8821003,80.9302753
+12235478,3409318,"Central School, Lucknow - CPCB",Lucknow,CPCB,pm25,µg/m³,26.8821003,80.9302753
+12235480,3409318,"Central School, Lucknow - CPCB",Lucknow,CPCB,so2,ppb,26.8821003,80.9302753
+12235421,5569,"Punjab Agricultural University, Ludhiana - PPCB",Ludhiana,PPCB,co,ppb,30.9028,75.8086
+12235423,5569,"Punjab Agricultural University, Ludhiana - PPCB",Ludhiana,PPCB,no2,ppb,30.9028,75.8086
+12235424,5569,"Punjab Agricultural University, Ludhiana - PPCB",Ludhiana,PPCB,o3,µg/m³,30.9028,75.8086
+12235425,5569,"Punjab Agricultural University, Ludhiana - PPCB",Ludhiana,PPCB,pm10,µg/m³,30.9028,75.8086
+12235426,5569,"Punjab Agricultural University, Ludhiana - PPCB",Ludhiana,PPCB,pm25,µg/m³,30.9028,75.8086
+12235428,5569,"Punjab Agricultural University, Ludhiana - PPCB",Ludhiana,PPCB,so2,ppb,30.9028,75.8086
+12235864,6976,"Jai Bhim Nagar, Meerut - UPPCB",Meerut,UPPCB,co,ppb,28.9535882,77.7622941
+12235866,6976,"Jai Bhim Nagar, Meerut - UPPCB",Meerut,UPPCB,no2,ppb,28.9535882,77.7622941
+12235867,6976,"Jai Bhim Nagar, Meerut - UPPCB",Meerut,UPPCB,o3,µg/m³,28.9535882,77.7622941
+12235868,6976,"Jai Bhim Nagar, Meerut - UPPCB",Meerut,UPPCB,pm10,µg/m³,28.9535882,77.7622941
+12235869,6976,"Jai Bhim Nagar, Meerut - UPPCB",Meerut,UPPCB,pm25,µg/m³,28.9535882,77.7622941
+12235871,6976,"Jai Bhim Nagar, Meerut - UPPCB",Meerut,UPPCB,so2,ppb,28.9535882,77.7622941
+12236070,7720,"Pallavpuram Phase 2, Meerut - UPPCB",Meerut,UPPCB,co,ppb,29.06351,77.709723
+12236072,7720,"Pallavpuram Phase 2, Meerut - UPPCB",Meerut,UPPCB,no2,ppb,29.06351,77.709723
+12236073,7720,"Pallavpuram Phase 2, Meerut - UPPCB",Meerut,UPPCB,o3,µg/m³,29.06351,77.709723
+12236074,7720,"Pallavpuram Phase 2, Meerut - UPPCB",Meerut,UPPCB,pm10,µg/m³,29.06351,77.709723
+12236075,7720,"Pallavpuram Phase 2, Meerut - UPPCB",Meerut,UPPCB,pm25,µg/m³,29.06351,77.709723
+12236077,7720,"Pallavpuram Phase 2, Meerut - UPPCB",Meerut,UPPCB,so2,ppb,29.06351,77.709723
+12236079,7833,"Ganga Nagar, Meerut - UPPCB",Meerut,UPPCB,co,ppb,28.999264,77.7590354
+12236081,7833,"Ganga Nagar, Meerut - UPPCB",Meerut,UPPCB,no2,ppb,28.999264,77.7590354
+12236082,7833,"Ganga Nagar, Meerut - UPPCB",Meerut,UPPCB,o3,µg/m³,28.999264,77.7590354
+12236083,7833,"Ganga Nagar, Meerut - UPPCB",Meerut,UPPCB,pm10,µg/m³,28.999264,77.7590354
+12236084,7833,"Ganga Nagar, Meerut - UPPCB",Meerut,UPPCB,pm25,µg/m³,28.999264,77.7590354
+12236086,7833,"Ganga Nagar, Meerut - UPPCB",Meerut,UPPCB,so2,ppb,28.999264,77.7590354
+15978439,6311325,"MIET College, Meerut - UPPCB",Meerut,UPPCB,co,ppb,28.972677,77.641018
+15978441,6311325,"MIET College, Meerut - UPPCB",Meerut,UPPCB,no2,ppb,28.972677,77.641018
+15978443,6311325,"MIET College, Meerut - UPPCB",Meerut,UPPCB,o3,µg/m³,28.972677,77.641018
+15978444,6311325,"MIET College, Meerut - UPPCB",Meerut,UPPCB,pm10,µg/m³,28.972677,77.641018
+15978445,6311325,"MIET College, Meerut - UPPCB",Meerut,UPPCB,pm25,µg/m³,28.972677,77.641018
+15978447,6311325,"MIET College, Meerut - UPPCB",Meerut,UPPCB,so2,ppb,28.972677,77.641018
+12235921,6927,"Colaba, Mumbai - MPCB",Mumbai,MPCB,co,ppb,18.91,72.82
+12235923,6927,"Colaba, Mumbai - MPCB",Mumbai,MPCB,no2,ppb,18.91,72.82
+12235924,6927,"Colaba, Mumbai - MPCB",Mumbai,MPCB,o3,µg/m³,18.91,72.82
+12235925,6927,"Colaba, Mumbai - MPCB",Mumbai,MPCB,pm10,µg/m³,18.91,72.82
+12235926,6927,"Colaba, Mumbai - MPCB",Mumbai,MPCB,pm25,µg/m³,18.91,72.82
+12235928,6927,"Colaba, Mumbai - MPCB",Mumbai,MPCB,so2,ppb,18.91,72.82
+12235829,6945,"Kurla, Mumbai - MPCB",Mumbai,MPCB,co,ppb,19.0863,72.8888
+12235831,6945,"Kurla, Mumbai - MPCB",Mumbai,MPCB,no2,ppb,19.0863,72.8888
+12235832,6945,"Kurla, Mumbai - MPCB",Mumbai,MPCB,o3,µg/m³,19.0863,72.8888
+12235833,6945,"Kurla, Mumbai - MPCB",Mumbai,MPCB,pm10,µg/m³,19.0863,72.8888
+12235834,6945,"Kurla, Mumbai - MPCB",Mumbai,MPCB,pm25,µg/m³,19.0863,72.8888
+12289836,6945,"Kurla, Mumbai - MPCB",Mumbai,MPCB,so2,ppb,19.0863,72.8888
+12235893,6956,"Powai, Mumbai - MPCB",Mumbai,MPCB,no2,ppb,19.1375,72.915056
+12235894,6956,"Powai, Mumbai - MPCB",Mumbai,MPCB,o3,µg/m³,19.1375,72.915056
+12235895,6956,"Powai, Mumbai - MPCB",Mumbai,MPCB,pm10,µg/m³,19.1375,72.915056
+12235896,6956,"Powai, Mumbai - MPCB",Mumbai,MPCB,pm25,µg/m³,19.1375,72.915056
+12235898,6956,"Powai, Mumbai - MPCB",Mumbai,MPCB,so2,ppb,19.1375,72.915056
+12236430,6959,"Siddharth Nagar-Worli, Mumbai - IITM",Mumbai,IITM,co,ppb,19.000083,72.813993
+12236432,6959,"Siddharth Nagar-Worli, Mumbai - IITM",Mumbai,IITM,no2,ppb,19.000083,72.813993
+12236433,6959,"Siddharth Nagar-Worli, Mumbai - IITM",Mumbai,IITM,o3,µg/m³,19.000083,72.813993
+12236434,6959,"Siddharth Nagar-Worli, Mumbai - IITM",Mumbai,IITM,pm10,µg/m³,19.000083,72.813993
+12236435,6959,"Siddharth Nagar-Worli, Mumbai - IITM",Mumbai,IITM,pm25,µg/m³,19.000083,72.813993
+12252653,6965,"Borivali East, Mumbai - MPCB",Mumbai,MPCB,co,ppb,19.227474,72.864394
+12252655,6965,"Borivali East, Mumbai - MPCB",Mumbai,MPCB,no2,ppb,19.227474,72.864394
+12252657,6965,"Borivali East, Mumbai - MPCB",Mumbai,MPCB,pm10,µg/m³,19.227474,72.864394
+12252658,6965,"Borivali East, Mumbai - MPCB",Mumbai,MPCB,pm25,µg/m³,19.227474,72.864394
+12252660,6965,"Borivali East, Mumbai - MPCB",Mumbai,MPCB,so2,ppb,19.227474,72.864394
+12243925,6967,"Sion, Mumbai - MPCB",Mumbai,MPCB,co,ppb,19.047,72.8746
+12243927,6967,"Sion, Mumbai - MPCB",Mumbai,MPCB,no2,ppb,19.047,72.8746
+12243929,6967,"Sion, Mumbai - MPCB",Mumbai,MPCB,pm10,µg/m³,19.047,72.8746
+12243930,6967,"Sion, Mumbai - MPCB",Mumbai,MPCB,pm25,µg/m³,19.047,72.8746
+12243932,6967,"Sion, Mumbai - MPCB",Mumbai,MPCB,so2,ppb,19.047,72.8746
+12236413,11606,"Borivali East, Mumbai - IITM",Mumbai,IITM,co,ppb,19.23241,72.86895
+12236415,11606,"Borivali East, Mumbai - IITM",Mumbai,IITM,no2,ppb,19.23241,72.86895
+12236416,11606,"Borivali East, Mumbai - IITM",Mumbai,IITM,o3,µg/m³,19.23241,72.86895
+12236417,11606,"Borivali East, Mumbai - IITM",Mumbai,IITM,pm10,µg/m³,19.23241,72.86895
+12236418,11606,"Borivali East, Mumbai - IITM",Mumbai,IITM,pm25,µg/m³,19.23241,72.86895
+12236421,11611,"Malad West, Mumbai - IITM",Mumbai,IITM,co,ppb,19.19709,72.82204
+12236423,11611,"Malad West, Mumbai - IITM",Mumbai,IITM,no2,ppb,19.19709,72.82204
+12236424,11611,"Malad West, Mumbai - IITM",Mumbai,IITM,o3,µg/m³,19.19709,72.82204
+12236425,11611,"Malad West, Mumbai - IITM",Mumbai,IITM,pm10,µg/m³,19.19709,72.82204
+12236426,11611,"Malad West, Mumbai - IITM",Mumbai,IITM,pm25,µg/m³,19.19709,72.82204
+12236428,11611,"Malad West, Mumbai - IITM",Mumbai,IITM,so2,ppb,19.19709,72.82204
+12236406,12024,"Chakala-Andheri East, Mumbai - IITM",Mumbai,IITM,co,ppb,19.11074,72.86084
+12236408,12024,"Chakala-Andheri East, Mumbai - IITM",Mumbai,IITM,no2,ppb,19.11074,72.86084
+12236409,12024,"Chakala-Andheri East, Mumbai - IITM",Mumbai,IITM,o3,µg/m³,19.11074,72.86084
+12442195,12024,"Chakala-Andheri East, Mumbai - IITM",Mumbai,IITM,pm10,µg/m³,19.11074,72.86084
+12442196,12024,"Chakala-Andheri East, Mumbai - IITM",Mumbai,IITM,pm25,µg/m³,19.11074,72.86084
+12236411,12024,"Chakala-Andheri East, Mumbai - IITM",Mumbai,IITM,so2,ppb,19.11074,72.86084
+12236389,12039,"Khindipada-Bhandup West, Mumbai - IITM",Mumbai,IITM,co,ppb,19.164394,72.928297
+12236391,12039,"Khindipada-Bhandup West, Mumbai - IITM",Mumbai,IITM,no2,ppb,19.164394,72.928297
+12236392,12039,"Khindipada-Bhandup West, Mumbai - IITM",Mumbai,IITM,o3,µg/m³,19.164394,72.928297
+12236393,12039,"Khindipada-Bhandup West, Mumbai - IITM",Mumbai,IITM,pm10,µg/m³,19.164394,72.928297
+12236394,12039,"Khindipada-Bhandup West, Mumbai - IITM",Mumbai,IITM,pm25,µg/m³,19.164394,72.928297
+12236396,12039,"Khindipada-Bhandup West, Mumbai - IITM",Mumbai,IITM,so2,ppb,19.164394,72.928297
+12236478,12040,"Mulund West, Mumbai - MPCB",Mumbai,MPCB,no2,ppb,19.175,72.9419
+12236480,12040,"Mulund West, Mumbai - MPCB",Mumbai,MPCB,pm10,µg/m³,19.175,72.9419
+12236481,12040,"Mulund West, Mumbai - MPCB",Mumbai,MPCB,pm25,µg/m³,19.175,72.9419
+12236483,12040,"Mulund West, Mumbai - MPCB",Mumbai,MPCB,so2,ppb,19.175,72.9419
+12235909,3409323,"Worli, Mumbai - MPCB",Mumbai,MPCB,co,ppb,18.9936162,72.8128113
+12235911,3409323,"Worli, Mumbai - MPCB",Mumbai,MPCB,no2,ppb,18.9936162,72.8128113
+12235912,3409323,"Worli, Mumbai - MPCB",Mumbai,MPCB,o3,µg/m³,18.9936162,72.8128113
+12235913,3409323,"Worli, Mumbai - MPCB",Mumbai,MPCB,pm10,µg/m³,18.9936162,72.8128113
+12235914,3409323,"Worli, Mumbai - MPCB",Mumbai,MPCB,pm25,µg/m³,18.9936162,72.8128113
+12235916,3409323,"Worli, Mumbai - MPCB",Mumbai,MPCB,so2,ppb,18.9936162,72.8128113
+12708241,3409328,"Bandra Kurla Complex, Mumbai - IITM",Mumbai,IITM,co,ppb,19.0627,72.84614
+12708243,3409328,"Bandra Kurla Complex, Mumbai - IITM",Mumbai,IITM,no2,ppb,19.0627,72.84614
+12708244,3409328,"Bandra Kurla Complex, Mumbai - IITM",Mumbai,IITM,o3,µg/m³,19.0627,72.84614
+12708245,3409328,"Bandra Kurla Complex, Mumbai - IITM",Mumbai,IITM,pm10,µg/m³,19.0627,72.84614
+12708246,3409328,"Bandra Kurla Complex, Mumbai - IITM",Mumbai,IITM,pm25,µg/m³,19.0627,72.84614
+12708248,3409328,"Bandra Kurla Complex, Mumbai - IITM",Mumbai,IITM,so2,ppb,19.0627,72.84614
+12236380,3409329,"Deonar, Mumbai - IITM",Mumbai,IITM,co,ppb,19.04946,72.923
+12236382,3409329,"Deonar, Mumbai - IITM",Mumbai,IITM,no2,ppb,19.04946,72.923
+12236383,3409329,"Deonar, Mumbai - IITM",Mumbai,IITM,o3,µg/m³,19.04946,72.923
+12236384,3409329,"Deonar, Mumbai - IITM",Mumbai,IITM,pm10,µg/m³,19.04946,72.923
+12236385,3409329,"Deonar, Mumbai - IITM",Mumbai,IITM,pm25,µg/m³,19.04946,72.923
+12236387,3409329,"Deonar, Mumbai - IITM",Mumbai,IITM,so2,ppb,19.04946,72.923
+12238343,3409479,"Mindspace-Malad West, Mumbai - MPCB",Mumbai,MPCB,co,ppb,19.1878657,72.8304069
+12238345,3409479,"Mindspace-Malad West, Mumbai - MPCB",Mumbai,MPCB,no2,ppb,19.1878657,72.8304069
+12238346,3409479,"Mindspace-Malad West, Mumbai - MPCB",Mumbai,MPCB,o3,µg/m³,19.1878657,72.8304069
+12238347,3409479,"Mindspace-Malad West, Mumbai - MPCB",Mumbai,MPCB,pm10,µg/m³,19.1878657,72.8304069
+12238348,3409479,"Mindspace-Malad West, Mumbai - MPCB",Mumbai,MPCB,pm25,µg/m³,19.1878657,72.8304069
+12238350,3409479,"Mindspace-Malad West, Mumbai - MPCB",Mumbai,MPCB,so2,ppb,19.1878657,72.8304069
+12238370,3409482,"Bandra Kurla Complex, Mumbai - MPCB",Mumbai,MPCB,co,ppb,19.065931,72.862131
+12238372,3409482,"Bandra Kurla Complex, Mumbai - MPCB",Mumbai,MPCB,no2,ppb,19.065931,72.862131
+12238373,3409482,"Bandra Kurla Complex, Mumbai - MPCB",Mumbai,MPCB,o3,µg/m³,19.065931,72.862131
+12238374,3409482,"Bandra Kurla Complex, Mumbai - MPCB",Mumbai,MPCB,pm10,µg/m³,19.065931,72.862131
+12238375,3409482,"Bandra Kurla Complex, Mumbai - MPCB",Mumbai,MPCB,pm25,µg/m³,19.065931,72.862131
+12238377,3409482,"Bandra Kurla Complex, Mumbai - MPCB",Mumbai,MPCB,so2,ppb,19.065931,72.862131
+12238379,3409483,"Chembur, Mumbai - MPCB",Mumbai,MPCB,co,ppb,19.0364585,72.8954371
+12238381,3409483,"Chembur, Mumbai - MPCB",Mumbai,MPCB,no2,ppb,19.0364585,72.8954371
+12238382,3409483,"Chembur, Mumbai - MPCB",Mumbai,MPCB,o3,µg/m³,19.0364585,72.8954371
+12238383,3409483,"Chembur, Mumbai - MPCB",Mumbai,MPCB,pm10,µg/m³,19.0364585,72.8954371
+12238384,3409483,"Chembur, Mumbai - MPCB",Mumbai,MPCB,pm25,µg/m³,19.0364585,72.8954371
+12238386,3409483,"Chembur, Mumbai - MPCB",Mumbai,MPCB,so2,ppb,19.0364585,72.8954371
+12238406,3409486,"Kherwadi_Bandra East, Mumbai - MPCB",Mumbai,MPCB,co,ppb,19.0632143,72.8456324
+12238408,3409486,"Kherwadi_Bandra East, Mumbai - MPCB",Mumbai,MPCB,no2,ppb,19.0632143,72.8456324
+12238409,3409486,"Kherwadi_Bandra East, Mumbai - MPCB",Mumbai,MPCB,o3,µg/m³,19.0632143,72.8456324
+12238410,3409486,"Kherwadi_Bandra East, Mumbai - MPCB",Mumbai,MPCB,pm10,µg/m³,19.0632143,72.8456324
+12238411,3409486,"Kherwadi_Bandra East, Mumbai - MPCB",Mumbai,MPCB,pm25,µg/m³,19.0632143,72.8456324
+12238413,3409486,"Kherwadi_Bandra East, Mumbai - MPCB",Mumbai,MPCB,so2,ppb,19.0632143,72.8456324
+12238562,3409510,"Byculla, Mumbai - BMC",Mumbai,BMC,co,ppb,18.9767,72.838
+12238564,3409510,"Byculla, Mumbai - BMC",Mumbai,BMC,no2,ppb,18.9767,72.838
+12238565,3409510,"Byculla, Mumbai - BMC",Mumbai,BMC,o3,µg/m³,18.9767,72.838
+12238566,3409510,"Byculla, Mumbai - BMC",Mumbai,BMC,pm10,µg/m³,18.9767,72.838
+12238567,3409510,"Byculla, Mumbai - BMC",Mumbai,BMC,pm25,µg/m³,18.9767,72.838
+12238569,3409510,"Byculla, Mumbai - BMC",Mumbai,BMC,so2,ppb,18.9767,72.838
+12238571,3409511,"Shivaji Nagar, Mumbai - BMC",Mumbai,BMC,co,ppb,19.060498,72.923356
+12238573,3409511,"Shivaji Nagar, Mumbai - BMC",Mumbai,BMC,no2,ppb,19.060498,72.923356
+12238574,3409511,"Shivaji Nagar, Mumbai - BMC",Mumbai,BMC,o3,µg/m³,19.060498,72.923356
+12238575,3409511,"Shivaji Nagar, Mumbai - BMC",Mumbai,BMC,pm10,µg/m³,19.060498,72.923356
+12238576,3409511,"Shivaji Nagar, Mumbai - BMC",Mumbai,BMC,pm25,µg/m³,19.060498,72.923356
+12238578,3409511,"Shivaji Nagar, Mumbai - BMC",Mumbai,BMC,so2,ppb,19.060498,72.923356
+12238580,3409512,"Kandivali West, Mumbai - BMC",Mumbai,BMC,co,ppb,19.215859,72.831718
+12238582,3409512,"Kandivali West, Mumbai - BMC",Mumbai,BMC,no2,ppb,19.215859,72.831718
+12238583,3409512,"Kandivali West, Mumbai - BMC",Mumbai,BMC,o3,µg/m³,19.215859,72.831718
+12238584,3409512,"Kandivali West, Mumbai - BMC",Mumbai,BMC,pm10,µg/m³,19.215859,72.831718
+12238585,3409512,"Kandivali West, Mumbai - BMC",Mumbai,BMC,pm25,µg/m³,19.215859,72.831718
+12238587,3409512,"Kandivali West, Mumbai - BMC",Mumbai,BMC,so2,ppb,19.215859,72.831718
+12238589,3409513,"Sewri, Mumbai - BMC",Mumbai,BMC,co,ppb,19.000084,72.85673
+12238591,3409513,"Sewri, Mumbai - BMC",Mumbai,BMC,no2,ppb,19.000084,72.85673
+12238592,3409513,"Sewri, Mumbai - BMC",Mumbai,BMC,o3,µg/m³,19.000084,72.85673
+12238593,3409513,"Sewri, Mumbai - BMC",Mumbai,BMC,pm10,µg/m³,19.000084,72.85673
+12238594,3409513,"Sewri, Mumbai - BMC",Mumbai,BMC,pm25,µg/m³,19.000084,72.85673
+12238596,3409513,"Sewri, Mumbai - BMC",Mumbai,BMC,so2,ppb,19.000084,72.85673
+12238598,3409514,"Ghatkopar, Mumbai - BMC",Mumbai,BMC,co,ppb,19.083694,72.920967
+12238600,3409514,"Ghatkopar, Mumbai - BMC",Mumbai,BMC,no2,ppb,19.083694,72.920967
+12238601,3409514,"Ghatkopar, Mumbai - BMC",Mumbai,BMC,o3,µg/m³,19.083694,72.920967
+12238602,3409514,"Ghatkopar, Mumbai - BMC",Mumbai,BMC,pm10,µg/m³,19.083694,72.920967
+12238603,3409514,"Ghatkopar, Mumbai - BMC",Mumbai,BMC,pm25,µg/m³,19.083694,72.920967
+12238605,3409514,"Ghatkopar, Mumbai - BMC",Mumbai,BMC,so2,ppb,19.083694,72.920967
+12242133,7289,"Hebbal 1st Stage, Mysuru - KSPCB",Mysuru,KSPCB,co,ppb,12.21041,76.37376
+12242135,7289,"Hebbal 1st Stage, Mysuru - KSPCB",Mysuru,KSPCB,no2,ppb,12.21041,76.37376
+12242136,7289,"Hebbal 1st Stage, Mysuru - KSPCB",Mysuru,KSPCB,o3,µg/m³,12.21041,76.37376
+12242137,7289,"Hebbal 1st Stage, Mysuru - KSPCB",Mysuru,KSPCB,pm10,µg/m³,12.21041,76.37376
+12241384,7289,"Hebbal 1st Stage, Mysuru - KSPCB",Mysuru,KSPCB,pm25,µg/m³,12.21041,76.37376
+12242139,7289,"Hebbal 1st Stage, Mysuru - KSPCB",Mysuru,KSPCB,so2,ppb,12.21041,76.37376
+12235621,5621,"Opp GPO Civil Lines, Nagpur - MPCB",Nagpur,MPCB,co,ppb,21.152875,79.0517531
+12235623,5621,"Opp GPO Civil Lines, Nagpur - MPCB",Nagpur,MPCB,no2,ppb,21.152875,79.0517531
+12235624,5621,"Opp GPO Civil Lines, Nagpur - MPCB",Nagpur,MPCB,o3,µg/m³,21.152875,79.0517531
+12235625,5621,"Opp GPO Civil Lines, Nagpur - MPCB",Nagpur,MPCB,pm10,µg/m³,21.152875,79.0517531
+12235626,5621,"Opp GPO Civil Lines, Nagpur - MPCB",Nagpur,MPCB,pm25,µg/m³,21.152875,79.0517531
+12235628,5621,"Opp GPO Civil Lines, Nagpur - MPCB",Nagpur,MPCB,so2,ppb,21.152875,79.0517531
+12238208,3409464,"Ambazari, Nagpur - MPCB",Nagpur,MPCB,co,ppb,21.121801,79.04952
+12238210,3409464,"Ambazari, Nagpur - MPCB",Nagpur,MPCB,no2,ppb,21.121801,79.04952
+12238211,3409464,"Ambazari, Nagpur - MPCB",Nagpur,MPCB,o3,µg/m³,21.121801,79.04952
+12238212,3409464,"Ambazari, Nagpur - MPCB",Nagpur,MPCB,pm10,µg/m³,21.121801,79.04952
+12238213,3409464,"Ambazari, Nagpur - MPCB",Nagpur,MPCB,pm25,µg/m³,21.121801,79.04952
+12238215,3409464,"Ambazari, Nagpur - MPCB",Nagpur,MPCB,so2,ppb,21.121801,79.04952
+12238217,3409465,"Ram Nagar, Nagpur - MPCB",Nagpur,MPCB,co,ppb,21.143383,79.048912
+12238219,3409465,"Ram Nagar, Nagpur - MPCB",Nagpur,MPCB,no2,ppb,21.143383,79.048912
+12238220,3409465,"Ram Nagar, Nagpur - MPCB",Nagpur,MPCB,o3,µg/m³,21.143383,79.048912
+12238221,3409465,"Ram Nagar, Nagpur - MPCB",Nagpur,MPCB,pm10,µg/m³,21.143383,79.048912
+12238222,3409465,"Ram Nagar, Nagpur - MPCB",Nagpur,MPCB,pm25,µg/m³,21.143383,79.048912
+12238224,3409465,"Ram Nagar, Nagpur - MPCB",Nagpur,MPCB,so2,ppb,21.143383,79.048912
+12238244,3409468,"Mahal, Nagpur - MPCB",Nagpur,MPCB,co,ppb,21.14472,79.107595
+12238246,3409468,"Mahal, Nagpur - MPCB",Nagpur,MPCB,no2,ppb,21.14472,79.107595
+12238247,3409468,"Mahal, Nagpur - MPCB",Nagpur,MPCB,o3,µg/m³,21.14472,79.107595
+12238248,3409468,"Mahal, Nagpur - MPCB",Nagpur,MPCB,pm10,µg/m³,21.14472,79.107595
+12238249,3409468,"Mahal, Nagpur - MPCB",Nagpur,MPCB,pm25,µg/m³,21.14472,79.107595
+12238251,3409468,"Mahal, Nagpur - MPCB",Nagpur,MPCB,so2,ppb,21.14472,79.107595
+12235630,5592,"Gangapur Road, Nashik - MPCB",Nashik,MPCB,co,ppb,20.0073285,73.7762427
+12235632,5592,"Gangapur Road, Nashik - MPCB",Nashik,MPCB,no2,ppb,20.0073285,73.7762427
+12235633,5592,"Gangapur Road, Nashik - MPCB",Nashik,MPCB,o3,µg/m³,20.0073285,73.7762427
+12235634,5592,"Gangapur Road, Nashik - MPCB",Nashik,MPCB,pm10,µg/m³,20.0073285,73.7762427
+12235635,5592,"Gangapur Road, Nashik - MPCB",Nashik,MPCB,pm25,µg/m³,20.0073285,73.7762427
+12235637,5592,"Gangapur Road, Nashik - MPCB",Nashik,MPCB,so2,ppb,20.0073285,73.7762427
+12241407,3409451,"Pandav Nagari, Nashik - MPCB",Nashik,MPCB,co,ppb,19.9591346,73.7788008
+12238109,3409451,"Pandav Nagari, Nashik - MPCB",Nashik,MPCB,no2,ppb,19.9591346,73.7788008
+12238110,3409451,"Pandav Nagari, Nashik - MPCB",Nashik,MPCB,o3,µg/m³,19.9591346,73.7788008
+12238111,3409451,"Pandav Nagari, Nashik - MPCB",Nashik,MPCB,pm10,µg/m³,19.9591346,73.7788008
+12238112,3409451,"Pandav Nagari, Nashik - MPCB",Nashik,MPCB,pm25,µg/m³,19.9591346,73.7788008
+12238114,3409451,"Pandav Nagari, Nashik - MPCB",Nashik,MPCB,so2,ppb,19.9591346,73.7788008
+12238125,3409453,"MIDC Ambad, Nashik - MPCB",Nashik,MPCB,co,ppb,19.95022,73.73148
+12238127,3409453,"MIDC Ambad, Nashik - MPCB",Nashik,MPCB,no2,ppb,19.95022,73.73148
+12238128,3409453,"MIDC Ambad, Nashik - MPCB",Nashik,MPCB,o3,µg/m³,19.95022,73.73148
+12238129,3409453,"MIDC Ambad, Nashik - MPCB",Nashik,MPCB,pm10,µg/m³,19.95022,73.73148
+12238130,3409453,"MIDC Ambad, Nashik - MPCB",Nashik,MPCB,pm25,µg/m³,19.95022,73.73148
+12238132,3409453,"MIDC Ambad, Nashik - MPCB",Nashik,MPCB,so2,ppb,19.95022,73.73148
+12238134,3409454,"Hirawadi, Nashik - MPCB",Nashik,MPCB,co,ppb,20.021503,73.813844
+12238136,3409454,"Hirawadi, Nashik - MPCB",Nashik,MPCB,no2,ppb,20.021503,73.813844
+12238137,3409454,"Hirawadi, Nashik - MPCB",Nashik,MPCB,o3,µg/m³,20.021503,73.813844
+12238138,3409454,"Hirawadi, Nashik - MPCB",Nashik,MPCB,pm10,µg/m³,20.021503,73.813844
+12238139,3409454,"Hirawadi, Nashik - MPCB",Nashik,MPCB,pm25,µg/m³,20.021503,73.813844
+12238141,3409454,"Hirawadi, Nashik - MPCB",Nashik,MPCB,so2,ppb,20.021503,73.813844
+12235182,5598,"Sector - 125, Noida, UP - UPPCB",Noida,UPPCB,co,ppb,28.5447608,77.3231257
+12235184,5598,"Sector - 125, Noida, UP - UPPCB",Noida,UPPCB,no2,ppb,28.5447608,77.3231257
+12235185,5598,"Sector - 125, Noida, UP - UPPCB",Noida,UPPCB,o3,µg/m³,28.5447608,77.3231257
+12235186,5598,"Sector - 125, Noida, UP - UPPCB",Noida,UPPCB,pm10,µg/m³,28.5447608,77.3231257
+12235187,5598,"Sector - 125, Noida, UP - UPPCB",Noida,UPPCB,pm25,µg/m³,28.5447608,77.3231257
+12235189,5598,"Sector - 125, Noida, UP - UPPCB",Noida,UPPCB,so2,ppb,28.5447608,77.3231257
+12234715,5616,"Sector - 62, Noida, UP - IMD",Noida,IMD,co,ppb,28.6245479,77.3577104
+12234717,5616,"Sector - 62, Noida, UP - IMD",Noida,IMD,no2,ppb,28.6245479,77.3577104
+12234718,5616,"Sector - 62, Noida, UP - IMD",Noida,IMD,o3,µg/m³,28.6245479,77.3577104
+12234719,5616,"Sector - 62, Noida, UP - IMD",Noida,IMD,pm10,µg/m³,28.6245479,77.3577104
+12234720,5616,"Sector - 62, Noida, UP - IMD",Noida,IMD,pm25,µg/m³,28.6245479,77.3577104
+12235946,6980,"Sector-1, Noida - UPPCB",Noida,UPPCB,co,ppb,28.589247,77.321962
+12235948,6980,"Sector-1, Noida - UPPCB",Noida,UPPCB,no2,ppb,28.589247,77.321962
+12235949,6980,"Sector-1, Noida - UPPCB",Noida,UPPCB,o3,µg/m³,28.589247,77.321962
+12235950,6980,"Sector-1, Noida - UPPCB",Noida,UPPCB,pm10,µg/m³,28.589247,77.321962
+12235951,6980,"Sector-1, Noida - UPPCB",Noida,UPPCB,pm25,µg/m³,28.589247,77.321962
+12235953,6980,"Sector-1, Noida - UPPCB",Noida,UPPCB,so2,ppb,28.589247,77.321962
+12235939,6988,"Sector-116, Noida - UPPCB",Noida,UPPCB,co,ppb,28.56923,77.393848
+12241383,6988,"Sector-116, Noida - UPPCB",Noida,UPPCB,no2,ppb,28.56923,77.393848
+12235940,6988,"Sector-116, Noida - UPPCB",Noida,UPPCB,o3,µg/m³,28.56923,77.393848
+12235941,6988,"Sector-116, Noida - UPPCB",Noida,UPPCB,pm10,µg/m³,28.56923,77.393848
+12235942,6988,"Sector-116, Noida - UPPCB",Noida,UPPCB,pm25,µg/m³,28.56923,77.393848
+12235944,6988,"Sector-116, Noida - UPPCB",Noida,UPPCB,so2,ppb,28.56923,77.393848
+12235333,5652,"IGSC Planetarium Complex, Patna - BSPCB",Patna,BSPCB,co,ppb,25.5941,85.1376
+12235335,5652,"IGSC Planetarium Complex, Patna - BSPCB",Patna,BSPCB,no2,ppb,25.5941,85.1376
+12235336,5652,"IGSC Planetarium Complex, Patna - BSPCB",Patna,BSPCB,o3,µg/m³,25.5941,85.1376
+12235337,5652,"IGSC Planetarium Complex, Patna - BSPCB",Patna,BSPCB,pm25,µg/m³,25.5941,85.1376
+12235339,5652,"IGSC Planetarium Complex, Patna - BSPCB",Patna,BSPCB,so2,ppb,25.5941,85.1376
+12236186,7495,"DRM Office Danapur, Patna - BSPCB",Patna,BSPCB,co,ppb,25.586562,85.043586
+12236188,7495,"DRM Office Danapur, Patna - BSPCB",Patna,BSPCB,no2,ppb,25.586562,85.043586
+12236189,7495,"DRM Office Danapur, Patna - BSPCB",Patna,BSPCB,o3,µg/m³,25.586562,85.043586
+12236190,7495,"DRM Office Danapur, Patna - BSPCB",Patna,BSPCB,pm10,µg/m³,25.586562,85.043586
+12236191,7495,"DRM Office Danapur, Patna - BSPCB",Patna,BSPCB,pm25,µg/m³,25.586562,85.043586
+12236193,7495,"DRM Office Danapur, Patna - BSPCB",Patna,BSPCB,so2,ppb,25.586562,85.043586
+12236097,10599,"Rajbansi Nagar, Patna - BSPCB",Patna,BSPCB,co,ppb,25.599486,85.113666
+12236099,10599,"Rajbansi Nagar, Patna - BSPCB",Patna,BSPCB,no2,ppb,25.599486,85.113666
+12236100,10599,"Rajbansi Nagar, Patna - BSPCB",Patna,BSPCB,o3,µg/m³,25.599486,85.113666
+12236101,10599,"Rajbansi Nagar, Patna - BSPCB",Patna,BSPCB,pm10,µg/m³,25.599486,85.113666
+12236102,10599,"Rajbansi Nagar, Patna - BSPCB",Patna,BSPCB,pm25,µg/m³,25.599486,85.113666
+12236104,10599,"Rajbansi Nagar, Patna - BSPCB",Patna,BSPCB,so2,ppb,25.599486,85.113666
+12236177,10630,"Govt. High School Shikarpur, Patna - BSPCB",Patna,BSPCB,co,ppb,25.592539,85.227158
+12236179,10630,"Govt. High School Shikarpur, Patna - BSPCB",Patna,BSPCB,no2,ppb,25.592539,85.227158
+12236180,10630,"Govt. High School Shikarpur, Patna - BSPCB",Patna,BSPCB,o3,µg/m³,25.592539,85.227158
+12236181,10630,"Govt. High School Shikarpur, Patna - BSPCB",Patna,BSPCB,pm10,µg/m³,25.592539,85.227158
+12236182,10630,"Govt. High School Shikarpur, Patna - BSPCB",Patna,BSPCB,pm25,µg/m³,25.592539,85.227158
+12236184,10630,"Govt. High School Shikarpur, Patna - BSPCB",Patna,BSPCB,so2,ppb,25.592539,85.227158
+12236088,10670,"Muradpur, Patna - BSPCB",Patna,BSPCB,co,ppb,25.619651,85.147382
+12236090,10670,"Muradpur, Patna - BSPCB",Patna,BSPCB,no2,ppb,25.619651,85.147382
+12236091,10670,"Muradpur, Patna - BSPCB",Patna,BSPCB,o3,µg/m³,25.619651,85.147382
+12236092,10670,"Muradpur, Patna - BSPCB",Patna,BSPCB,pm10,µg/m³,25.619651,85.147382
+12236093,10670,"Muradpur, Patna - BSPCB",Patna,BSPCB,pm25,µg/m³,25.619651,85.147382
+12236095,10670,"Muradpur, Patna - BSPCB",Patna,BSPCB,so2,ppb,25.619651,85.147382
+12236106,10697,"Samanpura, Patna - BSPCB",Patna,BSPCB,co,ppb,25.596727,85.085624
+12236108,10697,"Samanpura, Patna - BSPCB",Patna,BSPCB,no2,ppb,25.596727,85.085624
+12236109,10697,"Samanpura, Patna - BSPCB",Patna,BSPCB,o3,µg/m³,25.596727,85.085624
+12236110,10697,"Samanpura, Patna - BSPCB",Patna,BSPCB,pm10,µg/m³,25.596727,85.085624
+12236111,10697,"Samanpura, Patna - BSPCB",Patna,BSPCB,pm25,µg/m³,25.596727,85.085624
+12236113,10697,"Samanpura, Patna - BSPCB",Patna,BSPCB,so2,ppb,25.596727,85.085624
+12243934,227384,"Jhunsi, Prayagraj - UPPCB",Prayagraj,UPPCB,co,ppb,25.425602,81.917152
+12243936,227384,"Jhunsi, Prayagraj - UPPCB",Prayagraj,UPPCB,no2,ppb,25.425602,81.917152
+12243937,227384,"Jhunsi, Prayagraj - UPPCB",Prayagraj,UPPCB,o3,µg/m³,25.425602,81.917152
+12243938,227384,"Jhunsi, Prayagraj - UPPCB",Prayagraj,UPPCB,pm10,µg/m³,25.425602,81.917152
+12243939,227384,"Jhunsi, Prayagraj - UPPCB",Prayagraj,UPPCB,pm25,µg/m³,25.425602,81.917152
+12243941,227384,"Jhunsi, Prayagraj - UPPCB",Prayagraj,UPPCB,so2,ppb,25.425602,81.917152
+12236607,227387,"Motilal Nehru NIT, Prayagraj - UPPCB",Prayagraj,UPPCB,co,ppb,25.494,81.863
+12236609,227387,"Motilal Nehru NIT, Prayagraj - UPPCB",Prayagraj,UPPCB,no2,ppb,25.494,81.863
+12236610,227387,"Motilal Nehru NIT, Prayagraj - UPPCB",Prayagraj,UPPCB,o3,µg/m³,25.494,81.863
+12236611,227387,"Motilal Nehru NIT, Prayagraj - UPPCB",Prayagraj,UPPCB,pm10,µg/m³,25.494,81.863
+12236612,227387,"Motilal Nehru NIT, Prayagraj - UPPCB",Prayagraj,UPPCB,pm25,µg/m³,25.494,81.863
+12236614,227387,"Motilal Nehru NIT, Prayagraj - UPPCB",Prayagraj,UPPCB,so2,ppb,25.494,81.863
+12236765,233416,"Nagar Nigam, Prayagraj - UPPCB",Prayagraj,UPPCB,co,ppb,25.44919916,81.82735986
+12236767,233416,"Nagar Nigam, Prayagraj - UPPCB",Prayagraj,UPPCB,no2,ppb,25.44919916,81.82735986
+12236768,233416,"Nagar Nigam, Prayagraj - UPPCB",Prayagraj,UPPCB,o3,µg/m³,25.44919916,81.82735986
+12236769,233416,"Nagar Nigam, Prayagraj - UPPCB",Prayagraj,UPPCB,pm10,µg/m³,25.44919916,81.82735986
+12236770,233416,"Nagar Nigam, Prayagraj - UPPCB",Prayagraj,UPPCB,pm25,µg/m³,25.44919916,81.82735986
+12236772,233416,"Nagar Nigam, Prayagraj - UPPCB",Prayagraj,UPPCB,so2,ppb,25.44919916,81.82735986
+12236438,11609,"Mhada Colony, Pune - IITM",Pune,IITM,co,ppb,18.57304,73.927715
+12236440,11609,"Mhada Colony, Pune - IITM",Pune,IITM,no2,ppb,18.57304,73.927715
+12236441,11609,"Mhada Colony, Pune - IITM",Pune,IITM,o3,µg/m³,18.57304,73.927715
+12236442,11609,"Mhada Colony, Pune - IITM",Pune,IITM,pm10,µg/m³,18.57304,73.927715
+12236443,11609,"Mhada Colony, Pune - IITM",Pune,IITM,pm25,µg/m³,18.57304,73.927715
+12236452,11610,"Transport Nagar-Nigdi, Pune - IITM",Pune,IITM,co,ppb,18.664282,73.763966
+12236454,11610,"Transport Nagar-Nigdi, Pune - IITM",Pune,IITM,no2,ppb,18.664282,73.763966
+12236455,11610,"Transport Nagar-Nigdi, Pune - IITM",Pune,IITM,o3,µg/m³,18.664282,73.763966
+12236456,11610,"Transport Nagar-Nigdi, Pune - IITM",Pune,IITM,pm10,µg/m³,18.664282,73.763966
+12236457,11610,"Transport Nagar-Nigdi, Pune - IITM",Pune,IITM,pm25,µg/m³,18.664282,73.763966
+12236458,11613,"Revenue Colony-Shivajinagar, Pune - IITM",Pune,IITM,co,ppb,18.530085,73.849598
+12236460,11613,"Revenue Colony-Shivajinagar, Pune - IITM",Pune,IITM,no2,ppb,18.530085,73.849598
+12236461,11613,"Revenue Colony-Shivajinagar, Pune - IITM",Pune,IITM,o3,µg/m³,18.530085,73.849598
+12236462,11613,"Revenue Colony-Shivajinagar, Pune - IITM",Pune,IITM,pm10,µg/m³,18.530085,73.849598
+12236463,11613,"Revenue Colony-Shivajinagar, Pune - IITM",Pune,IITM,pm25,µg/m³,18.530085,73.849598
+12236465,11613,"Revenue Colony-Shivajinagar, Pune - IITM",Pune,IITM,so2,ppb,18.530085,73.849598
+12236444,60658,"Hadapsar, Pune - IITM",Pune,IITM,co,ppb,18.501793,73.927532
+12236446,60658,"Hadapsar, Pune - IITM",Pune,IITM,no2,ppb,18.501793,73.927532
+12236447,60658,"Hadapsar, Pune - IITM",Pune,IITM,o3,µg/m³,18.501793,73.927532
+12236448,60658,"Hadapsar, Pune - IITM",Pune,IITM,pm10,µg/m³,18.501793,73.927532
+12236449,60658,"Hadapsar, Pune - IITM",Pune,IITM,pm25,µg/m³,18.501793,73.927532
+12304610,3409331,"Bhosari, Pune - IITM",Pune,IITM,co,ppb,18.640051,73.848956
+12304612,3409331,"Bhosari, Pune - IITM",Pune,IITM,no2,ppb,18.640051,73.848956
+12304613,3409331,"Bhosari, Pune - IITM",Pune,IITM,o3,µg/m³,18.640051,73.848956
+12304614,3409331,"Bhosari, Pune - IITM",Pune,IITM,pm10,µg/m³,18.640051,73.848956
+12304615,3409331,"Bhosari, Pune - IITM",Pune,IITM,pm25,µg/m³,18.640051,73.848956
+12248365,3409438,"Katraj Dairy, Pune - MPCB",Pune,MPCB,co,ppb,18.45445,73.854155
+12248367,3409438,"Katraj Dairy, Pune - MPCB",Pune,MPCB,no2,ppb,18.45445,73.854155
+12248368,3409438,"Katraj Dairy, Pune - MPCB",Pune,MPCB,o3,µg/m³,18.45445,73.854155
+12248369,3409438,"Katraj Dairy, Pune - MPCB",Pune,MPCB,pm10,µg/m³,18.45445,73.854155
+12248370,3409438,"Katraj Dairy, Pune - MPCB",Pune,MPCB,pm25,µg/m³,18.45445,73.854155
+12248372,3409438,"Katraj Dairy, Pune - MPCB",Pune,MPCB,so2,ppb,18.45445,73.854155
+12238000,3409439,"Savitribai Phule Pune University, Pune - MPCB",Pune,MPCB,co,ppb,18.547056,73.826908
+12238002,3409439,"Savitribai Phule Pune University, Pune - MPCB",Pune,MPCB,no2,ppb,18.547056,73.826908
+12238003,3409439,"Savitribai Phule Pune University, Pune - MPCB",Pune,MPCB,o3,µg/m³,18.547056,73.826908
+12238004,3409439,"Savitribai Phule Pune University, Pune - MPCB",Pune,MPCB,pm10,µg/m³,18.547056,73.826908
+12238005,3409439,"Savitribai Phule Pune University, Pune - MPCB",Pune,MPCB,pm25,µg/m³,18.547056,73.826908
+12238007,3409439,"Savitribai Phule Pune University, Pune - MPCB",Pune,MPCB,so2,ppb,18.547056,73.826908
+12238671,3409523,"Bhumkar Nagar, Pune - IITM",Pune,IITM,co,ppb,18.60577,73.749976
+12238673,3409523,"Bhumkar Nagar, Pune - IITM",Pune,IITM,no2,ppb,18.60577,73.749976
+12238674,3409523,"Bhumkar Nagar, Pune - IITM",Pune,IITM,o3,µg/m³,18.60577,73.749976
+12238675,3409523,"Bhumkar Nagar, Pune - IITM",Pune,IITM,pm10,µg/m³,18.60577,73.749976
+12238676,3409523,"Bhumkar Nagar, Pune - IITM",Pune,IITM,pm25,µg/m³,18.60577,73.749976
+12238688,3409526,"Panchawati_Pashan, Pune - IITM",Pune,IITM,co,ppb,18.536457,73.805454
+12238690,3409526,"Panchawati_Pashan, Pune - IITM",Pune,IITM,no2,ppb,18.536457,73.805454
+12238691,3409526,"Panchawati_Pashan, Pune - IITM",Pune,IITM,o3,µg/m³,18.536457,73.805454
+12238692,3409526,"Panchawati_Pashan, Pune - IITM",Pune,IITM,pm10,µg/m³,18.536457,73.805454
+12238693,3409526,"Panchawati_Pashan, Pune - IITM",Pune,IITM,pm25,µg/m³,18.536457,73.805454
+12238729,3410005,"Dhankawadi, Pune - IITM",Pune,IITM,co,ppb,18.459883,73.852193
+12238731,3410005,"Dhankawadi, Pune - IITM",Pune,IITM,no2,ppb,18.459883,73.852193
+12238732,3410005,"Dhankawadi, Pune - IITM",Pune,IITM,o3,µg/m³,18.459883,73.852193
+12238733,3410005,"Dhankawadi, Pune - IITM",Pune,IITM,pm10,µg/m³,18.459883,73.852193
+12238734,3410005,"Dhankawadi, Pune - IITM",Pune,IITM,pm25,µg/m³,18.459883,73.852193
+12237371,3409361,"AIIMS, Raipur - CECB",Raipur,CECB,co,ppb,21.258815,81.578979
+12237373,3409361,"AIIMS, Raipur - CECB",Raipur,CECB,no2,ppb,21.258815,81.578979
+12237374,3409361,"AIIMS, Raipur - CECB",Raipur,CECB,o3,µg/m³,21.258815,81.578979
+12237375,3409361,"AIIMS, Raipur - CECB",Raipur,CECB,pm10,µg/m³,21.258815,81.578979
+12237376,3409361,"AIIMS, Raipur - CECB",Raipur,CECB,pm25,µg/m³,21.258815,81.578979
+12237378,3409361,"AIIMS, Raipur - CECB",Raipur,CECB,so2,ppb,21.258815,81.578979
+12237380,3409362,"Siltara Phase-II, Raipur - CECB",Raipur,CECB,co,ppb,21.371751,81.664929
+12237382,3409362,"Siltara Phase-II, Raipur - CECB",Raipur,CECB,no2,ppb,21.371751,81.664929
+12237383,3409362,"Siltara Phase-II, Raipur - CECB",Raipur,CECB,o3,µg/m³,21.371751,81.664929
+12237384,3409362,"Siltara Phase-II, Raipur - CECB",Raipur,CECB,pm10,µg/m³,21.371751,81.664929
+12237385,3409362,"Siltara Phase-II, Raipur - CECB",Raipur,CECB,pm25,µg/m³,21.371751,81.664929
+12237387,3409362,"Siltara Phase-II, Raipur - CECB",Raipur,CECB,so2,ppb,21.371751,81.664929
+12237389,3409363,"Krishak Nagar, Raipur - CECB",Raipur,CECB,co,ppb,21.237755,81.705301
+12237391,3409363,"Krishak Nagar, Raipur - CECB",Raipur,CECB,no2,ppb,21.237755,81.705301
+12237392,3409363,"Krishak Nagar, Raipur - CECB",Raipur,CECB,o3,µg/m³,21.237755,81.705301
+12237393,3409363,"Krishak Nagar, Raipur - CECB",Raipur,CECB,pm10,µg/m³,21.237755,81.705301
+12237394,3409363,"Krishak Nagar, Raipur - CECB",Raipur,CECB,pm25,µg/m³,21.237755,81.705301
+12237396,3409363,"Krishak Nagar, Raipur - CECB",Raipur,CECB,so2,ppb,21.237755,81.705301
+12263426,3409364,"Bhatagaon New ISBT, Raipur - CECB",Raipur,CECB,co,ppb,21.219665,81.630094
+12263428,3409364,"Bhatagaon New ISBT, Raipur - CECB",Raipur,CECB,no2,ppb,21.219665,81.630094
+12263429,3409364,"Bhatagaon New ISBT, Raipur - CECB",Raipur,CECB,o3,µg/m³,21.219665,81.630094
+12263430,3409364,"Bhatagaon New ISBT, Raipur - CECB",Raipur,CECB,pm10,µg/m³,21.219665,81.630094
+12263431,3409364,"Bhatagaon New ISBT, Raipur - CECB",Raipur,CECB,pm25,µg/m³,21.219665,81.630094
+12263433,3409364,"Bhatagaon New ISBT, Raipur - CECB",Raipur,CECB,so2,ppb,21.219665,81.630094
+12237451,3409371,"Science Center, Surat - SMC",Surat,SMC,co,ppb,21.170046,72.795405
+12237453,3409371,"Science Center, Surat - SMC",Surat,SMC,no2,ppb,21.170046,72.795405
+12237454,3409371,"Science Center, Surat - SMC",Surat,SMC,pm10,µg/m³,21.170046,72.795405
+12237455,3409371,"Science Center, Surat - SMC",Surat,SMC,pm25,µg/m³,21.170046,72.795405
+12237457,3409371,"Science Center, Surat - SMC",Surat,SMC,so2,ppb,21.170046,72.795405
+15308624,6221295,"Katargam, Surat - Nexteng Enviro",Surat,Nexteng Enviro,co,ppb,21.217779,72.834787
+15308626,6221295,"Katargam, Surat - Nexteng Enviro",Surat,Nexteng Enviro,no2,ppb,21.217779,72.834787
+15308628,6221295,"Katargam, Surat - Nexteng Enviro",Surat,Nexteng Enviro,o3,µg/m³,21.217779,72.834787
+15308629,6221295,"Katargam, Surat - Nexteng Enviro",Surat,Nexteng Enviro,pm10,µg/m³,21.217779,72.834787
+15308630,6221295,"Katargam, Surat - Nexteng Enviro",Surat,Nexteng Enviro,pm25,µg/m³,21.217779,72.834787
+15308632,6221295,"Katargam, Surat - Nexteng Enviro",Surat,Nexteng Enviro,so2,ppb,21.217779,72.834787
+12235639,3409322,"Pimpleshwar Mandir, Thane - MPCB",Thane,MPCB,co,ppb,19.192056,72.9585188
+12235641,3409322,"Pimpleshwar Mandir, Thane - MPCB",Thane,MPCB,no2,ppb,19.192056,72.9585188
+12235642,3409322,"Pimpleshwar Mandir, Thane - MPCB",Thane,MPCB,o3,µg/m³,19.192056,72.9585188
+12235643,3409322,"Pimpleshwar Mandir, Thane - MPCB",Thane,MPCB,pm10,µg/m³,19.192056,72.9585188
+12235644,3409322,"Pimpleshwar Mandir, Thane - MPCB",Thane,MPCB,pm25,µg/m³,19.192056,72.9585188
+12235646,3409322,"Pimpleshwar Mandir, Thane - MPCB",Thane,MPCB,so2,ppb,19.192056,72.9585188
+12238253,3409469,"Kasarvadavali, Thane - MPCB",Thane,MPCB,co,ppb,19.26777,72.97182
+12238255,3409469,"Kasarvadavali, Thane - MPCB",Thane,MPCB,no2,ppb,19.26777,72.97182
+12238256,3409469,"Kasarvadavali, Thane - MPCB",Thane,MPCB,o3,µg/m³,19.26777,72.97182
+12238257,3409469,"Kasarvadavali, Thane - MPCB",Thane,MPCB,pm10,µg/m³,19.26777,72.97182
+12238258,3409469,"Kasarvadavali, Thane - MPCB",Thane,MPCB,pm25,µg/m³,19.26777,72.97182
+12238260,3409469,"Kasarvadavali, Thane - MPCB",Thane,MPCB,so2,ppb,19.26777,72.97182
+12238280,3409472,"Upvan Fort, Thane - MPCB",Thane,MPCB,co,ppb,19.222279,72.957979
+12238282,3409472,"Upvan Fort, Thane - MPCB",Thane,MPCB,no2,ppb,19.222279,72.957979
+12238283,3409472,"Upvan Fort, Thane - MPCB",Thane,MPCB,o3,µg/m³,19.222279,72.957979
+12238284,3409472,"Upvan Fort, Thane - MPCB",Thane,MPCB,pm10,µg/m³,19.222279,72.957979
+12238285,3409472,"Upvan Fort, Thane - MPCB",Thane,MPCB,pm25,µg/m³,19.222279,72.957979
+12238287,3409472,"Upvan Fort, Thane - MPCB",Thane,MPCB,so2,ppb,19.222279,72.957979
+12235413,5646,"Plammoodu, Thiruvananthapuram - Kerala PCB",Thiruvananthapuram,Kerala PCB,co,ppb,8.5149093,76.9435879
+12235415,5646,"Plammoodu, Thiruvananthapuram - Kerala PCB",Thiruvananthapuram,Kerala PCB,no2,ppb,8.5149093,76.9435879
+12235416,5646,"Plammoodu, Thiruvananthapuram - Kerala PCB",Thiruvananthapuram,Kerala PCB,o3,µg/m³,8.5149093,76.9435879
+12242968,5646,"Plammoodu, Thiruvananthapuram - Kerala PCB",Thiruvananthapuram,Kerala PCB,pm10,µg/m³,8.5149093,76.9435879
+12235417,5646,"Plammoodu, Thiruvananthapuram - Kerala PCB",Thiruvananthapuram,Kerala PCB,pm25,µg/m³,8.5149093,76.9435879
+12235419,5646,"Plammoodu, Thiruvananthapuram - Kerala PCB",Thiruvananthapuram,Kerala PCB,so2,ppb,8.5149093,76.9435879
+12236168,8190,"Kariavattom, Thiruvananthapuram - Kerala PCB",Thiruvananthapuram,Kerala PCB,co,ppb,8.5637,76.8865
+12236170,8190,"Kariavattom, Thiruvananthapuram - Kerala PCB",Thiruvananthapuram,Kerala PCB,no2,ppb,8.5637,76.8865
+12236171,8190,"Kariavattom, Thiruvananthapuram - Kerala PCB",Thiruvananthapuram,Kerala PCB,o3,µg/m³,8.5637,76.8865
+12236172,8190,"Kariavattom, Thiruvananthapuram - Kerala PCB",Thiruvananthapuram,Kerala PCB,pm10,µg/m³,8.5637,76.8865
+12236173,8190,"Kariavattom, Thiruvananthapuram - Kerala PCB",Thiruvananthapuram,Kerala PCB,pm25,µg/m³,8.5637,76.8865
+12236175,8190,"Kariavattom, Thiruvananthapuram - Kerala PCB",Thiruvananthapuram,Kerala PCB,so2,ppb,8.5637,76.8865
+12235482,5590,"Ardhali Bazar, Varanasi - UPPCB",Varanasi,UPPCB,co,ppb,25.3505986,82.9083074
+12235484,5590,"Ardhali Bazar, Varanasi - UPPCB",Varanasi,UPPCB,no2,ppb,25.3505986,82.9083074
+12235485,5590,"Ardhali Bazar, Varanasi - UPPCB",Varanasi,UPPCB,o3,µg/m³,25.3505986,82.9083074
+12235486,5590,"Ardhali Bazar, Varanasi - UPPCB",Varanasi,UPPCB,pm10,µg/m³,25.3505986,82.9083074
+12235487,5590,"Ardhali Bazar, Varanasi - UPPCB",Varanasi,UPPCB,pm25,µg/m³,25.3505986,82.9083074
+12235489,5590,"Ardhali Bazar, Varanasi - UPPCB",Varanasi,UPPCB,so2,ppb,25.3505986,82.9083074
+12236661,228397,"IESD Banaras Hindu University, Varanasi - UPPCB",Varanasi,UPPCB,co,ppb,25.262326,82.995408
+12236663,228397,"IESD Banaras Hindu University, Varanasi - UPPCB",Varanasi,UPPCB,no2,ppb,25.262326,82.995408
+12236664,228397,"IESD Banaras Hindu University, Varanasi - UPPCB",Varanasi,UPPCB,o3,µg/m³,25.262326,82.995408
+12236665,228397,"IESD Banaras Hindu University, Varanasi - UPPCB",Varanasi,UPPCB,pm10,µg/m³,25.262326,82.995408
+12236666,228397,"IESD Banaras Hindu University, Varanasi - UPPCB",Varanasi,UPPCB,pm25,µg/m³,25.262326,82.995408
+12236668,228397,"IESD Banaras Hindu University, Varanasi - UPPCB",Varanasi,UPPCB,so2,ppb,25.262326,82.995408
+12236670,228403,"Bhelupur, Varanasi - UPPCB",Varanasi,UPPCB,co,ppb,25.301778,82.996789
+12236672,228403,"Bhelupur, Varanasi - UPPCB",Varanasi,UPPCB,no2,ppb,25.301778,82.996789
+12236673,228403,"Bhelupur, Varanasi - UPPCB",Varanasi,UPPCB,o3,µg/m³,25.301778,82.996789
+12236674,228403,"Bhelupur, Varanasi - UPPCB",Varanasi,UPPCB,pm10,µg/m³,25.301778,82.996789
+12236675,228403,"Bhelupur, Varanasi - UPPCB",Varanasi,UPPCB,pm25,µg/m³,25.301778,82.996789
+12236677,228403,"Bhelupur, Varanasi - UPPCB",Varanasi,UPPCB,so2,ppb,25.301778,82.996789
+12236697,229195,"Maldahiya, Varanasi - UPPCB",Varanasi,UPPCB,co,ppb,25.32393,82.99687
+12236699,229195,"Maldahiya, Varanasi - UPPCB",Varanasi,UPPCB,no2,ppb,25.32393,82.99687
+12236700,229195,"Maldahiya, Varanasi - UPPCB",Varanasi,UPPCB,o3,µg/m³,25.32393,82.99687
+12236701,229195,"Maldahiya, Varanasi - UPPCB",Varanasi,UPPCB,pm10,µg/m³,25.32393,82.99687
+12236702,229195,"Maldahiya, Varanasi - UPPCB",Varanasi,UPPCB,pm25,µg/m³,25.32393,82.99687
+12236704,229195,"Maldahiya, Varanasi - UPPCB",Varanasi,UPPCB,so2,ppb,25.32393,82.99687
+12238433,3409492,"HB Colony, Vijayawada - APPCB",Vijayawada,APPCB,co,ppb,16.536107,80.594233
+12238435,3409492,"HB Colony, Vijayawada - APPCB",Vijayawada,APPCB,no2,ppb,16.536107,80.594233
+12238436,3409492,"HB Colony, Vijayawada - APPCB",Vijayawada,APPCB,o3,µg/m³,16.536107,80.594233
+12238437,3409492,"HB Colony, Vijayawada - APPCB",Vijayawada,APPCB,pm10,µg/m³,16.536107,80.594233
+12238438,3409492,"HB Colony, Vijayawada - APPCB",Vijayawada,APPCB,pm25,µg/m³,16.536107,80.594233
+12238440,3409492,"HB Colony, Vijayawada - APPCB",Vijayawada,APPCB,so2,ppb,16.536107,80.594233
+12238442,3409493,"Rajiv Gandhi Park, Vijayawada - APPCB",Vijayawada,APPCB,co,ppb,16.509717,80.612222
+12238444,3409493,"Rajiv Gandhi Park, Vijayawada - APPCB",Vijayawada,APPCB,no2,ppb,16.509717,80.612222
+12238445,3409493,"Rajiv Gandhi Park, Vijayawada - APPCB",Vijayawada,APPCB,o3,µg/m³,16.509717,80.612222
+12238446,3409493,"Rajiv Gandhi Park, Vijayawada - APPCB",Vijayawada,APPCB,pm10,µg/m³,16.509717,80.612222
+12238447,3409493,"Rajiv Gandhi Park, Vijayawada - APPCB",Vijayawada,APPCB,pm25,µg/m³,16.509717,80.612222
+12238449,3409493,"Rajiv Gandhi Park, Vijayawada - APPCB",Vijayawada,APPCB,so2,ppb,16.509717,80.612222
+12238626,3409518,"Rajiv Nagar, Vijayawada - APPCB",Vijayawada,APPCB,co,ppb,16.554731,80.64911
+12238628,3409518,"Rajiv Nagar, Vijayawada - APPCB",Vijayawada,APPCB,no2,ppb,16.554731,80.64911
+12238629,3409518,"Rajiv Nagar, Vijayawada - APPCB",Vijayawada,APPCB,o3,µg/m³,16.554731,80.64911
+12238630,3409518,"Rajiv Nagar, Vijayawada - APPCB",Vijayawada,APPCB,pm10,µg/m³,16.554731,80.64911
+12238631,3409518,"Rajiv Nagar, Vijayawada - APPCB",Vijayawada,APPCB,pm25,µg/m³,16.554731,80.64911
+12238633,3409518,"Rajiv Nagar, Vijayawada - APPCB",Vijayawada,APPCB,so2,ppb,16.554731,80.64911
+12235455,5628,"GVM Corporation, Visakhapatnam - APPCB",Visakhapatnam,APPCB,co,ppb,17.722682,83.308197
+12235457,5628,"GVM Corporation, Visakhapatnam - APPCB",Visakhapatnam,APPCB,no2,ppb,17.722682,83.308197
+12235458,5628,"GVM Corporation, Visakhapatnam - APPCB",Visakhapatnam,APPCB,o3,µg/m³,17.722682,83.308197
+12235459,5628,"GVM Corporation, Visakhapatnam - APPCB",Visakhapatnam,APPCB,pm10,µg/m³,17.722682,83.308197
+12235460,5628,"GVM Corporation, Visakhapatnam - APPCB",Visakhapatnam,APPCB,pm25,µg/m³,17.722682,83.308197
+12235462,5628,"GVM Corporation, Visakhapatnam - APPCB",Visakhapatnam,APPCB,so2,ppb,17.722682,83.308197

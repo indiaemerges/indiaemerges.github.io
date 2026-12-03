@@ -36,3 +36,31 @@ def to_cpcb_units(param, value, units):
 def sub_index(param, c):
     c = np.asarray(c, float)
     return np.clip(np.interp(c, BP[param], IDX), 0, 500)
+
+
+def window_value(param, s):
+    """One pollutant's value for a 24-hour window of hourly concentrations (pandas Series with an
+    hourly DatetimeIndex, CPCB units). Hours more than three times the window's median (and above
+    20) are treated as spikes and dropped, which brings the result closer to CPCB's own numbers.
+    Returns None when fewer than 16 hours remain."""
+    s = s.dropna()
+    s = s[s >= 0]
+    if len(s):
+        med = s.median()
+        s = s[~((s > 3 * med) & (s > 20))]
+    if len(s) < 16:
+        return None
+    if param in ('co', 'o3'):
+        r = s.resample('1h').mean().rolling(8, min_periods=6).mean().max()
+        return None if r != r else float(r)
+    return float(s.mean())
+
+
+def station_aqi(values):
+    """values: {param: concentration}. Returns (aqi, prominent params) or (None, None)."""
+    v = {p: c for p, c in values.items() if c is not None}
+    if len(v) < 3 or not ({'pm25', 'pm10'} & v.keys()):
+        return None, None
+    si = {p: float(sub_index(p, c)) for p, c in v.items()}
+    top = max(si.values())
+    return top, sorted(p for p, x in si.items() if x == top)

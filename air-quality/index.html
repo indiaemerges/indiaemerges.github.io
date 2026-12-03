@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>India Air Quality Dashboard · indiaemerges</title>
+<meta name="description" content="Air quality in 42 major Indian cities: CPCB's official daily AQI since 2015, and an hourly estimate from CPCB's monitoring stations.">
+<link rel="canonical" href="https://indiaemerges.com/air-quality/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/ie.css">
+<style>
+.aqlegend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:2px 0 10px;font-size:15px}
+.aqlegend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.aqlegend i{display:inline-block;width:14px;height:14px;border-radius:3px}
+.tile .v small{font-size:18px;font-weight:500;color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="home" href="/">← <span class="fl">india</span><span class="em">emerges</span></a>
+    <h1>India Air Quality Dashboard</h1>
+    <p class="sub">How clean the air is in 42 major cities: CPCB's official daily Air Quality Index since 2015, and an hourly estimate from the same monitoring stations.</p>
+    <p class="asof" id="asof"></p>
+    <nav class="tabs" id="tabs" aria-label="Views"></nav>
+  </header>
+  <div class="bar" id="bar"></div>
+  <main id="main"><p class="empty">Loading data…</p></main>
+  <footer class="sitefoot">An <a href="/">indiaemerges.com</a> dashboard · Data: Central Pollution Control Board (CPCB) daily AQI bulletin; hourly readings from CPCB's continuous monitoring stations via <a href="https://openaq.org">OpenAQ</a></footer>
+</div>
+<div id="tip" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script src="/assets/ie.js"></script>
+<script src="/assets/india-geo.js"></script>
+<script>
+(async function(){
+"use strict";
+const {h,esc}=IE;
+const main=document.getElementById('main'),bar=document.getElementById('bar');
+let D,HR,HIST=null;
+try{[D,HR]=await Promise.all(['daily','hourly'].map(u=>fetch('data/'+u+'.json').then(r=>{if(!r.ok)throw new Error(u);return r.json();})));}
+catch(e){main.innerHTML='<p class="empty">The data files did not load. Reload the page to try again.</p>';return;}
+const loadHist=()=>HIST?Promise.resolve(HIST):fetch('data/history.json').then(r=>r.json()).then(j=>HIST=j);
+
+/* ================= AQI categories (CPCB) ================= */
+const BANDS=[{n:'Good',max:50,c:'#45C1DA'},{n:'Satisfactory',max:100,c:'#A9E4EF'},{n:'Moderate',max:200,c:'#FDE28C'},
+  {n:'Poor',max:300,c:'#FCB89E'},{n:'Very poor',max:400,c:'#F38EC4'},{n:'Severe',max:1e9,c:'#D04E9F'}];
+const NODATA='#2a2a2a';
+const bandOf=v=>v==null?null:BANDS.find(b=>v<=b.max);
+const colOf=v=>v==null?NODATA:bandOf(v).c;
+const bandLegend=(nodata)=>h('div',{class:'aqlegend',html:BANDS.map(b=>'<span><i style="background:'+b.c+'"></i>'+b.n+' <span style="color:var(--ink2)">'+(b.max<1e9?(b.max===50?'0–50':(BANDS[BANDS.indexOf(b)-1].max+1)+'–'+b.max):'401–500')+'</span></span>').join('')+(nodata?'<span><i style="background:'+NODATA+';border:1px solid #444"></i>No data</span>':'')});
+const POL={PM25:'PM2.5',PM10:'PM10',NO2:'NO2',SO2:'SO2',CO:'CO',O3:'O3',NH3:'NH3'};
+const polName=p=>(p||'').split(',').map(s=>s.trim()).filter(Boolean).map(s=>POL[s.replace('.','')]||s).join(', ');
+
+/* ================= dates ================= */
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const dAdd=(s,n)=>{const d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);};
+const dLong=s=>(+s.slice(8))+' '+MONL[+s.slice(5,7)-1]+' '+s.slice(0,4);
+const dShort=s=>(+s.slice(8))+' '+MON[+s.slice(5,7)-1];
+const dDay=s=>(+s.slice(8))+' '+MON[+s.slice(5,7)-1]+' '+s.slice(0,4);
+// hourly windows end on the hour UTC, which is half past in IST
+const ist=iso=>{const d=new Date(Date.parse(iso)+5.5*3600e3);return {date:d.toISOString().slice(0,10),hm:d.toISOString().slice(11,16)};};
+const istLab=iso=>{const t=ist(iso);return t.hm;};
+const istLong=iso=>{const t=ist(iso);return t.hm+' IST, '+dShort(t.date);};
+
+const CITIES=Object.keys(D.cities).sort();
+const META=D.meta||{};
+const latest=D.latest,LI=Math.round((Date.parse(latest)-Date.parse(D.start))/864e5);
+const offi=c=>{const a=D.cities[c];return a?a.aqi[LI]:null;};
+const todayPol=c=>{const a=D.cities[c];return a&&a.pollutant?a.pollutant[LI]:null;};
+const nH=HR.hours.length;
+const liveNow=c=>{const x=HR.cities[c];if(!x)return null;for(let i=nH-1;i>=0;i--)if(x.aqi[i]!=null)return {v:x.aqi[i],i};return null;};
+document.getElementById('asof').textContent='Daily AQI: CPCB bulletin of '+dLong(latest)+' (4 pm, average of the past 24 hours). Hourly estimate updated '+istLong(HR.updated)+'.';
+
+/* ================= map of cities ================= */
+function cityMap(el,vals,o){
+  IE.csvOf(el,['City','State',o.title],CITIES.filter(c=>vals[c]!=null).map(c=>[c,(META[c]||{}).state||'',vals[c]]));
+  el.textContent='';const FEAT=topojson.feature(window.GEO,window.GEO.objects.states).features;
+  const W=el.clientWidth||520,Ht=Math.min(700,W*1.1),proj=d3.geoMercator().fitExtent([[6,6],[W-6,Ht-6]],{type:'FeatureCollection',features:FEAT}),path=d3.geoPath(proj);
+  const svg=d3.select(el).append('svg').attr('width',W).attr('height',Ht).attr('role','img').attr('aria-label',o.label||'Map of AQI by city');IE.watermark(svg,{},true);
+  svg.append('g').selectAll('path').data(FEAT).join('path').attr('d',path).attr('fill','#161616').attr('stroke','#3a3a3a').attr('stroke-width',.8);
+  const pts=CITIES.filter(c=>vals[c]!=null&&META[c]).map(c=>{const p=proj([META[c].lon,META[c].lat]);return {c,v:vals[c],x:p[0],y:p[1]};}).sort((a,b)=>b.v-a.v);
+  const r=W<460?6:8,fs=W<460?11:13,placed=[];
+  const g=svg.append('g');
+  pts.slice().reverse().forEach(d=>{g.append('circle').attr('cx',d.x).attr('cy',d.y).attr('r',r).attr('fill',colOf(d.v)).attr('stroke','#000').attr('stroke-width',1.5).style('cursor',o.onClick?'pointer':null)
+    .on('mousemove',ev=>IE.tip.show('<div class="t">'+esc(d.c)+'</div><div class="r"><span>'+esc(o.title)+'</span><b>'+d.v+'</b></div><div class="r"><span>Category</span><b>'+bandOf(d.v).n+'</b></div>'+(o.extra?o.extra(d.c):''),ev)).on('mouseleave',IE.tip.hide)
+    .on('click',()=>o.onClick&&o.onClick(d.c));});
+  // labels: AQI value beside each dot, worst first; a label that would overlap another or a dot is left to the tooltip
+  const dots=pts.map(d=>({x0:d.x-r,x1:d.x+r,y0:d.y-r,y1:d.y+r}));
+  const lab=svg.append('g').attr('pointer-events','none');
+  pts.forEach(d=>{const t=String(d.v),w=t.length*fs*.62+4;
+    for(const [dx,anc] of [[r+3,'start'],[-r-3,'end']]){const x0=anc==='start'?d.x+dx:d.x+dx-w,b={x0,x1:x0+w,y0:d.y-fs*.6,y1:d.y+fs*.6};
+      if(b.x0<2||b.x1>W-2)continue;
+      if(placed.some(p=>!(b.x1<p.x0||b.x0>p.x1||b.y1<p.y0||b.y0>p.y1)))continue;
+      if(dots.some(p=>!(b.x1<p.x0||b.x0>p.x1||b.y1<p.y0||b.y0>p.y1)))continue;
+      placed.push(b);lab.append('text').attr('x',d.x+dx).attr('y',d.y+fs*.36).attr('text-anchor',anc).attr('font-size',fs).attr('font-weight',600)
+        .attr('paint-order','stroke').attr('stroke','#000').attr('stroke-width',3).attr('stroke-linejoin','round').style('fill','#fff').text(t);break;}});
+}
+
+/* ================= calendar strip: one row per year, one column per day ================= */
+function calendar(el,start,vals,city){
+  const years=[...new Set(vals.map((v,i)=>v==null?null:dAdd(start,i).slice(0,4)).filter(Boolean))].sort();
+  IE.csvOf(el,['Date','AQI ('+city+')','Category'],vals.map((v,i)=>v==null?null:[dAdd(start,i),v,bandOf(v).n]).filter(Boolean));
+  el.textContent='';if(!years.length){el.appendChild(h('p',{class:'empty',text:'No data.'}));return;}
+  const W=el.clientWidth||600,narrow=W<560,lw=narrow?50:56,rh=narrow?18:24,top=22,Ht=top+years.length*rh+6,cw=(W-lw-4)/366;
+  const svg=d3.select(el).append('svg').attr('width',W).attr('height',Ht).attr('role','img').attr('aria-label','Daily AQI by year');IE.watermark(svg,{},false);
+  const mstart=[0,31,59,90,120,151,181,212,243,273,304,334];
+  const xa=svg.append('g').attr('class','axis');
+  mstart.forEach((m,i)=>{if(narrow&&i%3)return;xa.append('text').attr('x',lw+m*cw+2).attr('y',15).text(MON[i]);});
+  const t0=Date.parse(start+'T00:00:00Z');
+  years.forEach((y,k)=>{const yy=top+k*rh;svg.append('text').attr('class','axis').attr('x',lw-8).attr('y',yy+rh/2+5).attr('text-anchor','end').text(y);
+    const j0=Math.round((Date.parse(y+'-01-01T00:00:00Z')-t0)/864e5),leap=(+y%4===0);
+    for(let d=0;d<(leap?366:365);d++){const v=vals[j0+d];if(j0+d<0||j0+d>=vals.length)continue;
+      const doy=d+(!leap&&d>=59?1:0);   // keep months aligned across leap and other years
+      svg.append('rect').attr('x',lw+doy*cw).attr('y',yy+1).attr('width',Math.max(.6,cw*(!leap&&d===58?2:1)+.15)).attr('height',rh-3).attr('fill',colOf(v));}});
+  const hl=svg.append('rect').attr('fill','none').attr('stroke','#fff').attr('stroke-width',1.5).style('display','none');
+  svg.append('rect').attr('x',lw).attr('y',top).attr('width',W-lw).attr('height',years.length*rh).attr('fill','transparent')
+    .on('mousemove',ev=>{const [px,py]=d3.pointer(ev);const k=Math.floor((py-top)/rh),y=years[k];if(!y)return;const leap=(+y%4===0);let doy=Math.floor((px-lw)/cw);if(doy<0||doy>365)return;
+      let d=doy;if(!leap&&doy>=59)d=doy-1;
+      const ds=dAdd(y+'-01-01',d),j=Math.round((Date.parse(ds+'T00:00:00Z')-t0)/864e5),v=j>=0&&j<vals.length?vals[j]:null;
+      hl.style('display',null).attr('x',lw+doy*cw-1).attr('y',top+k*rh).attr('width',cw+2).attr('height',rh-1);
+      IE.tip.show('<div class="t">'+esc(city)+', '+dDay(ds)+'</div><div class="r"><span>AQI</span><b>'+(v==null?'No data':v)+'</b></div>'+(v==null?'':'<div class="r"><span>Category</span><b>'+bandOf(v).n+'</b></div>'),ev);})
+    .on('mouseleave',()=>{hl.style('display','none');IE.tip.hide();});
+}
+
+/* ================= views ================= */
+const R=IE.router([['today','Today'],['live','Hourly'],['daily','Daily'],['history','Since 2015']],'today',render);
+const st={city:IE.store.get('aq-city','Delhi'),cmp:IE.store.get('aq-cmp',['Delhi','Mumbai','Kolkata','Chennai','Bengaluru']),range:'90',hyear:null,hper:'ytd'};
+if(!D.cities[st.city])st.city='Delhi';st.cmp=st.cmp.filter(c=>D.cities[c]);if(!st.cmp.length)st.cmp=['Delhi'];
+const card=(t,full)=>{const c=h('div',{class:'card'+(full?' full':'')});c.appendChild(h('h3',{text:t}));return c;};
+const citySel=(cur,on)=>IE.ctl('City',IE.sel(CITIES.map(c=>[c,c]),cur,v=>{on(v);}));
+const setCity=c=>{st.city=c;IE.store.set('aq-city',c);};
+
+function render(){R.tabs(document.getElementById('tabs'));bar.textContent='';main.textContent='';({today,live,daily,history})[R.get()]();}
+
+function today(){
+  const vals={};CITIES.forEach(c=>vals[c]=offi(c));
+  const have=CITIES.filter(c=>vals[c]!=null),poor=have.filter(c=>vals[c]>200).length,worst=have.slice().sort((a,b)=>vals[b]-vals[a])[0],best=have.slice().sort((a,b)=>vals[a]-vals[b])[0];
+  main.appendChild(h('div',{class:'tiles'},[
+    h('div',{class:'tile'},[h('div',{class:'k',text:'Cities rated Poor or worse (AQI above 200)'}),h('div',{class:'v',html:poor+' <small>of '+have.length+'</small>'}),h('div',{class:'b',text:'CPCB bulletin, '+dLong(latest)})]),
+    h('div',{class:'tile'},[h('div',{class:'k',text:'Worst air'}),h('div',{class:'v',text:vals[worst]}),h('div',{class:'b',text:worst+' · '+bandOf(vals[worst]).n})]),
+    h('div',{class:'tile'},[h('div',{class:'k',text:'Cleanest air'}),h('div',{class:'v',text:vals[best]}),h('div',{class:'b',text:best+' · '+bandOf(vals[best]).n})]),
+    h('div',{class:'tile'},[h('div',{class:'k',text:'Delhi'}),h('div',{class:'v',text:vals.Delhi??'–'}),h('div',{class:'b',text:vals.Delhi==null?'No bulletin value':bandOf(vals.Delhi).n+' · main pollutant '+polName(todayPol('Delhi'))})])]));
+  const extra=c=>{const p=todayPol(c),a=D.cities[c],l=liveNow(c);return (p?'<div class="r"><span>Main pollutant</span><b>'+esc(polName(p))+'</b></div>':'')+(a.stations?'<div class="r"><span>Stations reporting</span><b>'+a.stations+(a.stations_total?' of '+a.stations_total:'')+'</b></div>':'')+(l?'<div class="r"><span>Hourly estimate, '+esc(istLab(HR.hours[l.i]))+' IST</span><b>'+l.v+'</b></div>':'');};
+  const row=h('div',{class:'maprow'});main.appendChild(row);
+  const c1=card('AQI by city, '+dLong(latest));c1.appendChild(bandLegend());const m=h('div');c1.appendChild(m);
+  c1.appendChild(h('p',{class:'note',text:'CPCB\'s official AQI: the average of each city\'s stations over the 24 hours to 4 pm. Hover over a city for details, or click it to see its history.'}));row.appendChild(c1);
+  const c2=card('Ranking: AQI, '+dLong(latest));const rk=h('div');c2.appendChild(rk);row.appendChild(c2);
+  const go=c=>{setCity(c);R.go('history');};
+  cityMap(m,vals,{title:'AQI',extra,onClick:go});
+  IE.rankBars(rk,{items:have.map(c=>({name:c,v:vals[c],color:colOf(vals[c]),extra:extra(c)})),vname:'AQI',kind:'num',iname:'City',fs:14,rh:24,onClick:d=>go(d.name)});
+}
+
+function live(){
+  bar.appendChild(citySel(st.city,v=>{setCity(v);render();}));
+  const x=HR.cities[st.city]||{aqi:[],pm25:[],stations:[]},L=HR.hours.map(istLab);
+  const off=D.cities[st.city]?offi(st.city):null;
+  const c1=card('Hourly AQI estimate, '+st.city+', last 24 hours',true);
+  const e1=h('div');c1.appendChild(e1);main.appendChild(c1);
+  IE.lineChart(e1,{labels:L,series:[{name:'Estimated AQI (24-hour average to that hour)',short:'AQI estimate',color:'#6FD3EA',pts:x.aqi.map((v,i)=>[i,v]),bold:true}],kind:'num',zero:false,endLabels:false,
+    tipTitle:i=>istLong(HR.hours[i]),minStep:3,
+    hlines:off==null?[]:[{v:off,label:'CPCB bulletin, '+dShort(latest)+': '+off,short:'CPCB '+dShort(latest)+': '+off}],
+    extra:i=>x.stations&&x.stations[i]!=null?'<div class="r"><span>Stations in the estimate</span><b>'+x.stations[i]+'</b></div>':''});
+  c1.appendChild(h('p',{class:'note',text:'Each point is the AQI for the 24 hours up to that hour, computed by indiaemerges from CPCB\'s station readings with CPCB\'s method, then scaled to line up with CPCB\'s own 4 pm bulletin'+(x.factor?' (for '+st.city+', multiplied by '+x.factor.toFixed(2)+', the median ratio over the past 30 days)':'')+'. It is an estimate: the official figure is the daily bulletin.'}));
+  const c2=card('PM2.5 concentration, '+st.city+', hourly average across stations',true);const e2=h('div');c2.appendChild(e2);main.appendChild(c2);
+  IE.colChart(e2,{labels:L,vals:x.pm25,name:'PM2.5',kind:'num',unit:'µg/m³',color:'#F590C6',tipTitle:i=>'Hour to '+istLong(HR.hours[i]),minStep:3});
+  c2.appendChild(h('p',{class:'note',text:'Fine particulate matter, µg/m³, as measured (not an index). India\'s 24-hour standard is 60 µg/m³; the WHO guideline is 15.'}));
+  const c3=card('Ranking: latest hourly AQI estimate, all cities',true);const e3=h('div');c3.appendChild(bandLegend());c3.appendChild(e3);main.appendChild(c3);
+  const items=CITIES.map(c=>{const l=liveNow(c);return l?{name:c,v:l.v,color:colOf(l.v),ref:offi(c),extra:'<div class="r"><span>Hour</span><b>'+esc(istLong(HR.hours[l.i]))+'</b></div>'}:null;}).filter(Boolean);
+  IE.rankBars(e3,{items,vname:'Estimated AQI now',kind:'num',rname:'CPCB bulletin, '+dShort(latest),iname:'City',fs:14,rh:24,onClick:d=>{setCity(d.name);render();window.scrollTo(0,0);}});
+  c3.appendChild(h('p',{class:'note',text:'Bars: the latest hourly estimate. White ticks: CPCB\'s official AQI in its latest bulletin ('+dLong(latest)+').'}));
+}
+
+function daily(){
+  const add=CITIES.filter(c=>!st.cmp.includes(c)).map(c=>[c,c]);
+  const COL=IE.PAL;const colorOf=it=>COL[st.cmp.indexOf(it.key)%COL.length];
+  bar.appendChild(IE.ctl('Cities',IE.chips(st.cmp.map(c=>({key:c,name:c})),k=>{st.cmp=st.cmp.filter(x=>x!==k);IE.store.set('aq-cmp',st.cmp);render();},add,v=>{st.cmp.push(v);IE.store.set('aq-cmp',st.cmp);render();},6,colorOf)));
+  bar.appendChild(IE.ctl('Period',IE.seg([['30','30 days'],['90','90 days'],['365','1 year']],st.range,v=>{st.range=v;render();})));
+  const n=+st.range,a=Math.max(0,LI-n+1),labels=D.cities[CITIES[0]].aqi.map((_,i)=>dAdd(D.start,i));
+  const c1=card('Daily AQI, last '+(n===365?'year':n+' days'),true);const e=h('div');c1.appendChild(e);main.appendChild(c1);
+  IE.lineChart(e,{labels,series:st.cmp.map((c,k)=>({name:c,color:COL[k%COL.length],pts:D.cities[c].aqi.map((v,i)=>[i,v]).filter(p=>p[0]>=a&&p[0]<=LI)})),kind:'num',
+    tipTitle:i=>dLong(labels[i]),tickLabel:i=>n>120?MON[+labels[i].slice(5,7)-1]+' '+labels[i].slice(2,4):dShort(labels[i]),minStep:n>120?30:7,
+    hlines:[{v:200,label:'Poor above 200',short:'Poor >200'},{v:300,label:'Very poor above 300',short:'V. poor >300'}]});
+  c1.appendChild(h('p',{class:'note',text:'CPCB\'s official AQI from its daily bulletin (4 pm, average of the past 24 hours). Gaps are days with no value for that city.'}));
+}
+
+async function history(){
+  bar.appendChild(citySel(st.city,v=>{setCity(v);render();}));
+  main.appendChild(h('p',{class:'empty',text:'Loading the full history…'}));
+  const H=await loadHist();main.textContent='';
+  const vals=H.cities[st.city]||[],start=H.start;
+  const c1=card('Every day\'s AQI since 2015, '+st.city,true);c1.appendChild(bandLegend(true));const e1=h('div');c1.appendChild(e1);main.appendChild(c1);
+  calendar(e1,start,vals,st.city);
+  c1.appendChild(h('p',{class:'note',text:'One row per year, one thin column per day, coloured by CPCB\'s AQI category. Winters (November to January) are the dark bands; the monsoon months are the clean ones.'}));
+  // days by category each year, either 1 January to the latest bulletin's day and month, or the full year
+  const md=latest.slice(5),years=[...new Set(vals.map((v,i)=>v==null?null:dAdd(start,i).slice(0,4)).filter(Boolean))].sort();
+  bar.appendChild(IE.ctl('Days counted',IE.seg([['ytd','1 Jan to '+dShort(latest)+' each year'],['all','Whole year']],st.hper,v=>{st.hper=v;render();})));
+  const keys=BANDS.map(b=>({name:b.n,color:b.c,vals:[]})).concat([{name:'No data',color:'#3a3a3a',vals:[]}]),poorL=[];
+  const f0=vals.findIndex(v=>v!=null),first=f0<0?null:dAdd(start,f0);   // a city's first year is left out if it starts after January
+  const sy=[];years.forEach(y=>{if(first&&y===first.slice(0,4)&&first.slice(5)>'01-31')return;const cnt=new Array(7).fill(0);const end=st.hper==='ytd'?y+'-'+md:y+'-12-31';
+    for(let ds=y+'-01-01';ds<=end&&ds<=latest;ds=dAdd(ds,1)){const j=Math.round((Date.parse(ds)-Date.parse(start))/864e5),v=j>=0&&j<vals.length?vals[j]:null;cnt[v==null?6:BANDS.indexOf(bandOf(v))]++;}
+    if(cnt[6]>0.4*d3.sum(cnt))return;const k=sy.length;sy.push(y);keys.forEach((kk,i)=>kk.vals[k]=cnt[i]);poorL[k]=cnt[3]+cnt[4]+cnt[5];});
+  const c2=card('Days in each AQI category, '+st.city+(st.hper==='ytd'?', 1 January to '+dShort(latest)+' each year':', each year'),true);const e2=h('div');c2.appendChild(e2);main.appendChild(c2);
+  IE.stackChart(e2,{labels:sy,keys,kind:'num',unit:'days',line:{name:'Poor or worse',vals:poorL,color:'#FFFFFF'},noTotal:false,totalName:'Days counted'});
+  c2.appendChild(h('p',{class:'note',text:'Bars: days in each category, from CPCB\'s bulletins. White line: days rated Poor or worse (AQI above 200). '+(st.hper==='ytd'?'Counting the same stretch of each year makes '+latest.slice(0,4)+' comparable with earlier years. ':'')+'A city\'s first year in the bulletin is left out if it starts after January, as are years with no value on more than 40% of the days counted; other missing days are shown in grey.'}));
+  // monthly average by year
+  const recentY=years.slice(-4),c3=card('Average AQI by month, '+st.city,true);const e3=h('div');c3.appendChild(e3);main.appendChild(c3);
+  const allMonth=d3.range(12).map(m=>{const xs=[];vals.forEach((v,i)=>{if(v!=null&&+dAdd(start,i).slice(5,7)-1===m&&!recentY.includes(dAdd(start,i).slice(0,4)))xs.push(v);});return xs.length?d3.mean(xs):null;});
+  const ser=recentY.map((y,k)=>({name:y,color:IE.PAL[k],pts:d3.range(12).map(m=>{const xs=[];for(let ds=y+'-'+String(m+1).padStart(2,'0')+'-01';ds.slice(5,7)==String(m+1).padStart(2,'0');ds=dAdd(ds,1)){const j=Math.round((Date.parse(ds)-Date.parse(start))/864e5),v=vals[j];if(v!=null)xs.push(v);}return [m,xs.length>=10?Math.round(d3.mean(xs)):null];})}));
+  if(years.length>recentY.length)ser.unshift({name:'Earlier years ('+years[0]+'–'+(+recentY[0]-1)+')',short:'Earlier',color:'#9a9a9a',dash:'5 4',pts:allMonth.map((v,m)=>[m,v==null?null:Math.round(v)])});
+  IE.lineChart(e3,{labels:MONL,series:ser,kind:'num',tickLabel:i=>MON[i],tipTitle:i=>MONL[i],minStep:1});
+  c3.appendChild(h('p',{class:'note',text:'Average of the daily AQI in each month; a month needs at least 10 days of data.'}));
+  // all cities, poor-or-worse days this year vs last
+  const yr=latest.slice(0,4),py=String(+yr-1),cnt=(c,y)=>{const a=H.cities[c];let n=0,k=0;for(let ds=y+'-01-01';ds<=y+'-'+md;ds=dAdd(ds,1)){const j=Math.round((Date.parse(ds)-Date.parse(start))/864e5),v=a[j];if(v!=null){k++;if(v>200)n++;}}return k>=0.8*(Date.parse(y+'-'+md)-Date.parse(y+'-01-01'))/864e5?n:null;};
+  const c4=card('Ranking: days rated Poor or worse, 1 January to '+dShort(latest)+' '+yr,true);const e4=h('div');c4.appendChild(e4);main.appendChild(c4);
+  IE.rankBars(e4,{items:CITIES.map(c=>({name:c,v:cnt(c,yr),ref:cnt(c,py),color:'#FCB89E',hl:c===st.city})).filter(d=>d.v!=null),vname:'Days in '+yr,kind:'num',rname:'Same period '+py,iname:'City',fs:14,rh:24,unit:'days',onClick:d=>{setCity(d.name);render();window.scrollTo(0,0);}});
+  c4.appendChild(h('p',{class:'note',text:'Bars: '+yr+'. White ticks: the same period of '+py+'. Cities with values on fewer than 80% of days in either year are left out.'}));
+}
+
+render();
+})();
+</script>
+</body>
+</html>
