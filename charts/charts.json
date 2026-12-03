@@ -1,7 +1,7 @@
 [
  {
-  "date": "2026-12-04",
-  "file": "2026-12-04-asi-largest-industry-by-state.png",
+  "date": "2026-12-03",
+  "file": "2026-12-03-asi-largest-industry-by-state.png",
   "title": "Each state's biggest factory industry, by workers and by capital",
   "subtitle": "Industry with the most factory workers, or the most fixed capital, in each state, and its share of the state's total, 2024-25. Registered factories (Annual Survey of Industries).",
   "caption": "Switch between workers and capital and the map changes. Most of Tamil Nadu's and Karnataka's factory workers make clothing, but their biggest stock of capital is in motor vehicles and steel. Gujarat's workers are mostly in textiles, its capital in oil refining (29%), which also leads in Punjab, Assam, Kerala and Bihar. Telangana's largest employer is tobacco products (31% of workers); its largest capital is in pharmaceuticals. In the eastern mineral belt the two maps agree: basic metals hold more than half the workers and over 70% of the capital in Odisha, Jharkhand and Chhattisgarh. MoSPI combines industries with fewer than three factories in a state to keep them anonymous. Where that withheld group is bigger than the largest named industry, the state is shown as Others: this hides more capital than workers, including in Uttar Pradesh, Madhya Pradesh, Rajasthan and Uttarakhand. The survey covers registered factories only.",
@@ -9,7 +9,7 @@
   "source": "MoSPI, Annual Survey of Industries 2024-25, Volume I, Tables 4a (workers) and 2a (fixed capital) by 2-digit NIC-2008 industry for each State/UT",
   "interactive": {
    "type": "map",
-   "data": "data/2026-12-04-asi-largest-industry-by-state.csv",
+   "data": "data/2026-12-03-asi-largest-industry-by-state.csv",
    "state": "state",
    "measures": [],
    "colors": {
