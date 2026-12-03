@@ -222,9 +222,9 @@ async function map(box,spec,rows){
       const present=new Set(Object.values(cats));
       lg.innerHTML=(spec.order||[...present]).filter(c=>present.has(c)).map(c=>'<span>'+IE.sw(spec.colors[c]||'#777')+IE.esc(c)+'</span>').join('');
       IE.mapChart(plot,{values,title:C.labelName||C.label,kind:C.kind,label:(spec.title||'Map')+': '+C.name,fillOf:n=>cats[n]?spec.colors[cats[n]]||'#777':null,
-        labelOf:(n,v)=>(C.noLabel||[]).includes(cats[n])?'':IE.fmtShort(v,C.kind),
+        labelOf:(n,v)=>(C.noLabel||[]).includes(cats[n])||(C.noLabelCol&&String((byState[n]||{})[C.noLabelCol])==='True')?'':IE.fmtShort(v,C.kind),
         tipHtml:(geo,n)=>{const r=byState[n];if(!r)return '<div class="t">'+IE.esc(geo)+'</div><div class="m">No data</div>';
-          return '<div class="t">'+IE.esc(geo)+'</div>'+(C.tip||[]).map(t=>{const raw=r[t[0]];const val=t[2]==='text'?IE.esc(raw||'n/a'):IE.fmt(num(raw),t[2])+(t[3]||'');return '<div class="r"><span>'+IE.esc(t[1])+'</span><b>'+val+'</b></div>';}).join('')+(C.withheld&&r[C.col]===C.withheld&&C.withheldNote?'<div class="m">'+IE.esc(C.withheldNote)+'</div>':'')+(C.note?'<div class="m">'+IE.esc(C.note)+'</div>':'');}});
+          return '<div class="t">'+IE.esc(geo)+'</div>'+(C.tip||[]).map(t=>{const raw=r[t[0]];const val=t[2]==='text'?IE.esc(raw||'n/a'):IE.fmt(num(raw),t[2])+(t[3]||'');return '<div class="r"><span>'+IE.esc(t[1])+'</span><b>'+val+'</b></div>';}).join('')+(C.withheldCol&&String(r[C.withheldCol])==='True'&&C.withheldNote?'<div class="m">'+IE.esc(C.withheldNote)+'</div>':'')+(C.note?'<div class="m">'+IE.esc(C.note)+'</div>':'');}});
       const cols=Object.keys(rows[0]);IE.csvOf(plot,cols,rows.map(r=>cols.map(c=>r[c])));}
     controls();drawC();box.classList.add('ready');
     let t,lw=window.innerWidth;window.addEventListener('resize',()=>{if(window.innerWidth===lw)return;lw=window.innerWidth;clearTimeout(t);t=setTimeout(drawC,180);});}

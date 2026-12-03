@@ -4,7 +4,7 @@
   "file": "2026-12-04-asi-largest-industry-by-state.png",
   "title": "Each state's biggest factory industry, by workers and by capital",
   "subtitle": "Industry with the most factory workers, or the most fixed capital, in each state, and its share of the state's total, 2024-25. Registered factories (Annual Survey of Industries).",
-  "caption": "Switch between workers and capital and the map changes. Most of Tamil Nadu's and Karnataka's factory workers make clothing, but their biggest stock of capital is in motor vehicles and steel. Gujarat's workers are mostly in textiles, its capital in oil refining (29%), which also leads in Punjab, Assam, Kerala and Bihar. Telangana's largest employer is tobacco products (31% of workers); its largest capital is in pharmaceuticals. In the eastern mineral belt the two maps agree: basic metals hold more than half the workers and over 70% of the capital in Odisha, Jharkhand and Chhattisgarh. MoSPI combines industries with fewer than three factories in a state to keep them anonymous. Where that withheld group is bigger than the largest named industry, the state is grey: this hides more capital than workers, including in Uttar Pradesh, Madhya Pradesh, Rajasthan and Uttarakhand. The survey covers registered factories only.",
+  "caption": "Switch between workers and capital and the map changes. Most of Tamil Nadu's and Karnataka's factory workers make clothing, but their biggest stock of capital is in motor vehicles and steel. Gujarat's workers are mostly in textiles, its capital in oil refining (29%), which also leads in Punjab, Assam, Kerala and Bihar. Telangana's largest employer is tobacco products (31% of workers); its largest capital is in pharmaceuticals. In the eastern mineral belt the two maps agree: basic metals hold more than half the workers and over 70% of the capital in Odisha, Jharkhand and Chhattisgarh. MoSPI combines industries with fewer than three factories in a state to keep them anonymous. Where that withheld group is bigger than the largest named industry, the state is shown as Others: this hides more capital than workers, including in Uttar Pradesh, Madhya Pradesh, Rajasthan and Uttarakhand. The survey covers registered factories only.",
   "alt": "Map of India's states coloured by the industry with the most factory workers, with a toggle to colour by the industry with the most fixed capital, 2024-25. Workers: Tamil Nadu Clothing 17.2%; Gujarat Textiles 15.4%; Maharashtra Motor vehicles 12.9%; Uttar Pradesh Food products 13.9%; Haryana Motor vehicles 21.6%; Karnataka Clothing 20.1%; Telangana Tobacco products 30.6%; Andhra Pradesh Food products 24.8%; Rajasthan Textiles 16.6%; Punjab Food products 15.5%; West Bengal Basic metals 19.9%; Madhya Pradesh Food products 15.9%; Uttarakhand Pharmaceuticals 15.1%; Odisha Basic metals 60.4%; Kerala Food products 24.6%; Chhattisgarh Basic metals 52.8%; Dadra and Nagar Haveli and Daman and Diu Rubber and plastics 24.3%; Jharkhand Basic metals 53.2%; Assam Food products 42.2%; Himachal Pradesh Pharmaceuticals 29.0%; Bihar Cement, bricks and glass 37.1%; NCT Delhi Clothing 16.8%; Goa Pharmaceuticals 23.2%; Jammu and Kashmir Textiles 15.9%; Puducherry Chemicals 21.8%; Sikkim Pharmaceuticals 81.1%; Tripura Cement, bricks and glass 75.7%; Meghalaya Cement, bricks and glass 60.5%; Chandigarh Machinery 14.9%; Nagaland Cement, bricks and glass 56.7%; Manipur Cement, bricks and glass 61.4%; Arunachal Pradesh Beverages 25.0%; Mizoram Cement, bricks and glass 16.7%; Ladakh Cement, bricks and glass 28.8%; Andaman and Nicobar Islands Food products 45.2%. Capital: Tamil Nadu Motor vehicles 13.9%; Gujarat Petroleum products 29.1%; Maharashtra Basic metals 13.1%; Uttar Pradesh Food products 16.5%; Haryana Motor vehicles 31.0%; Karnataka Basic metals 26.1%; Telangana Pharmaceuticals 27.8%; Andhra Pradesh Basic metals 13.6%; Rajasthan Cement, bricks and glass 19.5%; Punjab Petroleum products 38.5%; West Bengal Basic metals 43.6%; Madhya Pradesh Cement, bricks and glass 13.8%; Uttarakhand Chemicals 14.3%; Odisha Basic metals 73.0%; Kerala Petroleum products 39.9%; Chhattisgarh Basic metals 71.5%; Dadra and Nagar Haveli and Daman and Diu Chemicals 37.7%; Jharkhand Basic metals 71.4%; Assam Petroleum products 45.3%; Himachal Pradesh Pharmaceuticals 24.1%; Bihar Petroleum products 37.3%; NCT Delhi Food products 16.4%; Goa Pharmaceuticals 30.9%; Jammu and Kashmir Rubber and plastics 23.5%; Puducherry Chemicals 31.4%; Sikkim Pharmaceuticals 91.5%; Tripura Food products 26.4%; Meghalaya Cement, bricks and glass 81.8%; Chandigarh Basic metals 45.9%; Nagaland Wood products 73.1%; Manipur Cement, bricks and glass 60.0%; Arunachal Pradesh Basic metals 39.7%; Mizoram Food products 37.3%; Ladakh Cement, bricks and glass 18.0%; Andaman and Nicobar Islands Food products 48.8%.",
   "source": "MoSPI, Annual Survey of Industries 2024-25, Volume I, Tables 4a (workers) and 2a (fixed capital) by 2-digit NIC-2008 industry for each State/UT",
   "interactive": {
@@ -23,8 +23,7 @@
     "Pharmaceuticals": "#F3E67C",
     "Tobacco products": "#FCB89E",
     "Cement, bricks and glass": "#C9A27E",
-    "Other industries": "#BDBDBD",
-    "Withheld data": "#4a4a4a"
+    "Others": "#6b6b6b"
    },
    "order": [
     "Food products",
@@ -37,8 +36,7 @@
     "Pharmaceuticals",
     "Tobacco products",
     "Cement, bricks and glass",
-    "Other industries",
-    "Withheld data"
+    "Others"
    ],
    "cats": [
     {
@@ -47,9 +45,7 @@
      "label": "workers_share_pct",
      "labelName": "Share of the state's factory workers",
      "kind": "pct",
-     "noLabel": [
-      "Withheld data"
-     ],
+     "noLabel": [],
      "tip": [
       [
        "workers_largest",
@@ -83,8 +79,9 @@
       ]
      ],
      "note": "Workers in registered factories, 2024-25 (ASI)",
-     "withheld": "Withheld data",
-     "withheldNote": "MoSPI combines industries with fewer than three factories in a state, to keep them anonymous. Here that combined group is larger than the biggest named industry, so the largest industry can't be identified."
+     "withheldNote": "MoSPI combines industries with fewer than three factories in a state, to keep them anonymous. Here that combined group is larger than the biggest named industry, so the largest industry can't be identified.",
+     "noLabelCol": "workers_withheld",
+     "withheldCol": "workers_withheld"
     },
     {
      "name": "Capital",
@@ -92,9 +89,7 @@
      "label": "capital_share_pct",
      "labelName": "Share of the state's factory fixed capital",
      "kind": "pct",
-     "noLabel": [
-      "Withheld data"
-     ],
+     "noLabel": [],
      "tip": [
       [
        "capital_largest",
@@ -130,8 +125,9 @@
       ]
      ],
      "note": "Fixed capital of registered factories, ₹ crore, 31 March 2025 (ASI)",
-     "withheld": "Withheld data",
-     "withheldNote": "MoSPI combines industries with fewer than three factories in a state, to keep them anonymous. Here that combined group is larger than the biggest named industry, so the largest industry can't be identified."
+     "withheldNote": "MoSPI combines industries with fewer than three factories in a state, to keep them anonymous. Here that combined group is larger than the biggest named industry, so the largest industry can't be identified.",
+     "noLabelCol": "capital_withheld",
+     "withheldCol": "capital_withheld"
     }
    ]
   }
