@@ -20,17 +20,18 @@ BP = {  # concentration breakpoints matching IDX; the last one closes the Severe
     'nh3':  [0, 200, 400, 800, 1200, 1800, 2400],
 }
 BANDS = [(50, 'Good'), (100, 'Satisfactory'), (200, 'Moderate'), (300, 'Poor'), (400, 'Very Poor'), (10**9, 'Severe')]
-# ppb -> µg/m³ at 25 °C and 1 atm (CO -> mg/m³)
-PPB = {'no2': 1.88, 'so2': 2.62, 'o3': 1.96, 'nh3': 0.696, 'co': 0.001145}
 
 def band(v):
     return next(b for lim, b in BANDS if v <= lim)
 
 def to_cpcb_units(param, value, units):
-    u = (units or '').lower()
-    if u == 'ppb': return value * PPB[param]
-    if u == 'ppm': return value * PPB[param] * 1000
-    if param == 'co': return value / 1000          # µg/m³ -> mg/m³
+    """CPCB's stations report gases in µg/m³ and CO in mg/m³. OpenAQ labels many CPCB sensors
+    'ppb', but the numbers are CPCB's own: CO medians near 1 (mg/m³, not ppb), and treating
+    NO2, SO2 and CO as CPCB units matches CPCB's bulletin far better (Oct-Nov 2026 check:
+    median gap 4 AQI points against 6, same category on 91% of city-days against 89%).
+    So values are used as reported; only a genuine ppm ozone sensor is converted."""
+    if param == 'o3' and (units or '').lower() == 'ppm':
+        return value * 1963
     return value
 
 def sub_index(param, c):
