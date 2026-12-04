@@ -611,5 +611,52 @@
     ]
    ]
   }
+ },
+ {
+  "date": "2026-12-04",
+  "file": "2026-12-04-inflation-repo.png",
+  "title": "RBI hikes by 50 basis points as inflation breaks above 6%",
+  "subtitle": "Retail (CPI) inflation, % change on a year earlier, and the RBI's repo rate at the end of each month, January 2022 to December 2026.",
+  "caption": "The RBI raised its repo rate by 50 basis points to 6.00% on 4 December, its second hike in a row and its first half-point move since September 2022. Retail inflation has climbed every month this year, from 2.74% in January to 6.09% in October, the first reading above the RBI's 6% upper limit since October 2024. A year ago inflation was 0.25% and the RBI was cutting: it took the repo rate from 6.50% to 5.25% between February and December 2025. The last tightening cycle, from May 2022 to February 2023, lifted the rate from 4.00% to 6.50% in six steps while inflation stayed above 6% for most of 2022.",
+  "alt": "Line chart of India's CPI inflation and the RBI repo rate, monthly from January 2022 to December 2026. Inflation peaks at 7.79% in April 2022, stays above 6% for most of 2022, falls to 0.25% in October 2025 and rises to 6.09% in October 2026. The repo rate rises from 4.00% in May 2022 to 6.50% by February 2023, holds there until February 2025, is cut to 5.25% by December 2025, and is raised to 5.50% in October 2026 and 6.00% on 4 December 2026.",
+  "source": "MoSPI Consumer Price Index, all India, combined (base 2012=100 to December 2025; base 2024=100 from January 2026, October 2026 provisional); RBI monetary policy statements (repo rate, effective dates)",
+  "interactive": {
+   "type": "line",
+   "data": "data/2026-12-04-inflation-repo.csv",
+   "x": "month",
+   "tip": "period",
+   "kind": "pctx",
+   "series": [
+    [
+     "cpi_inflation",
+     "CPI inflation",
+     "#FFFFFF",
+     false,
+     "Inflation"
+    ],
+    [
+     "repo_rate",
+     "RBI repo rate",
+     "#6FD3EA",
+     false,
+     "Repo rate",
+     true
+    ]
+   ],
+   "hlines": [
+    {
+     "v": 6,
+     "label": "",
+     "short": ""
+    },
+    {
+     "v": 4,
+     "label": "",
+     "short": ""
+    }
+   ],
+   "unit": "% (inflation: change on a year earlier; repo rate: rate at month end)",
+   "hlines_name": "RBI's 4% target and 6% upper limit"
+  }
  }
 ]

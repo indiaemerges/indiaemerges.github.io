@@ -172,7 +172,7 @@ IE.lineChart=function(el,o){const S=AXS(el);
     if(lab)svg.append('text').attr('x',best.c).attr('y',yy+best.ty).attr('font-size',fs).style('fill','rgba(255,255,255,.78)').text(lab);});
   const ln=d3.line().x(p=>x(p[0])).y(p=>y(p[1]));
   series.forEach(s=>{const segs=[];let cur=[];s.pts.forEach((p,i)=>{if(i&&p[0]!==s.pts[i-1][0]+1){segs.push(cur);cur=[];}cur.push(p);});segs.push(cur);
-    segs.forEach(sg=>{if(sg.length>1)svg.append('path').attr('d',ln(sg)).attr('fill','none').attr('stroke',s.color).attr('stroke-width',s.bold?3:2).attr('stroke-dasharray',s.dash||null).attr('stroke-linejoin','round');
+    segs.forEach(sg=>{if(sg.length>1)svg.append('path').attr('d',(s.step?d3.line().x(p=>x(p[0])).y(p=>y(p[1])).curve(d3.curveStepAfter):ln)(sg)).attr('fill','none').attr('stroke',s.color).attr('stroke-width',s.bold?3:2).attr('stroke-dasharray',s.dash||null).attr('stroke-linejoin','round');
       else svg.append('circle').attr('cx',x(sg[0][0])).attr('cy',y(sg[0][1])).attr('r',3).attr('fill',s.color);});
     const e=s.pts[s.pts.length-1];svg.append('circle').attr('cx',x(e[0])).attr('cy',y(e[1])).attr('r',4.5).attr('fill',s.color).attr('stroke','#000').attr('stroke-width',2);
     /* s.endValue: print the latest value above its point */

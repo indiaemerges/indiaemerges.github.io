@@ -70,11 +70,11 @@ function rank(box,spec,rows){
   let t,lw=window.innerWidth;window.addEventListener('resize',()=>{if(window.innerWidth===lw)return;lw=window.innerWidth;clearTimeout(t);t=setTimeout(draw,180);});
 }
 /* Plain line chart over months, no controls.
-   spec {type:'line', data, x, series:[[column,name,color,endValue,short]], kind, unit, hlines}; the legend shows each line's latest value */
+   spec {type:'line', data, x, series:[[column,name,color,endValue,short,step]], kind, unit, hlines}; step draws a step line (a policy rate); the legend shows each line's latest value */
 function line(box,spec,rows){
   const plot=box.querySelector('.cod-plot'),lg=box.querySelector('.cod-legend'),M=rows.map(r=>r[spec.x]),n=M.length-1,K=spec.kind||'pct';
   const S=spec.series.map((s,k)=>{const pts=rows.map((r,i)=>[i,r[s[0]]===''||r[s[0]]==null?null:+r[s[0]]]),last=pts.filter(p=>p[1]!=null).pop();
-    return {name:s[1],color:s[2],endValue:!!s[3],bold:k===0,pts,last:last?last[1]:null,short:(s[4]||s[1])+(last?' '+IE.fmt(last[1],K):'')};});
+    return {name:s[1],color:s[2],endValue:!!s[3],bold:k===0,step:!!s[5],pts,last:last?last[1]:null,short:(s[4]||s[1])+(last?' '+IE.fmt(last[1],K):'')};});
   lg.innerHTML=S.map(s=>'<span>'+IE.sw(s.color,1)+IE.esc(s.name)+(s.last!=null?' <b>'+IE.fmt(s.last,K)+'</b>':'')+'</span>').join('')+((spec.hlines||[]).length&&spec.hlines_name?'<span><i class="sw ln" style="background:repeating-linear-gradient(90deg,#9a9a9a 0 5px,transparent 5px 9px)"></i>'+IE.esc(spec.hlines_name)+'</span>':'');
   const mN=i=>+M[i].slice(0,4)*12+(+M[i].slice(5,7)-1);
   /* optional label columns (spec.tick, spec.tip) replace month names, e.g. for quarters */
