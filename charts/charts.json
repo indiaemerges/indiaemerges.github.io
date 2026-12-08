@@ -691,5 +691,32 @@
    ],
    "unit": "₹ per US dollar"
   }
+ },
+ {
+  "date": "2026-12-08",
+  "file": "2026-12-08-chip-exports.png",
+  "title": "Six months of 2026-27 beat any full year of India's chip exports",
+  "subtitle": "India's exports of integrated circuits (HS 8542), US$ million, by financial year. The last bar is April–September 2026 only.",
+  "caption": "India exported $715 million of integrated circuits in April–September 2026, more than six times the $117 million of the same months a year earlier and well above the previous full-year high of $436 million in 2021-22. September alone brought in $410 million, against $25 million in September 2025. Most of the jump is memory chips (HS 85423200), at $562 million in the half-year, with Malaysia the largest destination. The rise follows the start of commercial production at India's first chip assembly and testing plants. India still imports far more chips than it exports: ThePrint reports integrated circuit imports of $11.6 billion in the first months of 2026-27.",
+  "alt": "Bar chart of India's integrated circuit exports by financial year in US$ million: 2017-18 96, 2018-19 252, 2019-20 247, 2020-21 278, 2021-22 436, 2022-23 405, 2023-24 230, 2024-25 254, 2025-26 280, and April–September 2026 alone 715.",
+  "source": "DGCI&S via TradeStat (EIDB annual; MEIDB monthly for April–September 2026, final figures); memory chips and destinations from the Commerce Ministry release of 17 November 2026; imports as reported by ThePrint",
+  "interactive": {
+   "type": "bars",
+   "data": "data/2026-12-08-chip-exports.csv",
+   "x": "year",
+   "tip": "period",
+   "kind": "usdm",
+   "series": [
+    [
+     "ic_exports_usd_mn",
+     "Integrated circuit exports",
+     "#6FD3EA"
+    ]
+   ],
+   "ytitle": "Exports, US$ million",
+   "unit": "US$ million; HS 8542 (electronic integrated circuits)",
+   "group": "basis",
+   "last_tick": true
+  }
  }
 ]

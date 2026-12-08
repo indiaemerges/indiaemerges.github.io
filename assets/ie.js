@@ -28,12 +28,14 @@ IE.fmt=function(v,kind){
     case 'num':return a>=1e7?(v/1e7).toFixed(2)+' crore':a>=1e5?(v/1e5).toFixed(2)+' lakh':IE.IN(Math.round(v));
     case 'cr':return (v<0?'−':'')+(a>=1e5?'₹'+(a/1e5).toFixed(2)+' lakh cr':a>=100?'₹'+IE.IN(Math.round(a))+' cr':'₹'+a.toFixed(2)+' cr');
     case 'x':return v.toFixed(2);
+    case 'usdm':return (v<0?'−':'')+'$'+IE.IN(Math.round(a))+'m';  // US$ million, as DGCI&S publishes trade values
     default:return IE.IN(v,a<10?2:0);
   }
 };
 IE.tickFmt=function(kind,max,step){const dp=step==null?null:step>=1?0:step>=.1?1:2;
   if(kind==='pct'||kind==='pct2'||kind==='pctx')return v=>d3.format('.'+(dp==null?(max<5?1:0):dp)+'f')(v).replace('-','−')+'%';
   if(kind==='idx'||kind==='x')return d3.format(max<5?'.1f':'.0f');
+  if(kind==='usdm')return v=>'$'+d3.format(',.0f')(v)+'m';
   if(kind==='pp')return v=>d3.format('.'+(dp==null?(max<5?1:0):dp)+'f')(v).replace('-','−');
   if(kind==='rs')return v=>max>=2e5?'₹'+d3.format('.1f')(v/1e5)+'L':'₹'+IE.IN(v);
   if(kind==='num'||kind==='pop')return v=>max>=1e7?d3.format('.1f')(v/1e7)+' cr':max>=1e5?d3.format(max<1e6?'.1f':'.0f')(v/1e5)+' lakh':IE.IN(v);
@@ -197,9 +199,9 @@ IE.barChart=function(el,o){const S=AXS(el);
   const bars=(o.series||[]).map(clean).filter(s=>s.pts.length),lines=(o.lines||[]).map(clean).filter(s=>s.pts.length);
   el.textContent='';if(!bars.length&&!lines.length)return empty(el,o.empty);
   const all=bars.concat(lines).flatMap(s=>s.pts),a=d3.min(all,p=>p[0]),b=d3.max(all,p=>p[0]);
-  const W=el.clientWidth||600,Ht=o.height||(W>640?400:320),m={t:bandTop(o),r:10,b:(o.groups?58:34)*S,l:50};
+  const W=el.clientWidth||600,Ht=o.height||(W>640?400:320),yT=W>640?o.yTitle:null,m={t:bandTop(o),r:10,b:((o.groups?58:34)+(o.xTitle?26:0))*S,l:50};/* phones skip the rotated y-axis title: the tick labels carry the unit */
   const y=d3.scaleLinear().domain([Math.min(0,d3.min(all,p=>p[1])),Math.max(0,d3.max(all,p=>p[1]))]).nice(6).range([Ht-m.b,m.t]);
-  const ticks=y.ticks(6),tf=IE.tickFmt(o.kind,Math.max(Math.abs(y.domain()[0]),Math.abs(y.domain()[1])),ticks.length>1?ticks[1]-ticks[0]:null);m.l=Math.max(44,d3.max(ticks,t=>tf(t).length)*(S>1?9.6:8.6)*S+10);
+  const ticks=y.ticks(6),tf=IE.tickFmt(o.kind,Math.max(Math.abs(y.domain()[0]),Math.abs(y.domain()[1])),ticks.length>1?ticks[1]-ticks[0]:null);m.l=Math.max(44,d3.max(ticks,t=>tf(t).length)*(S>1?9.6:8.6)*S+10)+(yT?24*S:0);
   const x=d3.scaleBand().domain(d3.range(a,b+1)).range([m.l,W-m.r]).paddingInner(bars.length>1?.22:.18),xc=i=>x(i)+x.bandwidth()/2;
   const xi=d3.scaleBand().domain(d3.range(Math.max(1,bars.length))).range([0,x.bandwidth()]).paddingInner(bars.length>1?.08:0);
   const svg=d3.select(el).append('svg').attr('width',W).attr('height',Ht).attr('role','img').attr('aria-label',o.label||'Bar chart');watermark(svg,o,false);
@@ -212,13 +214,21 @@ IE.barChart=function(el,o){const S=AXS(el);
   lines.forEach(s=>{const segs=[];let cur=[];s.pts.forEach((p,i)=>{if(i&&p[0]!==s.pts[i-1][0]+1){segs.push(cur);cur=[];}cur.push(p);});segs.push(cur);
     segs.forEach(sg=>{if(sg.length>1)svg.append('path').attr('d',ln(sg)).attr('fill','none').attr('stroke',s.color).attr('stroke-width',s.width||2.5).attr('stroke-dasharray',s.dash||null).attr('stroke-linejoin','round');});
     if(s.pts.length<=40)s.pts.forEach(p=>svg.append('circle').attr('cx',xc(p[0])).attr('cy',y(p[1])).attr('r',s.width?s.width*1.4:3.5).attr('fill',s.color).attr('stroke','#000').attr('stroke-width',1.5));});
-  const xa=svg.append('g').attr('class','axis');IE.xTicks(L,a,b,(W-m.l-m.r)/S,o.align,o.minStep,o.steps).forEach(i=>xa.append('text').attr('x',xc(i)).attr('y',Ht-m.b+22*S).attr('text-anchor','middle').text(o.tickLabel?o.tickLabel(i):L[i]));
+  const xa=svg.append('g').attr('class','axis');let XT=IE.xTicks(L,a,b,(W-m.l-m.r)/S,o.align,o.minStep,o.steps);
+  /* o.lastTick: always label the last bar (e.g. a latest, partial year), dropping earlier labels that would collide with it */
+  if(o.lastTick&&XT[XT.length-1]!==b){const lw=(d3.max(L.slice(a,b+1),l=>String(l).length)*8.4+14)*S;while(XT.length&&(b-XT[XT.length-1])*x.step()<lw)XT.pop();XT.push(b);}
+  XT.forEach(i=>xa.append('text').attr('x',xc(i)).attr('y',Ht-m.b+22*S).attr('text-anchor','middle').text(o.tickLabel?o.tickLabel(i):L[i]));
   edgeFix(xa,W);
+  /* optional axis titles: o.yTitle runs up the left edge, o.xTitle sits under the tick labels */
+  if(yT)svg.append('text').attr('class','axis-title').attr('transform','translate('+(14*S)+','+((m.t+Ht-m.b)/2)+') rotate(-90)').attr('text-anchor','middle').attr('font-size',15*S).style('fill','#bbb').text(yT);
+  if(o.xTitle)svg.append('text').attr('class','axis-title').attr('x',(m.l+W-m.r)/2).attr('y',Ht-8*S).attr('text-anchor','middle').attr('font-size',15*S).style('fill','#bbb').text(o.xTitle);
   /* o.groups: one label per bar (e.g. the financial year of each quarter); runs of the same label get a second axis line and faint dividers */
   if(o.groups){const runs=[];d3.range(a,b+1).forEach(i=>{const g=o.groups[i];if(runs.length&&runs[runs.length-1].g===g)runs[runs.length-1].to=i;else runs.push({g,from:i,to:i});});
     runs.forEach((r,k)=>{const x0=x(r.from)-x.step()*x.paddingInner()/2,x1=x(r.to)+x.bandwidth()+x.step()*x.paddingInner()/2,cx=(Math.max(m.l,x0)+Math.min(W-m.r,x1))/2;
-      if(k)svg.append('line').attr('x1',x0).attr('x2',x0).attr('y1',m.t).attr('y2',Ht-8).attr('stroke','#fff').attr('stroke-opacity',.22);
+      /* the divider stays inside the plot so it never cuts through a tick or group label */
+      if(k){[[m.t,Ht-m.b+4*S]].forEach(([y1,y2])=>svg.append('line').attr('x1',x0).attr('x2',x0).attr('y1',y1).attr('y2',y2).attr('stroke','#fff').attr('stroke-opacity',.22));}
       const lab=W>640?r.g:/^\d{4}-\d{2}$/.test(r.g)?r.g.slice(2):r.g;/* phones: 2023-24 becomes 23-24 so a single-quarter year still fits */xa.append('text').attr('x',cx).attr('y',Ht-m.b+46*S).attr('text-anchor','middle').attr('font-weight',600).style('fill','#fff').style('font-size',W>640?null:Math.min(15,14*S)+'px').text(lab);});}
+  edgeFix(xa,W);
   const hl=svg.insert('rect',':first-child').attr('y',m.t).attr('height',Ht-m.t-m.b).attr('width',x.step()).attr('fill','#fff').attr('opacity',.1).style('display','none');
   const ov=svg.append('rect').attr('x',m.l).attr('y',m.t).attr('width',Math.max(0,W-m.l-m.r)).attr('height',Ht-m.t-m.b).attr('fill','transparent');
   function move(ev){const pt=d3.pointer(ev.touches?ev.touches[0]:ev,svg.node());const i=Math.max(a,Math.min(b,a+Math.floor((pt[0]-m.l)/x.step())));hl.style('display',null).attr('x',x(i)-x.step()*x.paddingInner()/2);
