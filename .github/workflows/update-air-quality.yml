@@ -22,7 +22,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 110
+    timeout-minutes: 150         # up to an hour of waiting, plus both steps
     steps:
       - name: Wait for the hour
         if: inputs.wait == 'true'
@@ -45,7 +45,7 @@ jobs:
         env:
           OPENAQ_API_KEY: ${{ secrets.OPENAQ_API_KEY }}
         run: python -u tools/aqi/hourly.py
-        timeout-minutes: 30
+        timeout-minutes: 50          # usually 20-25 min (OpenAQ rate limits)
       - name: Commit if changed
         run: |
           if [ -n "$(git status --porcelain air-quality/data tools/aqi/data)" ]; then
