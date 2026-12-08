@@ -38,12 +38,14 @@ jobs:
           python-version: "3.12"
       - run: pip install pandas pdfplumber requests
       - name: CPCB daily bulletin
-        run: python tools/aqi/daily.py
+        run: python -u tools/aqi/daily.py
+        timeout-minutes: 15          # CPCB's site can hang mid-download; a stuck step must not eat the job's time
         continue-on-error: true      # the hourly estimate should still update if CPCB's site is down
       - name: OpenAQ hourly estimate
         env:
           OPENAQ_API_KEY: ${{ secrets.OPENAQ_API_KEY }}
-        run: python tools/aqi/hourly.py
+        run: python -u tools/aqi/hourly.py
+        timeout-minutes: 30
       - name: Commit if changed
         run: |
           if [ -n "$(git status --porcelain air-quality/data tools/aqi/data)" ]; then
@@ -54,7 +56,7 @@ jobs:
             git pull --rebase -q && git push
           fi
       - name: Start the next run
-        if: ${{ !cancelled() && github.event_name != 'schedule' }}   # cancel a run to stop the chain
+        if: ${{ !cancelled() }}   # cancel a run to stop the chain; a scheduled run restarts a broken chain (the concurrency group keeps only one waiting)
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run update-air-quality.yml --ref main -f wait=true
