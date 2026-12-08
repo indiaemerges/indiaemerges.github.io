@@ -158,10 +158,11 @@ IE.lineChart=function(el,o){const S=AXS(el);
   const all=series.flatMap(s=>s.pts);let a=d3.min(all,p=>p[0]),b=d3.max(all,p=>p[0]);if(a===b){a=Math.max(0,a-1);b=Math.min(L.length-1,b+1);}
   let lo=d3.min(all,p=>p[1]),hi=d3.max(all,p=>p[1]);if(o.zero!==false&&o.kind!=='idx'){lo=Math.min(0,lo);hi=Math.max(0,hi);}(o.hlines||[]).forEach(r=>{lo=Math.min(lo,r.v);hi=Math.max(hi,r.v);});if(lo===hi){lo-=1;hi+=1;}
   const y=d3.scaleLinear().domain([lo,hi]).nice(6).range([Ht-m.b,m.t]);const ticks=y.ticks(6),tf=IE.tickFmt(o.kind,Math.max(Math.abs(y.domain()[0]),Math.abs(y.domain()[1])),ticks.length>1?ticks[1]-ticks[0]:null);
-  m.l=Math.max(44,d3.max(ticks,t=>tf(t).length)*(S>1?9.6:8.6)*S+10);
+  const yT=wide?o.yTitle:null;m.l=Math.max(44,d3.max(ticks,t=>tf(t).length)*(S>1?9.6:8.6)*S+10)+(yT?24*S:0);
   const x=d3.scaleLinear().domain([a,b]).range([m.l+8,W-m.r-8]);
   const svg=d3.select(el).append('svg').attr('width',W).attr('height',Ht).attr('role','img').attr('aria-label',o.label||'Line chart');watermark(svg,o,false);
   yAxis(svg,y,ticks,tf,m,W);
+  if(yT)svg.append('text').attr('class','axis-title').attr('transform','translate('+(14*S)+','+((m.t+Ht-m.b)/2)+') rotate(-90)').attr('text-anchor','middle').attr('font-size',15*S).style('fill','#bbb').text(yT);
   const xa=svg.append('g').attr('class','axis');IE.xTicks(L,a,b,(W-m.l-m.r-16)/S,o.align,o.minStep,o.steps).forEach(i=>xa.append('text').attr('x',x(i)).attr('y',Ht-m.b+22*S).attr('text-anchor','middle').text(o.tickLabel?o.tickLabel(i):L[i]));
   edgeFix(xa,W);
   bands(svg.append('g'),x,m.t,Ht-m.b,o.bands,(x(a+1)-x(a))||10,a,b);
