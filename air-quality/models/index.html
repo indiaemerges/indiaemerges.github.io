@@ -209,7 +209,6 @@ function whatIf(bar,main){
   SL.forEach(([k,lab,lo,hi,step,f])=>{const o=h('output',{text:f(st.a[k])});outs[k]=o;
     const r=h('input',{type:'range',min:lo,max:hi,step:step,value:st.a[k],'aria-label':lab,oninput:e=>{st.a[k]=+e.target.value;o.textContent=f(st.a[k]);draw();}});
     const box=h('div',{class:'sl'},[h('label',{class:'lab',text:lab}),h('div',{class:'row'},[r,o])]);bar.appendChild(box);});
-  bar.appendChild(IE.ctl('Diwali',IE.seg([['auto','As it was'],['1','Diwali'],['0','No Diwali']],st.a.diw==null?'auto':String(st.a.diw),v=>{st.a.diw=v==='auto'?null:+v;render();})));
   bar.appendChild(h('div',{class:'ctl'},[h('label',{text:' '}),h('button',{class:'sm',text:'Reset weather',onclick:()=>{st.a={wind:1,mix:1,dT:0,dRH:0,rain:0,diw:null};render();}})]));
   const tl=h('div',{class:'tiles'}),c1=card(''),e1=h('div'),c2=card('What each change is worth to the model','Average change in predicted AQI when the whole season\'s weather is changed by the amount shown. In a log-linear model each change works as a fixed percentage.'),e2=h('div');
   c1.appendChild(legend([['Actual (CPCB)',C.act],['Model, real weather',C.lin],['Model, your weather',C.adj]]));c1.appendChild(e1);c2.appendChild(e2);
