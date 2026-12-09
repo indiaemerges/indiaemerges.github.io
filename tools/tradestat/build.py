@@ -2,7 +2,7 @@ import pandas as pd
 SECTIONS=[(1,5,'I','Animals & animal products'),(6,14,'II','Vegetable products'),(15,15,'III','Fats & oils'),(16,24,'IV','Food, drinks & tobacco'),
  (25,27,'V','Minerals & fuels'),(28,38,'VI','Chemicals & pharma'),(39,40,'VII','Plastics & rubber'),(41,43,'VIII','Leather & furskins'),
  (44,46,'IX','Wood & wood products'),(47,49,'X','Paper & pulp'),(50,63,'XI','Textiles & apparel'),(64,67,'XII','Footwear & headgear'),
- (68,70,'XIII','Stone, ceramics & glass'),(71,71,'XIV','Gems, jewellery & precious metals'),(72,83,'XV','Base metals'),
+ (68,70,'XIII','Stone, ceramics & glass'),(71,71,'XIV','Gems & precious metals'),(72,83,'XV','Base metals'),
  (84,85,'XVI','Machinery & electronics'),(86,89,'XVII','Vehicles, aircraft & ships'),(90,92,'XVIII','Instruments, clocks & music'),
  (93,93,'XIX','Arms & ammunition'),(94,96,'XX','Miscellaneous manufactures'),(97,97,'XXI','Art & antiques'),(98,99,'—','Special & unclassified')]
 def sec(h):

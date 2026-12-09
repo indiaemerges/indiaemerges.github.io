@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>India Trade Dashboard · indiaemerges</title>
+<meta name="description" content="What India exports and imports: every HS chapter, every financial year since 2017-18, in US dollars and rupees, from the Commerce Ministry's TradeStat database.">
+<link rel="canonical" href="https://indiaemerges.com/trade/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/ie.css">
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media (max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.card .note{margin:0 0 10px}
+.full{color:var(--ink3);font-size:14px;margin:-4px 0 10px;text-transform:lowercase}
+.full::first-letter{text-transform:uppercase}
+.more{margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="home" href="/">← <span class="fl">india</span><span class="em">emerges</span></a>
+    <h1>India Trade Dashboard</h1>
+    <p class="sub">What India sells to the world and buys from it: merchandise exports and imports for every product chapter, each financial year since 2017-18.</p>
+    <p class="asof" id="asof"></p>
+    <nav class="tabs" id="tabs" aria-label="Views"></nav>
+  </header>
+  <div class="bar" id="bar"></div>
+  <main id="main"><p class="empty">Loading data…</p></main>
+  <footer class="sitefoot">An <a href="/">indiaemerges.com</a> dashboard · Data: Department of Commerce, TradeStat Export Import Data Bank (DGCI&amp;S), annual, 2-digit HS chapters · Goods only; services trade is not included</footer>
+</div>
+<div id="tip" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="/assets/ie.js"></script>
+<script>
+(async function(){
+"use strict";
+const {h,esc}=IE;
+const main=document.getElementById('main'),bar=document.getElementById('bar');
+let D;
+try{D=await fetch('data/hs2.json').then(r=>{if(!r.ok)throw new Error('hs2');return r.json();});}
+catch(e){main.innerHTML='<p class="empty">The data file did not load. Reload the page to try again.</p>';return;}
+
+/* ================= data model =================
+   Values as TradeStat publishes them: US$ million and ₹ crore, financial years (April–March).
+   Balance = exports − imports. A section is the sum of its chapters. */
+const Y=D.years,NY=Y.length,LAST=NY-1;
+const CH=D.chapters,SEC=D.sections.map(([k,n])=>({k,n})),SECN={};SEC.forEach(s=>SECN[s.k]=s.n);
+const C={x:'#6FD3EA',m:'#F590C6',b:'#F3E67C'};
+const FLOWS=[['x','Exports'],['m','Imports'],['b','Balance']],FLN={x:'Exports',m:'Imports',b:'Trade balance'};
+const SPAL=['#6FD3EA','#F590C6','#F3E67C','#A99AF5','#8FE39A','#F7A873','#FFFFFF','#4FA3B8','#C76A9E','#B9AE5A'];
+const st=Object.assign({cur:'usd',flow:'x',year:LAST,cmp:LAST-1,sec:'',hs:'85',all:false,mix:'v'},IE.store.get('ie-trade',{}));
+if(st.year>LAST)st.year=LAST;if(st.cmp>LAST)st.cmp=LAST-1;
+const save=()=>IE.store.set('ie-trade',st);
+const usd=()=>st.cur==='usd',K=()=>usd()?'usd':'cr',UNIT=()=>usd()?'US$, current prices':'₹, current prices';
+const cv=(c,f,i)=>{const kx=usd()?'x':'xr',km=usd()?'m':'mr';if(f==='x')return c[kx][i];if(f==='m')return c[km][i];const a=c[kx][i],b=c[km][i];return a==null||b==null?null:a-b;};
+const tv=(f,i)=>{const x=D.total['export_'+(usd()?'usd_mn':'inr_cr')][i],m=D.total['import_'+(usd()?'usd_mn':'inr_cr')][i];return f==='x'?x:f==='m'?m:x-m;};
+const sv=(k,f,i)=>d3.sum(CH.filter(c=>c.sec===k),c=>cv(c,f,i)||0);
+const gr=(a,b)=>a==null||b==null||b===0?null:(a/b-1)*100;
+const fmt=v=>IE.fmt(v,K());
+const LW=mx=>{const w=main.clientWidth;return w<520?w*.5:Math.min(mx,w*.42);};
+document.getElementById('asof').textContent='Financial years '+Y[0]+' to '+Y[LAST]+' · '+D.source;
+
+/* ================= helpers ================= */
+function card(t,note,parent){const c=h('div',{class:'card'});c.appendChild(h('h3',{text:t}));if(note)c.appendChild(h('p',{class:'note',text:note}));(parent||main).appendChild(c);return c;}
+function plot(c){const e=h('div');c.appendChild(e);return e;}
+function tile(k,v,b){return h('div',{class:'tile',html:'<div class="k">'+k+'</div><div class="v">'+v+'</div>'+(b?'<div class="b">'+b+'</div>':'')});}
+const chg=(a,b,word)=>{const g=gr(a,b);return g==null?'':(g>=0?'Up ':'Down ')+IE.fmt(Math.abs(g),'pct')+' on '+word;};
+const curCtl=()=>bar.appendChild(IE.ctl('Currency',IE.seg([['usd','US dollars'],['inr','Rupees']],st.cur,v=>{st.cur=v;save();render();})));
+const yearSel=(lab,key,extra)=>IE.ctl(lab,IE.sel((extra||[]).concat(Y.map((y,i)=>[String(i),y])).reverse(),String(st[key]),v=>{st[key]=+v;save();render();}));
+const VIEWS=[['overview','Overview'],['categories','By category'],['chapters','By product']];
+const R=IE.router(VIEWS,'overview',render);
+function render(){R.tabs(document.getElementById('tabs'));bar.textContent='';main.textContent='';
+  ({overview,categories,chapters})[R.get()]();}
+
+/* ================= Overview ================= */
+function overview(){
+  curCtl();
+  const i=LAST,p=LAST-1,yr=Y[i],pw=Y[p];
+  const tl=h('div',{class:'tiles'});main.appendChild(tl);
+  tl.appendChild(tile(IE.sw(C.x,1)+'Exports, '+yr,fmt(tv('x',i)),chg(tv('x',i),tv('x',p),pw)));
+  tl.appendChild(tile(IE.sw(C.m,1)+'Imports, '+yr,fmt(tv('m',i)),chg(tv('m',i),tv('m',p),pw)));
+  const b=tv('b',i),bp=tv('b',p);
+  tl.appendChild(tile(IE.sw(C.b,1)+'Trade balance, '+yr,fmt(b),(b<0?'Deficit':'Surplus')+(bp!=null?', against '+fmt(bp)+' in '+pw:'')));
+  tl.appendChild(tile('Total goods trade, '+yr,fmt(tv('x',i)+tv('m',i)),'Exports plus imports · '+chg(tv('x',i)+tv('m',i),tv('x',p)+tv('m',p),pw)));
+  const two=h('div',{class:'two'});main.appendChild(two);
+  const c1=card('Exports and imports','Merchandise trade each financial year, '+UNIT()+'.',two);c1.appendChild(IE.legend([{name:'Exports',color:C.x},{name:'Imports',color:C.m}]));
+  const c2=card('Trade balance','Exports minus imports. Below zero is a deficit.',two);
+  const c3=card('Growth on the previous year','Annual % change'+(usd()?' in US dollars.':' in rupees.'));
+  IE.barChart(plot(c1),{labels:Y,kind:K(),unit:UNIT(),yTitle:usd()?'US$':'₹',label:'Exports and imports',series:[{name:'Exports',color:C.x,pts:Y.map((_,k)=>[k,tv('x',k)])},{name:'Imports',color:C.m,pts:Y.map((_,k)=>[k,tv('m',k)])}]});
+  IE.barChart(plot(c2),{labels:Y,kind:K(),unit:UNIT(),yTitle:usd()?'US$':'₹',label:'Trade balance',series:[{name:'Trade balance',color:C.b,pts:Y.map((_,k)=>[k,tv('b',k)])}]});
+  IE.growthChart(plot(c3),{labels:Y,kind:'pct',unit:'% change on previous year',yTitle:'% change',label:'Export and import growth',
+    series:[{name:'Exports',color:C.x,pts:Y.map((_,k)=>[k,k?gr(tv('x',k),tv('x',k-1)):null])},{name:'Imports',color:C.m,pts:Y.map((_,k)=>[k,k?gr(tv('m',k),tv('m',k-1)):null])}]});
+  const two2=h('div',{class:'two'});main.appendChild(two2);
+  [['x','What India exports most'],['m','What India imports most']].forEach(([f,t])=>{
+    const c=card(t+', '+yr,'The ten biggest product chapters. Tap a bar for its history.',two2);
+    IE.rankBars(plot(c),{items:CH.map(ch=>({name:ch.name,full:ch.hs+' '+ch.name,v:cv(ch,f,i),color:C[f],key:ch.hs})).sort((a,b)=>b.v-a.v).slice(0,10),kind:K(),vname:yr,unit:UNIT(),iname:'HS chapter',lw:Math.min(230,two2.clientWidth*.4),
+      onClick:d=>{st.hs=d.key;st.sec='';save();R.go('chapters');}});});
+}
+
+/* ================= By category (HS sections) ================= */
+function categories(){
+  const f=st.flow,i=st.year,j=st.cmp;
+  bar.appendChild(IE.ctl('Show',IE.seg(FLOWS,f,v=>{st.flow=v;save();render();})));
+  bar.appendChild(yearSel('Year','year'));
+  bar.appendChild(IE.ctl('Compare with',IE.sel([['-1','No comparison']].concat(Y.map((y,k)=>[String(k),y]).reverse()),String(j),v=>{st.cmp=+v;save();render();})));
+  curCtl();
+  const c1=card(FLN[f]+' by category, '+Y[i],'The 21 sections of the Harmonised System, plus unclassified goods'+(j>=0?', with '+Y[j]+' marked for comparison':'')+'. Tap a category to see the products in it.');
+  IE.rankBars(plot(c1),{items:SEC.map(s=>({name:s.n,v:sv(s.k,f,i),ref:j>=0?sv(s.k,f,j):null,color:f==='b'?null:C[f],key:s.k})).map(d=>Object.assign(d,{color:d.color||(d.v<0?C.m:C.x)})),
+    kind:K(),vname:Y[i],rname:j>=0?Y[j]:'',unit:UNIT(),iname:'HS section',lw:LW(270),onClick:d=>{st.sec=d.key;st.all=true;save();R.go('chapters');}});
+  /* composition over time */
+  const rank=SEC.map(s=>({s,v:Math.abs(sv(s.k,f,LAST))})).sort((a,b)=>b.v-a.v),top=rank.slice(0,8).map(r=>r.s),rest=rank.slice(8).map(r=>r.s);
+  if(f==='b'){
+    const c2=card('Biggest surpluses and deficits over time','The eight categories with the largest balance in '+Y[LAST]+', '+UNIT()+'.');
+    const S=top.map((s,k)=>({name:s.n,color:SPAL[k],pts:Y.map((_,t)=>[t,sv(s.k,'b',t)])}));
+    c2.appendChild(IE.legend(S,1));IE.lineChart(plot(c2),{labels:Y,series:S,kind:K(),unit:UNIT(),yTitle:usd()?'US$':'₹',endLabels:false,label:'Trade balance by category'});
+  }else{
+    const mix=st.mix;
+    const c2=card(FLN[f]+' by category over time',mix==='s'?'Each category\'s share of the total.':'Stacked by category, '+UNIT()+'. The eight largest categories in '+Y[LAST]+' are shown; the rest are grouped.');
+    c2.appendChild(h('div',{style:'margin:0 0 10px'},[IE.seg([['v','Values'],['s','Shares']],mix,v=>{st.mix=v;save();render();})]));
+    const keys=top.map((s,k)=>({name:s.n,color:SPAL[k],vals:Y.map((_,t)=>sv(s.k,f,t))})).concat([{name:'All other categories',color:'#8E949A',vals:Y.map((_,t)=>d3.sum(rest,s=>sv(s.k,f,t)))}]);
+    if(mix==='s')keys.forEach(k=>k.vals=k.vals.map((v,t)=>v/tv(f,t)*100));
+    c2.appendChild(IE.legend(keys));
+    IE.stackChart(plot(c2),{labels:Y,keys,kind:mix==='s'?'pct':K(),unit:mix==='s'?'% of total':UNIT(),label:FLN[f]+' by category',max:mix==='s'?100:null,totalName:mix==='s'?'Total':'Total '+FLN[f].toLowerCase()});
+  }
+}
+
+/* ================= By product (HS chapters) ================= */
+function chapters(){
+  const f=st.flow,i=st.year,j=st.cmp;
+  bar.appendChild(IE.ctl('Category',IE.sel([['','All categories']].concat(SEC.map(s=>[s.k,s.n])),st.sec,v=>{st.sec=v;st.all=!!v;save();render();})));
+  bar.appendChild(IE.ctl('Show',IE.seg(FLOWS,f,v=>{st.flow=v;save();render();})));
+  bar.appendChild(yearSel('Year','year'));
+  bar.appendChild(IE.ctl('Compare with',IE.sel([['-1','No comparison']].concat(Y.map((y,k)=>[String(k),y]).reverse()),String(j),v=>{st.cmp=+v;save();render();})));
+  curCtl();
+  const pool=CH.filter(c=>!st.sec||c.sec===st.sec);
+  let items=pool.map(c=>({name:c.name,full:c.hs+' '+c.name,v:cv(c,f,i),ref:j>=0?cv(c,f,j):null,key:c.hs})).map(d=>Object.assign(d,{color:f==='b'?(d.v<0?C.m:C.x):C[f]}));
+  items.sort((a,b)=>f==='b'?Math.abs(b.v)-Math.abs(a.v):b.v-a.v);
+  const many=items.length>25&&!st.all;if(many)items=items.slice(0,25);
+  if(f==='b')items.sort((a,b)=>b.v-a.v);
+  const c1=card(FLN[f]+(st.sec?' in '+SECN[st.sec].toLowerCase():' by product')+', '+Y[i],
+    (st.sec?pool.length+' HS chapters':many?'The 25 largest of 98 HS chapters':'All 98 HS chapters')+(f==='b'?', largest surpluses and deficits first':'')+(j>=0?'; '+Y[j]+' marked for comparison':'')+'. Tap a bar to see its history below.');
+  IE.rankBars(plot(c1),{items,keep:f==='b',kind:K(),vname:Y[i],rname:j>=0?Y[j]:'',unit:UNIT(),iname:'HS chapter',lw:LW(250),rh:25,
+    onClick:d=>{st.hs=d.key;save();prof();document.getElementById('prof').scrollIntoView({behavior:'smooth'});}});
+  if(!st.sec&&pool.length>25)c1.appendChild(h('button',{class:'sm more',text:st.all?'Show the top 25 only':'Show all 98 chapters',onclick:()=>{st.all=!st.all;save();render();}}));
+  const box=h('div',{id:'prof'});main.appendChild(box);
+  function prof(){
+    box.textContent='';let c=CH.find(x=>x.hs===st.hs)||CH[84];
+    const row=h('div',{class:'row',style:'margin:8px 0 12px'},[IE.ctl('Product',IE.sel(CH.map(x=>[x.hs,x.hs+' · '+x.name]),c.hs,v=>{st.hs=v;save();prof();}))]);box.appendChild(row);
+    const tl=h('div',{class:'tiles'});box.appendChild(tl);const L=LAST,P=LAST-1;
+    tl.appendChild(tile(IE.sw(C.x,1)+'Exports, '+Y[L],fmt(cv(c,'x',L)),chg(cv(c,'x',L),cv(c,'x',P),Y[P])));
+    tl.appendChild(tile(IE.sw(C.m,1)+'Imports, '+Y[L],fmt(cv(c,'m',L)),chg(cv(c,'m',L),cv(c,'m',P),Y[P])));
+    const bb=cv(c,'b',L);tl.appendChild(tile(IE.sw(C.b,1)+'Balance, '+Y[L],fmt(bb),bb<0?'Deficit':'Surplus'));
+    tl.appendChild(tile('Share of India\'s '+Y[L],IE.fmt(cv(c,'x',L)/tv('x',L)*100,'pct2')+' <small style="font-size:18px;color:var(--ink2)">/ '+IE.fmt(cv(c,'m',L)/tv('m',L)*100,'pct2')+'</small>','Of all exports / of all imports'));
+    const two=h('div',{class:'two'});box.appendChild(two);
+    const c2=card('HS '+c.hs+' · '+c.name,null,two);c2.appendChild(h('p',{class:'full',text:c.full}));c2.appendChild(IE.legend([{name:'Exports',color:C.x},{name:'Imports',color:C.m}]));
+    IE.barChart(plot(c2),{labels:Y,kind:K(),unit:UNIT(),yTitle:usd()?'US$':'₹',label:c.name+': exports and imports',series:[{name:'Exports',color:C.x,pts:Y.map((_,k)=>[k,cv(c,'x',k)])},{name:'Imports',color:C.m,pts:Y.map((_,k)=>[k,cv(c,'m',k)])}]});
+    const c3=card('Growth on the previous year',c.name+', annual % change'+(usd()?' in US dollars.':' in rupees.'),two);
+    IE.growthChart(plot(c3),{labels:Y,kind:'pct',unit:'% change on previous year',yTitle:'% change',label:c.name+': growth',
+      series:[{name:'Exports',color:C.x,pts:Y.map((_,k)=>[k,k?gr(cv(c,'x',k),cv(c,'x',k-1)):null])},{name:'Imports',color:C.m,pts:Y.map((_,k)=>[k,k?gr(cv(c,'m',k),cv(c,'m',k-1)):null])}]});
+  }
+  prof();
+}
+render();
+})();
+</script>
+</body>
+</html>

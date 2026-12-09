@@ -28,6 +28,7 @@ IE.fmt=function(v,kind){
     case 'num':return a>=1e7?(v/1e7).toFixed(2)+' crore':a>=1e5?(v/1e5).toFixed(2)+' lakh':IE.IN(Math.round(v));
     case 'cr':return (v<0?'−':'')+(a>=1e5?'₹'+(a/1e5).toFixed(2)+' lakh cr':a>=100?'₹'+IE.IN(Math.round(a))+' cr':'₹'+a.toFixed(2)+' cr');
     case 'x':return v.toFixed(2);
+    case 'usd':return (v<0?'−':'')+(a>=1000?'$'+(a>=1e5?IE.IN(Math.round(a/1000)):(a/1000).toFixed(1))+'bn':'$'+IE.IN(Math.round(a))+'m');  // input US$ million; shown as $bn above $1bn
     case 'usdma':return '$'+IE.IN(Math.round(a))+'m';  // US$ million, sign dropped (two-way trade bars)
     case 'usdm':return (v<0?'−':'')+'$'+IE.IN(Math.round(a))+'m';  // US$ million, as DGCI&S publishes trade values
     default:return IE.IN(v,a<10?2:0);
@@ -36,6 +37,7 @@ IE.fmt=function(v,kind){
 IE.tickFmt=function(kind,max,step){const dp=step==null?null:step>=1?0:step>=.1?1:2;
   if(kind==='pct'||kind==='pct2'||kind==='pctx')return v=>d3.format('.'+(dp==null?(max<5?1:0):dp)+'f')(v).replace('-','−')+'%';
   if(kind==='idx'||kind==='x')return d3.format(max<5?'.1f':'.0f');
+  if(kind==='usd')return v=>(v<0?'−':'')+(max>=2000?'$'+d3.format(max<1e4?'.1f':',.0f')(Math.abs(v)/1000)+'bn':'$'+d3.format(',.0f')(Math.abs(v))+'m');
   if(kind==='usdma')return v=>'$'+d3.format(',.0f')(Math.abs(v))+'m';
   if(kind==='usdm')return v=>'$'+d3.format(',.0f')(v)+'m';
   if(kind==='pp')return v=>d3.format('.'+(dp==null?(max<5?1:0):dp)+'f')(v).replace('-','−');
@@ -361,7 +363,7 @@ IE.rankBars=function(el,o){
     const x0=Math.min(x(0),x(d.v)),bw=Math.abs(x(d.v)-x(0));
     g.append('rect').attr('x',x0).attr('y',yy+3).attr('width',Math.max(1,bw)).attr('height',rh-10).attr('rx',3).attr('fill',d.color||o.color||IE.PAL[0]);
     if(d.ref!=null)g.append('line').attr('x1',x(d.ref)).attr('x2',x(d.ref)).attr('y1',yy).attr('y2',yy+rh-4).attr('stroke','#fff').attr('stroke-width',2.5);
-    g.append('text').attr('x',d.v<0?x(d.v)-6:x(d.v)+6).attr('y',yy+rh/2+2).attr('text-anchor',d.v<0?'end':'start').attr('font-size',FS).attr('font-weight',FS>15?600:400).text(IE.fmt(d.v,o.kind));
+    g.append('text').attr('x',d.v<0?Math.min(x(d.v),d.ref!=null&&d.ref<0?x(d.ref)-2:x(d.v))-6:Math.max(x(d.v),d.ref!=null&&d.ref>=0?x(d.ref)+2:x(d.v))+6).attr('y',yy+rh/2+2).attr('text-anchor',d.v<0?'end':'start').attr('font-size',FS).attr('font-weight',FS>15?600:400).text(IE.fmt(d.v,o.kind));
     g.on('mousemove',ev=>IE.tip.show('<div class="t">'+esc(d.full||d.name)+'</div><div class="r"><span>'+esc(o.vname||'Value')+'</span><b>'+IE.fmt(d.v,o.kind)+'</b></div>'+(d.ref!=null?'<div class="r"><span>'+esc(o.rname||'Reference')+'</span><b>'+IE.fmt(d.ref,o.kind)+'</b></div>':'')+(d.extra||'')+(o.unit?'<div class="m">'+esc(o.unit)+'</div>':''),ev)).on('mouseleave',IE.tip.hide);
     if(o.onClick)g.on('click',()=>o.onClick(d));});
 };
