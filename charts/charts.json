@@ -718,5 +718,33 @@
    "group": "basis",
    "last_tick": true
   }
+ },
+ {
+  "date": "2026-12-09",
+  "file": "2026-12-09-india-canada-trade.png",
+  "title": "Medicines out, pulses in: what India and Canada trade",
+  "subtitle": "India's goods trade with Canada in 2025-26: the six biggest categories each way, US$ million. Exports to the right, imports to the left.",
+  "caption": "India's goods trade with Canada came to $7.96 billion in 2025-26: $4.67 billion of exports and $3.28 billion of imports, leaving India a surplus of $1.39 billion. Trade shrank from $8.67 billion in 2024-25 because imports fell 26%: pulses dropped from $949 million to $618 million, coal from $417 million to $277 million, potash from $369 million to $260 million and crude oil from $219 million to $46 million. India's exports to Canada grew 10.6%, led by medicines, gems and jewellery, and machinery. Canada still takes only about 1% of India's exports. Prime Minister Narendra Modi visits Toronto and Ottawa on 11–12 December, and both governments aim to conclude a Comprehensive Economic Partnership Agreement by the end of the year.",
+  "source": "DGCI&S via the TIA portal (HS chapters, 2025-26); totals, 2024-25 comparisons and product detail (HS 0713 pulses, 2701 coal, 2709 crude oil, 3104 potash) from TradeStat EIDB",
+  "alt": "Horizontal bar chart of India's goods trade with Canada in 2025-26, US$ million. India's exports: pharmaceuticals 548, gems and jewellery 380, machinery 379, iron and steel goods 293, organic chemicals 234, electrical machinery 226. India's imports: pulses and vegetables 618, coal, oil and fuels 341, aircraft and parts 322, potash and fertilisers 263, wood pulp 241, gems and jewellery 177.",
+  "interactive": {
+   "type": "hbar",
+   "data": "data/2026-12-09-india-canada-trade.csv",
+   "name": "item",
+   "value": "value_usd_mn",
+   "colorby": "flow",
+   "colors": {
+    "India's exports": "#6FD3EA",
+    "India's imports": "#F590C6"
+   },
+   "legend": [
+    "India's exports",
+    "India's imports"
+   ],
+   "kind": "usdma",
+   "vname": "2025-26",
+   "unit": "US$ million, 2025-26; HS chapter totals",
+   "lw": 280
+  }
  }
 ]

@@ -115,7 +115,8 @@ function bars(box,spec,rows){
 /* Horizontal bars in the order given: spec {type:'hbar', data, name, value, kind, colors:{name:color}, extra:[[column,label,kind]], vname, unit, ref:{name,value}} */
 function hbar(box,spec,rows){
   const plot=box.querySelector('.cod-plot'),lg=box.querySelector('.cod-legend');lg.textContent='';
-  const items=rows.map(r=>({name:r[spec.name],full:r[spec.name],v:r[spec.value]===''?null:+r[spec.value],color:(spec.colors||{})[r[spec.name]]||'#6FD3EA',
+  if(spec.legend)lg.innerHTML=spec.legend.map(k=>'<span>'+IE.sw((spec.colors||{})[k],1)+IE.esc(k)+'</span>').join('');
+  const items=rows.map(r=>({name:r[spec.name].trim(),full:r[spec.name].trim()+(spec.colorby?' ('+r[spec.colorby]+')':''),v:r[spec.value]===''?null:+r[spec.value],color:(spec.colors||{})[r[spec.colorby||spec.name]]||'#6FD3EA',
     extra:(spec.extra||[]).map(e=>r[e[0]]===''||r[e[0]]==null?'':'<div class="r"><span>'+IE.esc(e[1])+'</span><b>'+IE.fmt(+r[e[0]],e[2])+'</b></div>').join('')}));
   if(spec.ref)items.push({name:spec.ref.name,full:spec.ref.name,v:spec.ref.value,color:'#FFFFFF',hl:true});
   function draw(){const W=plot.clientWidth||600;

@@ -28,6 +28,7 @@ IE.fmt=function(v,kind){
     case 'num':return a>=1e7?(v/1e7).toFixed(2)+' crore':a>=1e5?(v/1e5).toFixed(2)+' lakh':IE.IN(Math.round(v));
     case 'cr':return (v<0?'−':'')+(a>=1e5?'₹'+(a/1e5).toFixed(2)+' lakh cr':a>=100?'₹'+IE.IN(Math.round(a))+' cr':'₹'+a.toFixed(2)+' cr');
     case 'x':return v.toFixed(2);
+    case 'usdma':return '$'+IE.IN(Math.round(a))+'m';  // US$ million, sign dropped (two-way trade bars)
     case 'usdm':return (v<0?'−':'')+'$'+IE.IN(Math.round(a))+'m';  // US$ million, as DGCI&S publishes trade values
     default:return IE.IN(v,a<10?2:0);
   }
@@ -35,6 +36,7 @@ IE.fmt=function(v,kind){
 IE.tickFmt=function(kind,max,step){const dp=step==null?null:step>=1?0:step>=.1?1:2;
   if(kind==='pct'||kind==='pct2'||kind==='pctx')return v=>d3.format('.'+(dp==null?(max<5?1:0):dp)+'f')(v).replace('-','−')+'%';
   if(kind==='idx'||kind==='x')return d3.format(max<5?'.1f':'.0f');
+  if(kind==='usdma')return v=>'$'+d3.format(',.0f')(Math.abs(v))+'m';
   if(kind==='usdm')return v=>'$'+d3.format(',.0f')(v)+'m';
   if(kind==='pp')return v=>d3.format('.'+(dp==null?(max<5?1:0):dp)+'f')(v).replace('-','−');
   if(kind==='rs')return v=>max>=2e5?'₹'+d3.format('.1f')(v/1e5)+'L':'₹'+IE.IN(v);
