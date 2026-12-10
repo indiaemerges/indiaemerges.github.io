@@ -103,12 +103,26 @@ function dumb(box,spec,rows){
 /* Grouped bars: spec {type:'bars', data, x (bar label column), tip (tooltip title column), group (second axis line column, e.g. financial year), ytitle, xtitle, xtitle_short (axis titles; short one for phones),
    series:[[column,name,color]], kind, unit} */
 function bars(box,spec,rows){
+  if(spec.panels)return barPanels(box,spec,rows);
   const plot=box.querySelector('.cod-plot'),lg=box.querySelector('.cod-legend'),num=v=>v===''||v==null?null:+v;
   const S=spec.series.map(s=>({name:s[1],color:s[2],pts:rows.map((r,i)=>[i,num(r[s[0]])])}));
   const LN=(spec.lines||[]).map(s=>({name:s[1],color:s[2],width:s[3]||null,pts:rows.map((r,i)=>[i,num(r[s[0]])])}));
   lg.innerHTML=S.map(s=>'<span>'+IE.sw(s.color)+IE.esc(s.name)+'</span>').join('')+LN.map(s=>'<span>'+IE.sw(s.color,1)+IE.esc(s.name)+'</span>').join('');
   const L=rows.map(r=>r[spec.x]),TP=spec.tip?rows.map(r=>r[spec.tip]):L,G=spec.group?rows.map(r=>r[spec.group]):null;
-  function draw(){IE.barChart(plot,{labels:L,series:S,lines:LN,kind:spec.kind||'pct',unit:spec.unit,groups:G,steps:spec.steps,lastTick:spec.last_tick,yTitle:spec.ytitle,xTitle:window.innerWidth<640&&spec.xtitle_short?spec.xtitle_short:spec.xtitle,tipTitle:i=>TP[i],label:spec.title||'Chart',height:window.innerWidth<640?360:460});}
+  function draw(){IE.barChart(plot,{labels:L,series:S,lines:LN,kind:spec.kind||'pct',unit:spec.unit,groups:G,steps:spec.steps,lastTick:spec.last_tick,valueLabels:spec.values,yTitle:spec.ytitle,xTitle:window.innerWidth<640&&spec.xtitle_short?spec.xtitle_short:spec.xtitle,tipTitle:i=>TP[i],label:spec.title||'Chart',height:window.innerWidth<640?360:460});}
+  draw();box.classList.add('ready');
+  let t,lw=window.innerWidth;window.addEventListener('resize',()=>{if(window.innerWidth===lw)return;lw=window.innerWidth;clearTimeout(t);t=setTimeout(draw,180);});
+}
+/* Bars in stacked panels that share the x-axis, one y-scale each: spec.panels [{series, kind, ytitle, title, values, unit}] */
+function barPanels(box,spec,rows){
+  const plot=box.querySelector('.cod-plot'),lg=box.querySelector('.cod-legend'),num=v=>v===''||v==null?null:+v;
+  const L=rows.map(r=>r[spec.x]),TP=spec.tip?rows.map(r=>r[spec.tip]):L;
+  const P=spec.panels.map(p=>({p,S:p.series.map(s=>({name:s[1],color:s[2],pts:rows.map((r,i)=>[i,num(r[s[0]])])}))}));
+  lg.innerHTML=P.flatMap(q=>q.S).map(s=>'<span>'+IE.sw(s.color)+IE.esc(s.name)+'</span>').join('');
+  plot.textContent='';const els=P.map(q=>{const w=IE.h('div',{class:'cod-panel'});w.appendChild(IE.h('div',{class:'cod-ptitle',text:q.p.title}));const e=IE.h('div');w.appendChild(e);plot.appendChild(w);return e;});
+  function draw(){const ph=window.innerWidth<640,last=P.length-1;
+    P.forEach((q,k)=>IE.barChart(els[k],{labels:L,series:q.S,fullRange:!ph,kind:q.p.kind||'pct',unit:q.p.unit,steps:spec.steps,lastTick:spec.last_tick,valueLabels:q.p.values,yTitle:q.p.ytitle,
+      xTitle:k===last?(ph&&spec.xtitle_short?spec.xtitle_short:spec.xtitle):null,tipTitle:i=>TP[i],label:q.p.title,height:(ph?250:330)+(k===last?40:0)}));}
   draw();box.classList.add('ready');
   let t,lw=window.innerWidth;window.addEventListener('resize',()=>{if(window.innerWidth===lw)return;lw=window.innerWidth;clearTimeout(t);t=setTimeout(draw,180);});
 }

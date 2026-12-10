@@ -761,5 +761,39 @@
    "unit": "US$ million, 2025-26; HS chapter totals",
    "lw": 280
   }
+ },
+ {
+  "date": "2026-12-10",
+  "file": "2026-12-10-farm-size.png",
+  "title": "India's average farm has shrunk below one hectare",
+  "topic": "Agriculture",
+  "subtitle": "Average size of an operational holding at each agriculture census, hectares.",
+  "caption": "The average Indian farm measured 0.96 hectares in 2021-22, according to the 11th Agriculture Census released on 9 December: the first reading below one hectare since the census began in 1970-71, when it was 2.28 hectares. The number of holdings rose 14.8% to 168.1 million from 146.5 million in 2015-16, while the cultivated area rose only 2.6%. Over the same six years, the irrigated share of net sown area jumped to 62.8% from 48.7%, after rising only three points in the five years before. With more water, farmers are planting more often: cropping intensity, the ratio of gross cropped area to net sown area, rose to 146% from 137%. One hectare is about 2.5 acres. The agriculture ministry says the 2021-22 figures come from a draft report and the final report is due soon.",
+  "source": "Department of Agriculture and Farmers Welfare, Agriculture Census: All India Report 2015-16 (farm size, 1970-71 to 2015-16); Highlights of Agriculture Census 2010-11 and Agriculture Census 2015-16 (irrigation); 11th Agriculture Census 2021-22, released 9 December 2026 (draft figures, as reported)",
+  "alt": "Bar chart of the average size of an operational farm holding in India at each agriculture census, in hectares: 1970-71 2.28, 1976-77 2.00, 1980-81 1.84, 1985-86 1.69, 1990-91 1.55, 1995-96 1.41, 2000-01 1.33, 2005-06 1.23, 2010-11 1.15, 2015-16 1.08, 2021-22 0.96.",
+  "interactive": {
+   "type": "bars",
+   "data": "data/2026-12-10-farm-size.csv",
+   "x": "census",
+   "kind": "ha",
+   "series": [
+    [
+     "avg_holding_ha",
+     "Average farm size",
+     "#C9A27E"
+    ]
+   ],
+   "ytitle": "Hectares",
+   "xtitle": "Agriculture census year",
+   "xtitle_short": "Census year",
+   "values": true,
+   "last_tick": true,
+   "steps": [
+    1,
+    2,
+    5
+   ],
+   "unit": "Hectares per operational holding"
+  }
  }
 ]

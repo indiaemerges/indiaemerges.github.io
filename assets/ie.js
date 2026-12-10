@@ -29,6 +29,7 @@ IE.fmt=function(v,kind){
     case 'cr':return (v<0?'−':'')+(a>=1e5?'₹'+(a/1e5).toFixed(2)+' lakh cr':a>=100?'₹'+IE.IN(Math.round(a))+' cr':'₹'+a.toFixed(2)+' cr');
     case 'x':return v.toFixed(2);
     case 'usd':return (v<0?'−':'')+(a>=1000?'$'+(a>=1e5?IE.IN(Math.round(a/1000)):(a/1000).toFixed(1))+'bn':'$'+IE.IN(Math.round(a))+'m');  // input US$ million; shown as $bn above $1bn
+    case 'ha':return v.toFixed(2)+' ha';
     case 'usdma':return '$'+IE.IN(Math.round(a))+'m';  // US$ million, sign dropped (two-way trade bars)
     case 'usdm':return (v<0?'−':'')+'$'+IE.IN(Math.round(a))+'m';  // US$ million, as DGCI&S publishes trade values
     default:return IE.IN(v,a<10?2:0);
@@ -38,6 +39,7 @@ IE.tickFmt=function(kind,max,step){const dp=step==null?null:step>=1?0:step>=.1?1
   if(kind==='pct'||kind==='pct2'||kind==='pctx')return v=>d3.format('.'+(dp==null?(max<5?1:0):dp)+'f')(v).replace('-','−')+'%';
   if(kind==='idx'||kind==='x')return d3.format(max<5?'.1f':'.0f');
   if(kind==='usd')return v=>(v<0?'−':'')+(max>=2000?'$'+d3.format(max<1e4?'.1f':',.0f')(Math.abs(v)/1000)+'bn':'$'+d3.format(',.0f')(Math.abs(v))+'m');
+  if(kind==='ha')return v=>d3.format('.1f')(v);
   if(kind==='usdma')return v=>'$'+d3.format(',.0f')(Math.abs(v))+'m';
   if(kind==='usdm')return v=>'$'+d3.format(',.0f')(v)+'m';
   if(kind==='pp')return v=>d3.format('.'+(dp==null?(max<5?1:0):dp)+'f')(v).replace('-','−');
@@ -203,9 +205,10 @@ IE.barChart=function(el,o){const S=AXS(el);
   const L=o.labels,clean=s=>Object.assign({},s,{pts:s.pts.filter(p=>p[1]!=null&&isFinite(p[1]))});
   const bars=(o.series||[]).map(clean).filter(s=>s.pts.length),lines=(o.lines||[]).map(clean).filter(s=>s.pts.length);
   el.textContent='';if(!bars.length&&!lines.length)return empty(el,o.empty);
-  const all=bars.concat(lines).flatMap(s=>s.pts),a=d3.min(all,p=>p[0]),b=d3.max(all,p=>p[0]);
+  const all=bars.concat(lines).flatMap(s=>s.pts),a=o.fullRange?0:d3.min(all,p=>p[0]),b=o.fullRange?L.length-1:d3.max(all,p=>p[0]);
   const W=el.clientWidth||600,Ht=o.height||(W>640?400:320),yT=W>640?o.yTitle:null,m={t:bandTop(o),r:10,b:((o.groups?58:34)+(o.xTitle?26:0))*S,l:50};/* phones skip the rotated y-axis title: the tick labels carry the unit */
   const y=d3.scaleLinear().domain([Math.min(0,d3.min(all,p=>p[1])),Math.max(0,d3.max(all,p=>p[1]))]).nice(6).range([Ht-m.b,m.t]);
+  if(o.valueLabels)y.domain([y.domain()[0],Math.max(0,d3.max(all,p=>p[1]))*1.14]).nice(6);
   const ticks=y.ticks(6),tf=IE.tickFmt(o.kind,Math.max(Math.abs(y.domain()[0]),Math.abs(y.domain()[1])),ticks.length>1?ticks[1]-ticks[0]:null);m.l=Math.max(44,d3.max(ticks,t=>tf(t).length)*(S>1?9.6:8.6)*S+10)+(yT?24*S:0);
   const x=d3.scaleBand().domain(d3.range(a,b+1)).range([m.l,W-m.r]).paddingInner(bars.length>1?.22:.18),xc=i=>x(i)+x.bandwidth()/2;
   const xi=d3.scaleBand().domain(d3.range(Math.max(1,bars.length))).range([0,x.bandwidth()]).paddingInner(bars.length>1?.08:0);
@@ -215,6 +218,7 @@ IE.barChart=function(el,o){const S=AXS(el);
   bars.forEach((s,k)=>svg.append('g').selectAll('rect').data(s.pts).join('rect').attr('x',p=>x(p[0])+xi(k)).attr('width',bw)
     .attr('y',p=>Math.min(y(0),y(p[1]))).attr('height',p=>Math.max(1,Math.abs(y(p[1])-y(0)))).attr('rx',rx).attr('fill',s.color));
   svg.append('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y(0)).attr('y2',y(0)).attr('stroke','#fff').attr('stroke-opacity',.7);
+  if(o.valueLabels&&bars.length===1){const vf=v=>IE.fmt(v,o.kind).replace(/ ha$/,''),fs=(W>640?17:13)*S,lw0=d3.max(bars[0].pts,p=>vf(p[1]).length)*fs*.62+4,cxf=p=>x(p[0])+xi(0)+bw/2,pl=bars[0].pts[bars[0].pts.length-1];let keep=[],lx=-Infinity;bars[0].pts.forEach(p=>{if(cxf(p)-lx>=lw0){keep.push(p);lx=cxf(p);}});if(keep[keep.length-1]!==pl){keep=keep.filter(p=>cxf(pl)-cxf(p)>=lw0);keep.push(pl);}svg.append('g').selectAll('text').data(keep).join('text').attr('x',p=>Math.max(m.l+vf(p[1]).length*fs*.31+4,x(p[0])+xi(0)+bw/2)).attr('y',p=>d3.min(bars[0].pts.filter(q=>Math.abs(cxf(q)-cxf(p))<lw0/2+bw/2),q=>y(Math.max(0,q[1])))-7).attr('text-anchor','middle').attr('font-size',fs).attr('font-weight',600).style('fill','#fff').text(p=>vf(p[1]));}
   const ln=d3.line().x(p=>xc(p[0])).y(p=>y(p[1]));
   lines.forEach(s=>{const segs=[];let cur=[];s.pts.forEach((p,i)=>{if(i&&p[0]!==s.pts[i-1][0]+1){segs.push(cur);cur=[];}cur.push(p);});segs.push(cur);
     segs.forEach(sg=>{if(sg.length>1)svg.append('path').attr('d',ln(sg)).attr('fill','none').attr('stroke',s.color).attr('stroke-width',s.width||2.5).attr('stroke-dasharray',s.dash||null).attr('stroke-linejoin','round');});

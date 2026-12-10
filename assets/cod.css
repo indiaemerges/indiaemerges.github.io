@@ -36,3 +36,7 @@
 .cod-int .dual input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:20px;height:20px;margin-top:5px;border-radius:50%;background:#fff;border:2px solid #000;box-shadow:0 0 0 1px #fff;cursor:grab}
 .cod-int .dual input[type=range]::-moz-range-thumb{pointer-events:auto;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid #000;box-shadow:0 0 0 1px #fff;cursor:grab}
 .cod-int.ready .cod-fallback{display:none}
+
+.cod-panel+.cod-panel{margin-top:14px}
+.cod-ptitle{font-family:var(--disp);font-weight:600;font-size:20px;color:#fff;margin:4px 0 2px}
+@media (max-width:640px){.cod-ptitle{font-size:17px}}
