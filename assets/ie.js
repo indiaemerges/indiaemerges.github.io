@@ -355,19 +355,20 @@ IE.rankBars=function(el,o){
   {const it=(o.items||[]).filter(d=>d.v!=null&&isFinite(d.v)),ref=it.some(d=>d.ref!=null);if(!o.keep)it.sort((p,q)=>q.v-p.v);csvOf(el,[o.iname||'Name',o.vname?o.vname+(o.unit?' ('+o.unit+')':''):null].concat(ref?[o.rname||'Reference']:[]),it.map(d=>[d.full||d.name,cnum(d.v)].concat(ref?[cnum(d.ref)]:[])));}
   el.textContent='';const items=o.items.filter(d=>d.v!=null&&isFinite(d.v));if(!items.length)return empty(el,o.empty);
   if(!o.keep)items.sort((p,q)=>q.v-p.v);
-  const W=el.clientWidth||500,rh=o.rh||27,FS=o.fs||15,CW=8.6*FS/15,lw=o.lw||Math.min(220,W*(W<520?.5:.38),d3.max(items,d=>d.name.length)*CW+16),vwOf=a=>a.length?Math.min(130,d3.max(a,d=>IE.fmt(d.v,o.kind).length)*8.8*FS/15+10):0,vwN=vwOf(items.filter(d=>d.v<0)),vw=Math.max(vwOf(items.filter(d=>d.v>=0)),vwN?0:24);
+  const W=el.clientWidth||500,ST=W<520&&!o.inline,rh0=o.rh||27,FS=o.fs||15,rh=ST?rh0+FS+2:rh0,NH=ST?FS+2:0,CW=8.6*FS/15,lw=ST?0:o.lw||Math.min(220,W*(W<520?.5:.38),d3.max(items,d=>d.name.length)*CW+16),vwOf=a=>a.length?Math.min(130,d3.max(a,d=>IE.fmt(d.v,o.kind).length)*8.8*FS/15+10):0,vwN=vwOf(items.filter(d=>d.v<0)),vw=Math.max(vwOf(items.filter(d=>d.v>=0)),vwN?0:24);
   const Ht=items.length*rh+8,ext=[Math.min(0,d3.min(items,d=>Math.min(d.v,d.ref==null?d.v:d.ref))),Math.max(0,d3.max(items,d=>Math.max(d.v,d.ref==null?d.v:d.ref)))];
-  const neg=ext[0]<0,x=d3.scaleLinear().domain(ext).range([lw+(neg?vwN:0),W-vw]);
+  const neg=ext[0]<0,x=d3.scaleLinear().domain(ext).range([(ST?0:lw)+(neg?vwN:0),W-vw]);
   const svg=d3.select(el).append('svg').attr('width',W).attr('height',Ht).attr('role','img').attr('aria-label',o.label||'Ranked bars');watermark(svg,o,false);
-  svg.append('line').attr('x1',x(0)).attr('x2',x(0)).attr('y1',0).attr('y2',Ht).attr('stroke','#666');
+  if(!ST)svg.append('line').attr('x1',x(0)).attr('x2',x(0)).attr('y1',0).attr('y2',Ht).attr('stroke','#666');
   items.forEach((d,i)=>{const yy=i*rh+4,g=svg.append('g').style('cursor',o.onClick?'pointer':null);
+    if(ST)svg.append('line').attr('x1',x(0)).attr('x2',x(0)).attr('y1',yy+NH).attr('y2',yy+NH+rh0-4).attr('stroke','#666');
     g.append('rect').attr('x',0).attr('y',yy-2).attr('width',W).attr('height',rh).attr('fill','transparent');
-    let nm=d.name;const maxc=Math.floor((lw-10)/CW);if(nm.length>maxc)nm=nm.slice(0,maxc-1)+'…';
-    g.append('text').attr('x',lw-8).attr('y',yy+rh/2+2).attr('text-anchor','end').attr('font-size',FS).attr('font-weight',d.hl?600:400).text(nm);
+    let nm=d.name;const maxc=Math.floor(((ST?W:lw)-10)/CW);if(nm.length>maxc)nm=nm.slice(0,maxc-1)+'…';
+    g.append('text').attr('x',ST?0:lw-8).attr('y',ST?yy+FS-2:yy+rh/2+2).attr('text-anchor',ST?'start':'end').style('fill',ST?'#bbb':null).attr('font-size',FS).attr('font-weight',d.hl?600:400).text(nm);
     const x0=Math.min(x(0),x(d.v)),bw=Math.abs(x(d.v)-x(0));
-    g.append('rect').attr('x',x0).attr('y',yy+3).attr('width',Math.max(1,bw)).attr('height',rh-10).attr('rx',3).attr('fill',d.color||o.color||IE.PAL[0]);
-    if(d.ref!=null)g.append('line').attr('x1',x(d.ref)).attr('x2',x(d.ref)).attr('y1',yy).attr('y2',yy+rh-4).attr('stroke','#fff').attr('stroke-width',2.5);
-    g.append('text').attr('x',d.v<0?Math.min(x(d.v),d.ref!=null&&d.ref<0?x(d.ref)-2:x(d.v))-6:Math.max(x(d.v),d.ref!=null&&d.ref>=0?x(d.ref)+2:x(d.v))+6).attr('y',yy+rh/2+2).attr('text-anchor',d.v<0?'end':'start').attr('font-size',FS).attr('font-weight',FS>15?600:400).text(IE.fmt(d.v,o.kind));
+    g.append('rect').attr('x',x0).attr('y',yy+3+NH).attr('width',Math.max(1,bw)).attr('height',rh0-10).attr('rx',3).attr('fill',d.color||o.color||IE.PAL[0]);
+    if(d.ref!=null)g.append('line').attr('x1',x(d.ref)).attr('x2',x(d.ref)).attr('y1',yy+NH).attr('y2',yy+NH+rh0-4).attr('stroke','#fff').attr('stroke-width',2.5);
+    g.append('text').attr('x',d.v<0?Math.min(x(d.v),d.ref!=null&&d.ref<0?x(d.ref)-2:x(d.v))-6:Math.max(x(d.v),d.ref!=null&&d.ref>=0?x(d.ref)+2:x(d.v))+6).attr('y',yy+NH+rh0/2+2).attr('text-anchor',d.v<0?'end':'start').attr('font-size',FS).attr('font-weight',FS>15?600:400).text(IE.fmt(d.v,o.kind));
     g.on('mousemove',ev=>IE.tip.show('<div class="t">'+esc(d.full||d.name)+'</div><div class="r"><span>'+esc(o.vname||'Value')+'</span><b>'+IE.fmt(d.v,o.kind)+'</b></div>'+(d.ref!=null?'<div class="r"><span>'+esc(o.rname||'Reference')+'</span><b>'+IE.fmt(d.ref,o.kind)+'</b></div>':'')+(d.extra||'')+(o.unit?'<div class="m">'+esc(o.unit)+'</div>':''),ev)).on('mouseleave',IE.tip.hide);
     if(o.onClick)g.on('click',()=>o.onClick(d));});
 };
