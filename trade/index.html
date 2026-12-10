@@ -139,6 +139,8 @@ function chapters(){
   const pool=CH.filter(c=>!st.sec||c.sec===st.sec);
   let items=pool.map(c=>({name:c.name,full:c.hs+' '+c.name,v:cv(c,f,i),ref:j>=0?cv(c,f,j):null,key:c.hs})).map(d=>Object.assign(d,{color:f==='b'?(d.v<0?C.m:C.x):C[f]}));
   items.sort((a,b)=>f==='b'?Math.abs(b.v)-Math.abs(a.v):b.v-a.v);
+  /* keep the product profile inside the chosen category: if it isn't, show the category's largest product */
+  if(!pool.some(c=>c.hs===st.hs)){st.hs=items[0].key;save();}
   const many=items.length>25&&!st.all;if(many)items=items.slice(0,25);
   if(f==='b')items.sort((a,b)=>b.v-a.v);
   const c1=card(FLN[f]+(st.sec?' in '+SECN[st.sec].toLowerCase():' by product')+', '+Y[i],
@@ -148,8 +150,8 @@ function chapters(){
   if(!st.sec&&pool.length>25)c1.appendChild(h('button',{class:'sm more',text:st.all?'Show the top 25 only':'Show all 98 chapters',onclick:()=>{st.all=!st.all;save();render();}}));
   const box=h('div',{id:'prof'});main.appendChild(box);
   function prof(){
-    box.textContent='';let c=CH.find(x=>x.hs===st.hs)||CH[84];
-    const row=h('div',{class:'row',style:'margin:8px 0 12px'},[IE.ctl('Product',IE.sel(CH.map(x=>[x.hs,x.hs+' · '+x.name]),c.hs,v=>{st.hs=v;save();prof();}))]);box.appendChild(row);
+    box.textContent='';let c=pool.find(x=>x.hs===st.hs)||pool[0];
+    const row=h('div',{class:'row',style:'margin:8px 0 12px'},[IE.ctl('Product',IE.sel(pool.map(x=>[x.hs,x.hs+' · '+x.name]),c.hs,v=>{st.hs=v;save();prof();}))]);box.appendChild(row);
     const tl=h('div',{class:'tiles'});box.appendChild(tl);const L=LAST,P=LAST-1;
     tl.appendChild(tile(IE.sw(C.x,1)+'Exports, '+Y[L],fmt(cv(c,'x',L)),chg(cv(c,'x',L),cv(c,'x',P),Y[P])));
     tl.appendChild(tile(IE.sw(C.m,1)+'Imports, '+Y[L],fmt(cv(c,'m',L)),chg(cv(c,'m',L),cv(c,'m',P),Y[P])));
