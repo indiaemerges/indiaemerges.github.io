@@ -132,6 +132,9 @@ function hbar(box,spec,rows){
   if(spec.legend)lg.innerHTML=spec.legend.map(k=>'<span>'+IE.sw((spec.colors||{})[k],1)+IE.esc(k)+'</span>').join('');
   const items=rows.map(r=>({name:r[spec.name].trim(),full:r[spec.name].trim()+(spec.colorby?' ('+r[spec.colorby]+')':''),v:r[spec.value]===''?null:+r[spec.value],color:(spec.colors||{})[r[spec.colorby||spec.name]]||'#6FD3EA',
     extra:(spec.extra||[]).map(e=>r[e[0]]===''||r[e[0]]==null?'':'<div class="r"><span>'+IE.esc(e[1])+'</span><b>'+IE.fmt(+r[e[0]],e[2])+'</b></div>').join('')}));
+  if(spec.segments)items.forEach((it,i)=>{const r=rows[i],sg=spec.segments.filter(q=>r[q[0]]!==''&&r[q[0]]!=null);if(!sg.length)return;
+    it.segs=sg.map(q=>({v:+r[q[0]],color:q[2],label:q[3]||''}));it.extra=(it.extra||'')+sg.map(q=>'<div class="r"><span>'+IE.esc(q[1])+'</span><b>'+IE.fmt(+r[q[0]],spec.kind)+'</b></div>').join('');});
+  if(spec.segments)lg.innerHTML+=spec.segments.map(q=>'<span>'+IE.sw(q[2])+IE.esc(q[4]||q[1])+'</span>').join('');
   if(spec.ref)items.push({name:spec.ref.name,full:spec.ref.name,v:spec.ref.value,color:'#FFFFFF',hl:true});
   function draw(){const W=plot.clientWidth||600;
     if(W>=560)return IE.rankBars(plot,{items,keep:true,kind:spec.kind||'pct',vname:spec.vname||'Value',unit:spec.unit,label:spec.title||'Chart',rh:44,fs:19,lw:Math.min(spec.lw||300,W*.4)});
@@ -143,7 +146,10 @@ function hbar(box,spec,rows){
     svg.append('line').attr('x1',x(0)).attr('x2',x(0)).attr('y1',22).attr('y2',Ht).attr('stroke','#666');
     it.forEach((d,i)=>{const y0=i*rh,g=svg.append('g');g.append('rect').attr('x',0).attr('y',y0).attr('width',W).attr('height',rh).attr('fill','transparent');
       g.append('text').attr('x',0).attr('y',y0+18).attr('font-size',16).attr('font-weight',600).text(d.name);
-      const x0=Math.min(x(0),x(d.v)),bw=Math.max(2,Math.abs(x(d.v)-x(0)));g.append('rect').attr('x',x0).attr('y',y0+26).attr('width',bw).attr('height',22).attr('rx',3).attr('fill',d.color);
+      const x0=Math.min(x(0),x(d.v)),bw=Math.max(2,Math.abs(x(d.v)-x(0)));
+      if(d.segs){let c0=0;d.segs.forEach((sg,k)=>{const xa=x(c0),xb=x(c0+sg.v);c0+=sg.v;g.append('rect').attr('x',xa+(k?1:0)).attr('y',y0+26).attr('width',Math.max(1,xb-xa-(k?1:0))).attr('height',22).attr('rx',3).attr('fill',sg.color);
+        if(sg.label&&xb-xa>sg.label.length*7.5+10)g.append('text').attr('x',xa+5).attr('y',y0+42).attr('font-size',13).attr('font-weight',600).style('fill','#111').text(sg.label);});}
+      else g.append('rect').attr('x',x0).attr('y',y0+26).attr('width',bw).attr('height',22).attr('rx',3).attr('fill',d.color);
       g.append('text').attr('x',d.v<0?x(d.v)-6:x(d.v)+6).attr('y',y0+43).attr('text-anchor',d.v<0?'end':'start').attr('font-size',16).attr('font-weight',600).text(F(d.v));
       g.on('mousemove',ev=>IE.tip.show('<div class="t">'+IE.esc(d.full)+'</div><div class="r"><span>'+IE.esc(spec.vname||'Value')+'</span><b>'+F(d.v)+'</b></div>'+(d.extra||'')+(spec.unit?'<div class="m">'+IE.esc(spec.unit)+'</div>':''),ev)).on('mouseleave',IE.tip.hide);});}
   draw();box.classList.add('ready');

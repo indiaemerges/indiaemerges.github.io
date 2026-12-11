@@ -368,7 +368,10 @@ IE.rankBars=function(el,o){
     let nm=d.name;const maxc=Math.floor(((ST?W:lw)-10)/CW);if(nm.length>maxc)nm=nm.slice(0,maxc-1)+'…';
     g.append('text').attr('x',ST?0:lw-8).attr('y',ST?yy+FS-2:yy+rh/2+2).attr('text-anchor',ST?'start':'end').style('fill',ST?'#bbb':null).attr('font-size',FS).attr('font-weight',d.hl?600:400).text(nm);
     const x0=Math.min(x(0),x(d.v)),bw=Math.abs(x(d.v)-x(0));
-    g.append('rect').attr('x',x0).attr('y',yy+3+NH).attr('width',Math.max(1,bw)).attr('height',rh0-10).attr('rx',3).attr('fill',d.color||o.color||IE.PAL[0]);
+    if(d.segs){let c0=0;d.segs.forEach((sg,k)=>{const xa=x(c0),xb=x(c0+sg.v);c0+=sg.v;
+        g.append('rect').attr('x',xa+(k?1:0)).attr('y',yy+3+NH).attr('width',Math.max(1,xb-xa-(k?1:0))).attr('height',rh0-10).attr('rx',3).attr('fill',sg.color);
+        const lab=sg.label||'',tw=lab.length*FS*.56;if(lab&&xb-xa>tw+12)g.append('text').attr('x',xa+7).attr('y',yy+NH+rh0/2+1).attr('font-size',FS*.85).attr('font-weight',600).style('fill','#111').text(lab);});}
+    else g.append('rect').attr('x',x0).attr('y',yy+3+NH).attr('width',Math.max(1,bw)).attr('height',rh0-10).attr('rx',3).attr('fill',d.color||o.color||IE.PAL[0]);
     if(d.ref!=null)g.append('line').attr('x1',x(d.ref)).attr('x2',x(d.ref)).attr('y1',yy+NH).attr('y2',yy+NH+rh0-4).attr('stroke','#fff').attr('stroke-width',2.5);
     g.append('text').attr('x',d.v<0?Math.min(x(d.v),d.ref!=null&&d.ref<0?x(d.ref)-2:x(d.v))-6:Math.max(x(d.v),d.ref!=null&&d.ref>=0?x(d.ref)+2:x(d.v))+6).attr('y',yy+NH+rh0/2+2).attr('text-anchor',d.v<0?'end':'start').attr('font-size',FS).attr('font-weight',FS>15?600:400).text(IE.fmt(d.v,o.kind));
     g.on('mousemove',ev=>IE.tip.show('<div class="t">'+esc(d.full||d.name)+'</div><div class="r"><span>'+esc(o.vname||'Value')+'</span><b>'+IE.fmt(d.v,o.kind)+'</b></div>'+(d.ref!=null?'<div class="r"><span>'+esc(o.rname||'Reference')+'</span><b>'+IE.fmt(d.ref,o.kind)+'</b></div>':'')+(d.extra||'')+(o.unit?'<div class="m">'+esc(o.unit)+'</div>':''),ev)).on('mouseleave',IE.tip.hide);
