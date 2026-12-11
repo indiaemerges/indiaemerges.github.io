@@ -799,12 +799,12 @@
  {
   "date": "2026-12-11",
   "file": "2026-12-11-rd-by-sector.png",
-  "title": "Tata Motors' R&D outside India, mostly at JLR, tops every sector of Indian business",
+  "title": "Tata Motors' R&D outside India outspends India's next ten biggest R&D spenders combined",
   "topic": "Industry",
-  "subtitle": "R&D spending by India's 1,000 largest listed companies, by sector, 2024-25, ₹ crore. Tata Motors PV is shown apart from its sector and split into its India business and the rest of its group, mostly Jaguar Land Rover.",
-  "caption": "India's 1,000 largest listed companies spent ₹95,441 crore on R&D in 2024-25, up from ₹52,777 crore in 2020-21. Nearly half of it is booked in consumer discretionary, the sector that holds carmakers, but most of that is one company: Tata Motors Passenger Vehicles, whose ₹33,569 crore is a consolidated figure that includes Jaguar Land Rover. The report puts Tata Motors' India business at ₹5,137 crore, which leaves about ₹28,400 crore spent elsewhere in the group. The rest of the sector spent ₹11,939 crore. Health care, led by the big drugmakers, is the largest sector after that at ₹19,175 crore, a fifth of the total. Banks, insurers and other financial firms, 127 of the 1,000 companies, report no R&D at all.",
+  "subtitle": "R&D spending by India's 1,000 largest listed companies, 2024-25, ₹ crore: by sector, with Tata Motors PV shown apart and split into its India business and the rest of its group, mostly Jaguar Land Rover. The white bar adds up the next ten biggest spenders for comparison.",
+  "caption": "India's 1,000 largest listed companies spent ₹95,441 crore on R&D in 2024-25, up from ₹52,777 crore in 2020-21. A third of it came from one company: Tata Motors Passenger Vehicles, whose ₹33,569 crore is a consolidated figure that includes Jaguar Land Rover. The report puts Tata Motors' India business at ₹5,137 crore, which leaves about ₹28,400 crore spent elsewhere in the group. That is 16% more than the ₹24,554 crore spent by India's next ten biggest R&D spenders put together, from Reliance Industries and Sun Pharma to TCS and Infosys, and more than any whole sector. Health care, led by the big drugmakers, is the largest sector at ₹19,175 crore, a fifth of the total. Banks, insurers and other financial firms, 127 of the 1,000 companies, report no R&D at all.",
   "source": "Office of the Principal Scientific Adviser, 'Understanding R&D in India: Scale, intensity and participation' (December 2026), Annexure Tables 6 and 7, Textbox 4 and Figure 28, from CMIE Prowess, company annual reports and NSE",
-  "alt": "Horizontal bar chart of R&D spending in 2024-25 in ₹ crore among India's top 1,000 listed companies: Tata Motors PV 33,569, of which India business 5,137 and the rest of the group, mostly JLR, 28,432; health care 19,175; other consumer discretionary companies 11,939; industrials 8,523; information technology 7,513; energy 6,590; materials 5,808; utilities 1,193; consumer staples 936; communication services 191; real estate 4; financials 0.",
+  "alt": "Horizontal bar chart of R&D spending in 2024-25 in ₹ crore among India's top 1,000 listed companies: Tata Motors PV 33,569, of which India business 5,137 and the rest of the group, mostly JLR, 28,432; the next ten biggest spenders combined 24,554; health care 19,175; other consumer discretionary companies 11,939; industrials 8,523; information technology 7,513; energy 6,590; materials 5,808; utilities 1,193; consumer staples 936; communication services 191; real estate 4; financials 0.",
   "interactive": {
    "type": "hbar",
    "data": "data/2026-12-11-rd-by-sector.csv",
@@ -818,12 +818,13 @@
     "IT": "#6FD3EA",
     "Energy": "#F3E67C",
     "Materials": "#8FE39A",
-    "Other": "#8E949A"
+    "Other": "#8E949A",
+    "Comparison": "#FFFFFF"
    },
    "kind": "inrcr",
    "vname": "R&D, 2024-25",
    "unit": "₹ crore",
-   "lw": 360,
+   "lw": 380,
    "extra": [
     [
      "rd_fy21_rs_cr",
