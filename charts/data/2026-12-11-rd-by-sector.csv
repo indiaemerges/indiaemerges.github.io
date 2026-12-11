@@ -1,13 +1,14 @@
-sector,colour_group,rd_fy21_rs_cr,rd_fy25_rs_cr,share_fy25_pct
-Tata Motors PV alone,Automobiles,11648,33569,35.2
-Health care,Health care,14231,19175,20.1
-Other consumer discretionary,Automobiles,6589,11939,12.5
-Industrials,Industrials,5721,8523,8.9
-Information technology,IT,5354,7513,7.9
-Energy,Energy,4148,6590,6.9
-Materials,Materials,4264,5808,6.1
-Utilities,Other,259,1193,1.3
-Consumer staples,Other,511,936,1.0
-Communication services,Other,45,191,0.2
-Real estate,Other,5,4,0.0
-Financials,Other,1,0,0.0
+sector,colour_group,rd_fy21_rs_cr,rd_fy25_rs_cr,share_fy25_pct,note
+"Tata Motors PV, mostly JLR",Tata Motors PV outside India,,28432,29.8,Consolidated R&D of 33569 minus India business of 5137 (both from the report)
+Health care,Health care,14231,19175,20.1,
+Other consumer discretionary,Automobiles,6589,11939,12.5,Consumer discretionary excluding Tata Motors PV (report Table 6)
+Industrials,Industrials,5721,8523,8.9,
+Information technology,IT,5354,7513,7.9,
+Energy,Energy,4148,6590,6.9,
+Materials,Materials,4264,5808,6.1,
+"Tata Motors PV, India business",Automobiles,,5137,5.4,Report Textbox 4 and Figure 28
+Utilities,Other,259,1193,1.3,
+Consumer staples,Other,511,936,1.0,
+Communication services,Other,45,191,0.2,
+Real estate,Other,5,4,0.0,
+Financials,Other,1,0,0.0,
