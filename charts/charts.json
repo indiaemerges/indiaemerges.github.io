@@ -839,18 +839,18 @@
    ],
    "segments": [
     [
-     "tata_india_business",
-     "India business",
-     "#F7A873",
-     "India",
-     "Tata Motors PV: India business"
-    ],
-    [
      "tata_rest_of_group",
      "Rest of group, mostly JLR",
      "#B9805A",
      "Mostly JLR",
      "Tata Motors PV: rest of group, mostly JLR"
+    ],
+    [
+     "tata_india_business",
+     "India business",
+     "#F7A873",
+     "India",
+     "Tata Motors PV: India business"
     ]
    ]
   }
