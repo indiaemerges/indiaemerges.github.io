@@ -795,5 +795,47 @@
    ],
    "unit": "Hectares per operational holding"
   }
+ },
+ {
+  "date": "2026-12-11",
+  "file": "2026-12-11-rd-by-sector.png",
+  "title": "Strip out Tata Motors, and health care leads India's corporate R&D",
+  "topic": "Industry",
+  "subtitle": "R&D spending by India's 1,000 largest listed companies, by sector, 2024-25, ₹ crore. Tata Motors PV is shown apart from the rest of its sector.",
+  "caption": "India's 1,000 largest listed companies spent ₹95,441 crore on R&D in 2024-25, up from ₹52,777 crore in 2020-21. Nearly half of it is booked in consumer discretionary, the sector that holds carmakers, but most of that is one company: Tata Motors Passenger Vehicles, whose consolidated ₹33,569 crore mostly reflects Jaguar Land Rover, the report notes. The rest of the sector spent ₹11,939 crore. Health care, led by the big drugmakers, is the largest sector after that at ₹19,175 crore, a fifth of the total. Banks, insurers and other financial firms, 127 of the 1,000 companies, report no R&D at all.",
+  "source": "Office of the Principal Scientific Adviser, 'Understanding R&D in India: Scale, intensity and participation' (December 2026), Annexure Tables 6 and 7, from CMIE Prowess, company annual reports and NSE",
+  "alt": "Horizontal bar chart of R&D spending in 2024-25 in ₹ crore by sector among India's top 1,000 listed companies: Tata Motors PV alone 33,569; health care 19,175; other consumer discretionary companies 11,939; industrials 8,523; information technology 7,513; energy 6,590; materials 5,808; utilities 1,193; consumer staples 936; communication services 191; real estate 4; financials 0.",
+  "interactive": {
+   "type": "hbar",
+   "data": "data/2026-12-11-rd-by-sector.csv",
+   "name": "sector",
+   "value": "rd_fy25_rs_cr",
+   "colorby": "colour_group",
+   "colors": {
+    "Automobiles": "#F7A873",
+    "Health care": "#F590C6",
+    "Industrials": "#A99AF5",
+    "IT": "#6FD3EA",
+    "Energy": "#F3E67C",
+    "Materials": "#8FE39A",
+    "Other": "#8E949A"
+   },
+   "kind": "inrcr",
+   "vname": "R&D, 2024-25",
+   "unit": "₹ crore",
+   "lw": 360,
+   "extra": [
+    [
+     "rd_fy21_rs_cr",
+     "R&D, 2020-21",
+     "inrcr"
+    ],
+    [
+     "share_fy25_pct",
+     "Share of total, 2024-25",
+     "pct"
+    ]
+   ]
+  }
  }
 ]
