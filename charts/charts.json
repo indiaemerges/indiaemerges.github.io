@@ -854,5 +854,46 @@
     ]
    ]
   }
+ },
+ {
+  "date": "2026-12-14",
+  "file": "2026-12-14-india-us-trade.png",
+  "title": "India is selling more to the US than ever, but buying from it almost twice as fast",
+  "topic": "Trade",
+  "subtitle": "India's goods trade with the US in April–October of each financial year, US$ billion. The white line is India's trade surplus with the US.",
+  "caption": "India's goods exports to the US reached $59.5 billion in April–October 2026, up 14.5% on a year earlier and the highest for those months on record. October alone brought in $8.7 billion, 39% more than in October 2025. Imports from the US grew faster still, up 27.6% to $38.5 billion, so India's surplus slipped to $21.0 billion from $21.8 billion. The figures come as both sides say a first-phase trade deal is close, with a possible announcement at the G20 summit in Miami. A deal matters for the surplus: the US Trade Representative has proposed tariffs of up to 25% on Indian goods, capped at 17% if a deal is agreed. Services are not in the chart because India does not publish services trade by country each month. US figures for April–September 2026 show the US buying $24.4 billion of services from India and selling it $21.9 billion, both a little up on a year earlier.",
+  "alt": "Grouped bar chart of India's goods exports to and imports from the US in April–October of each financial year, US$ billion, with a line for India's surplus. Exports: 2018 30.7, 2019 31.3, 2020 26.8, 2021 43.3, 2022 47.2, 2023 44.4, 2024 47.3, 2025 52.0, 2026 59.5. Imports: 21.1, 22.3, 13.9, 24.0, 29.6, 25.4, 27.4, 30.2, 38.5. Surplus: 9.5, 9.0, 12.8, 19.3, 17.6, 19.0, 19.9, 21.8, 21.0.",
+  "source": "Commerce Ministry quick estimates for October 2026 (April–October 2026, provisional); DGCI&S via TradeStat (MEIDB country-wise, earlier years, revised); services: US Census Bureau and BEA, U.S. International Trade in Goods and Services, October 2026, Exhibit 20b (seasonally adjusted, Q2 and Q3 2026); tariff proposal as reported by Deccan Herald",
+  "interactive": {
+   "type": "bars",
+   "data": "data/2026-12-14-india-us-trade.csv",
+   "x": "year",
+   "tip": "period",
+   "kind": "usd",
+   "series": [
+    [
+     "exports_usd_mn",
+     "India's exports to the US",
+     "#6FD3EA"
+    ],
+    [
+     "imports_usd_mn",
+     "India's imports from the US",
+     "#F590C6"
+    ]
+   ],
+   "lines": [
+    [
+     "surplus_usd_mn",
+     "India's surplus",
+     "#FFFFFF"
+    ]
+   ],
+   "ytitle": "US$ billion",
+   "xtitle": "April–October of each financial year",
+   "xtitle_short": "April–October",
+   "unit": "US$; goods only",
+   "last_tick": true
+  }
  }
 ]
