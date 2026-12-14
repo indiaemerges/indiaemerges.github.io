@@ -134,6 +134,7 @@ const card=(t,full)=>{const c=h('div',{class:'card'+(full?' full':'')});c.append
 const citySel=(cur,on)=>IE.ctl('City',IE.sel(CITIES.map(c=>[c,c]),cur,v=>{on(v);}));
 const setCity=c=>{st.city=c;IE.store.set('aq-city',c);};
 
+function keep(){const y=window.scrollY;render();window.scrollTo(0,y);}
 function render(){R.tabs(document.getElementById('tabs'));bar.textContent='';main.textContent='';({today,live,daily,history})[R.get()]();}
 
 function today(){
@@ -170,7 +171,7 @@ function live(){
   const STD={pm25:{s:60,w:15,u:'µg/m³',t:'24-hour'},pm10:{s:100,w:45,u:'µg/m³',t:'24-hour'},no2:{s:80,w:25,u:'µg/m³',t:'24-hour'},so2:{s:80,w:40,u:'µg/m³',t:'24-hour'},co:{s:2,w:4,u:'mg/m³',t:'8-hour'},o3:{s:100,w:100,u:'µg/m³',t:'8-hour'}};
   const pol=x.conc?st.pol||'pm25':'pm25',sd=STD[pol],pn=PO.find(q=>q[0]===pol)[1];
   const c2=card(pn+' concentration, '+st.city+', hourly average across stations',true);
-  if(x.conc)c2.appendChild(h('div',{style:'margin:0 0 10px'},[IE.seg(PO,pol,v=>{st.pol=v;render();})]));
+  if(x.conc)c2.appendChild(h('div',{style:'margin:0 0 10px'},[IE.seg(PO,pol,v=>{st.pol=v;keep();})]));
   c2.appendChild(h('div',{class:'legend',html:'<span><i style="display:inline-block;width:22px;border-top:2px dashed #fff;vertical-align:middle;margin-right:6px"></i>Indian standard, '+sd.t+' average: '+sd.s+' '+sd.u+'</span>'}));
   const e2=h('div');c2.appendChild(e2);main.appendChild(c2);
   const pv=x.conc?x.conc[pol]:x.pm25;
@@ -186,8 +187,8 @@ function live(){
 function daily(){
   const add=CITIES.filter(c=>!st.cmp.includes(c)).map(c=>[c,c]);
   const COL=IE.PAL;const colorOf=it=>COL[st.cmp.indexOf(it.key)%COL.length];
-  bar.appendChild(IE.ctl('Cities',IE.chips(st.cmp.map(c=>({key:c,name:c})),k=>{st.cmp=st.cmp.filter(x=>x!==k);IE.store.set('aq-cmp',st.cmp);render();},add,v=>{st.cmp.push(v);IE.store.set('aq-cmp',st.cmp);render();},6,colorOf)));
-  bar.appendChild(IE.ctl('Period',IE.seg([['30','30 days'],['90','90 days'],['365','1 year']],st.range,v=>{st.range=v;render();})));
+  bar.appendChild(IE.ctl('Cities',IE.chips(st.cmp.map(c=>({key:c,name:c})),k=>{st.cmp=st.cmp.filter(x=>x!==k);IE.store.set('aq-cmp',st.cmp);keep();},add,v=>{st.cmp.push(v);IE.store.set('aq-cmp',st.cmp);keep();},6,colorOf)));
+  bar.appendChild(IE.ctl('Period',IE.seg([['30','30 days'],['90','90 days'],['365','1 year']],st.range,v=>{st.range=v;keep();})));
   const n=+st.range,a=Math.max(0,LI-n+1),labels=D.cities[CITIES[0]].aqi.map((_,i)=>dAdd(D.start,i));
   const c1=card('Daily AQI, last '+(n===365?'year':n+' days'),true);const e=h('div');c1.appendChild(e);main.appendChild(c1);
   IE.lineChart(e,{labels,series:st.cmp.map((c,k)=>({name:c,color:COL[k%COL.length],pts:D.cities[c].aqi.map((v,i)=>[i,v]).filter(p=>p[0]>=a&&p[0]<=LI)})),kind:'num',
@@ -206,7 +207,7 @@ async function history(){
   c1.appendChild(h('p',{class:'note',text:'One row per year, one thin column per day, coloured by CPCB\'s AQI category. Winters (November to January) are the dark bands; the monsoon months are the clean ones.'}));
   // days by category each year, either 1 January to the latest bulletin's day and month, or the full year
   const md=latest.slice(5),years=[...new Set(vals.map((v,i)=>v==null?null:dAdd(start,i).slice(0,4)).filter(Boolean))].sort();
-  bar.appendChild(IE.ctl('Days counted',IE.seg([['ytd','1 Jan to '+dShort(latest)+' each year'],['all','Whole year']],st.hper,v=>{st.hper=v;render();})));
+  bar.appendChild(IE.ctl('Days counted',IE.seg([['ytd','1 Jan to '+dShort(latest)+' each year'],['all','Whole year']],st.hper,v=>{st.hper=v;keep();})));
   const keys=BANDS.map(b=>({name:b.n,color:b.c,vals:[]})).concat([{name:'No data',color:'#3a3a3a',vals:[]}]),poorL=[];
   const f0=vals.findIndex(v=>v!=null),first=f0<0?null:dAdd(start,f0);   // a city's first year is left out if it starts after January
   const sy=[];years.forEach(y=>{if(first&&y===first.slice(0,4)&&first.slice(5)>'01-31')return;const cnt=new Array(7).fill(0);const end=st.hper==='ytd'?y+'-'+md:y+'-12-31';
