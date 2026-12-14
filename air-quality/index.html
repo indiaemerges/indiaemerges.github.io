@@ -165,9 +165,18 @@ function live(){
     hlines:off==null?[]:[{v:off,label:'CPCB bulletin, '+dShort(latest)+': '+off,short:'CPCB '+dShort(latest)+': '+off}],
     extra:i=>x.stations&&x.stations[i]!=null?'<div class="r"><span>Stations in the estimate</span><b>'+x.stations[i]+'</b></div>':''});
   c1.appendChild(h('p',{class:'note',text:'Each point is the AQI for the 24 hours up to that hour, computed by indiaemerges from CPCB\'s station readings with CPCB\'s method, then scaled to line up with CPCB\'s own 4 pm bulletin'+(x.factor?' (for '+st.city+', multiplied by '+x.factor.toFixed(2)+', the median ratio over the past 30 days)':'')+'. It is an estimate: the official figure is the daily bulletin.'}));
-  const c2=card('PM2.5 concentration, '+st.city+', hourly average across stations',true);const e2=h('div');c2.appendChild(e2);main.appendChild(c2);
-  IE.colChart(e2,{labels:L,vals:x.pm25,name:'PM2.5',kind:'num',unit:'µg/m³',color:'#F590C6',tipTitle:i=>'Hour to '+istLong(HR.hours[i]),minStep:3});
-  c2.appendChild(h('p',{class:'note',text:'Fine particulate matter, µg/m³, as measured (not an index). India\'s 24-hour standard is 60 µg/m³; the WHO guideline is 15.'}));
+  /* pollutant concentrations, hourly average across the city's stations */
+  const PO=[['pm25','PM2.5'],['pm10','PM10'],['no2','NO₂'],['so2','SO₂'],['co','CO'],['o3','O₃']];
+  const STD={pm25:{s:60,w:15,u:'µg/m³',t:'24-hour'},pm10:{s:100,w:45,u:'µg/m³',t:'24-hour'},no2:{s:80,w:25,u:'µg/m³',t:'24-hour'},so2:{s:80,w:40,u:'µg/m³',t:'24-hour'},co:{s:2,w:4,u:'mg/m³',t:'8-hour'},o3:{s:100,w:100,u:'µg/m³',t:'8-hour'}};
+  const pol=x.conc?st.pol||'pm25':'pm25',sd=STD[pol],pn=PO.find(q=>q[0]===pol)[1];
+  const c2=card(pn+' concentration, '+st.city+', hourly average across stations',true);
+  if(x.conc)c2.appendChild(h('div',{style:'margin:0 0 10px'},[IE.seg(PO,pol,v=>{st.pol=v;render();})]));
+  c2.appendChild(h('div',{class:'legend',html:'<span><i style="display:inline-block;width:22px;border-top:2px dashed #fff;vertical-align:middle;margin-right:6px"></i>Indian standard, '+sd.t+' average: '+sd.s+' '+sd.u+'</span>'}));
+  const e2=h('div');c2.appendChild(e2);main.appendChild(c2);
+  const pv=x.conc?x.conc[pol]:x.pm25;
+  IE.colChart(e2,{labels:L,vals:pv,name:pn,kind:pol==='co'?'x':'idx',unit:sd.u,color:'#F590C6',tipTitle:i=>'Hour to '+istLong(HR.hours[i]),minStep:3,
+    empty:'No '+pn+' readings in the last 24 hours.',hlines:[{v:sd.s,label:'Indian standard, '+sd.t+': '+sd.s+' '+sd.u,short:'Standard: '+sd.s}]});
+  c2.appendChild(h('p',{class:'note',text:pn+', '+sd.u+', as measured (not an index). India\'s '+sd.t+' standard is '+sd.s+' '+sd.u+'; the WHO guideline is '+sd.w+'. Hourly readings swing above and below a standard set for a longer average.'}));
   const c3=card('Ranking: latest hourly AQI estimate, all cities',true);const e3=h('div');c3.appendChild(bandLegend());c3.appendChild(e3);main.appendChild(c3);
   const items=CITIES.map(c=>{const l=liveNow(c);return l?{name:c,v:l.v,color:colOf(l.v),ref:offi(c),extra:'<div class="r"><span>Hour</span><b>'+esc(istLong(HR.hours[l.i]))+'</b></div>'}:null;}).filter(Boolean);
   IE.rankBars(e3,{items,vname:'Estimated AQI now',kind:'num',rname:'CPCB bulletin, '+dShort(latest),iname:'City',fs:14,rh:24,onClick:d=>{setCity(d.name);render();window.scrollTo(0,0);}});

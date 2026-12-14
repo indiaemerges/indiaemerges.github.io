@@ -61,6 +61,21 @@ def city_series(h, sensors, ends):
     return out
 
 
+POLS = ['pm25', 'pm10', 'no2', 'so2', 'co', 'o3']
+CAP = {'pm25': 1500, 'pm10': 2000, 'no2': 2000, 'so2': 3000, 'co': 100, 'o3': 2000}   # higher readings are faults
+
+
+def city_conc(h, sensors):
+    """Hourly mean concentration of each pollutant across a city's stations, in CPCB units
+    (µg/m³; CO in mg/m³). Returns {(city, parameter, hour start): value}."""
+    g = h.merge(sensors[['sensor_id', 'city', 'parameter', 'units']], on='sensor_id')
+    g = g[g.parameter.isin(POLS)]
+    u = g.units_now.where(g.units_now.notna(), g.units)
+    g = g.assign(c=[to_cpcb_units(p, v, x) for p, v, x in zip(g.parameter, g.value, u)])
+    g = g[(g.c >= 0) & (g.c < g.parameter.map(CAP))]
+    return g.groupby(['city', 'parameter', 't']).c.mean().to_dict()
+
+
 def factors(today):
     """Per-city ratio CPCB / estimate, median over the last 30 bulletin days (needs 10)."""
     files = sorted(CPCB.glob('*.csv'))[-2:]
@@ -91,9 +106,7 @@ def main():
         pd.concat([old, new]).drop_duplicates(['date', 'city'], keep='last').sort_values(['date', 'city']).to_csv(RAW4, index=False)
 
     f = factors(now.date())
-    pm = h.merge(sensors[sensors.parameter == 'pm25'][['sensor_id', 'city']], on='sensor_id')
-    pm = pm[(pm.value >= 0) & (pm.value < 1500)]
-    pm = pm.groupby(['city', 't']).value.mean()
+    conc = city_conc(h, sensors)
     cities = {}
     for city in sorted(sensors.city.unique()):
         raw = [est.get((city, e)) for e in ends]
@@ -102,7 +115,9 @@ def main():
             aqi=[None if r is None else round(r[0] * (k or 1)) for r in raw],
             raw=[None if r is None else round(r[0]) for r in raw],
             stations=[None if r is None else r[1] for r in raw],
-            pm25=[None if pm.get((city, e - pd.Timedelta(hours=1))) is None else round(float(pm[(city, e - pd.Timedelta(hours=1))]), 1) for e in ends],
+            pm25=[None if conc.get((city, 'pm25', e - pd.Timedelta(hours=1))) is None else round(float(conc[(city, 'pm25', e - pd.Timedelta(hours=1))]), 1) for e in ends],
+            conc={p: [None if conc.get((city, p, e - pd.Timedelta(hours=1))) is None else round(float(conc[(city, p, e - pd.Timedelta(hours=1))]), 2 if p == 'co' else 1)
+                      for e in ends] for p in POLS},
             factor=None if k is None else round(k, 3))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(dict(updated=now.strftime('%Y-%m-%dT%H:%MZ'),
