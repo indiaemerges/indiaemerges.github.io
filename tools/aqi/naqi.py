@@ -25,12 +25,16 @@ def band(v):
     return next(b for lim, b in BANDS if v <= lim)
 
 def to_cpcb_units(param, value, units):
-    """CPCB's stations report gases in µg/m³ and CO in mg/m³. OpenAQ labels many CPCB sensors
-    'ppb', but the numbers are CPCB's own: CO medians near 1 (mg/m³, not ppb), and treating
-    NO2, SO2 and CO as CPCB units matches CPCB's bulletin far better (Oct-Nov 2026 check:
-    median gap 4 AQI points against 6, same category on 91% of city-days against 89%).
-    So values are used as reported; only a genuine ppm ozone sensor is converted."""
-    if param == 'o3' and (units or '').lower() == 'ppm':
+    """CPCB's stations report gases in µg/m³ and CO in mg/m³. Until 10 December 2026 OpenAQ labelled
+    many CPCB sensors 'ppb' while passing CPCB's own numbers through (CO medians near 1, i.e. mg/m³),
+    so values were used as reported. On 10 December OpenAQ relabelled these sensors µg/m³ and now
+    serves CO in µg/m³ (1,000 times CPCB's mg/m³), for past hours too. So CO is converted using the
+    units OpenAQ sends with each reading, with a guard: no CO reading in mg/m³ is ever above 100.
+    Only a genuine ppm ozone sensor needs converting otherwise."""
+    u = (units or '').lower().replace('µ', 'u')
+    if param == 'co' and value is not None and (u in ('ug/m3', 'ug/m³') or value > 100):
+        return value / 1000
+    if param == 'o3' and u == 'ppm':
         return value * 1963
     return value
 

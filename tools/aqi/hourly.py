@@ -34,9 +34,9 @@ def fetch(sensors, since):
         for r in res:
             t = ((r.get('period') or {}).get('datetimeFrom') or {}).get('utc')
             if t is not None and r.get('value') is not None:
-                rows.append((sid, t, r['value']))
+                rows.append((sid, t, r['value'], (r.get('parameter') or {}).get('units')))
         if i % 100 == 0: print(f'{i + 1}/{len(sensors)} sensors', flush=True)
-    h = pd.DataFrame(rows, columns=['sensor_id', 't', 'value'])
+    h = pd.DataFrame(rows, columns=['sensor_id', 't', 'value', 'units_now'])
     h['t'] = pd.to_datetime(h.t, utc=True)
     return h
 
@@ -45,7 +45,9 @@ def city_series(h, sensors, ends):
     """Unadjusted city AQI for windows ending at each time in `ends` (the window is the 24
     hourly bins starting 24 hours before)."""
     h = h.merge(sensors[['sensor_id', 'location_id', 'city', 'parameter', 'units']], on='sensor_id')
-    h['c'] = [to_cpcb_units(p, v, u) for p, v, u in zip(h.parameter, h.value, h.units)]
+    # units as OpenAQ sends them with each reading; stations.csv records what they were when it was made
+    u = h.units_now.where(h.units_now.notna(), h.units)
+    h['c'] = [to_cpcb_units(p, v, x) for p, v, x in zip(h.parameter, h.value, u)]
     out = {}
     for end in ends:
         w = h[(h.t >= end - pd.Timedelta(hours=24)) & (h.t < end)]
