@@ -1,11 +1,11 @@
-mineral,total,s1,c1,s2,c2,s3,c3,others,l1,l2,l3
-Synthetic graphite,100,91.26,China,1.78,South Africa,1.78,Malaysia,5.17,China 91%,South Africa 2%,Malaysia 2%
-Copper cathodes,100,73.29,Japan,17.32,Rep. of Congo,6.43,DR Congo,2.96,Japan 73%,Rep. of Congo 17%,DR Congo 6%
-Nickel sulphate,100,65.27,Belgium,7.41,Japan,6.11,South Africa,21.21,Belgium 65%,Japan 7%,South Africa 6%
-Nickel oxides & hydroxides,100,64.69,Australia,11.45,Indonesia,5.15,Philippines,18.71,Australia 65%,Indonesia 11%,Philippines 5%
-Copper oxides & hydroxides,100,59.91,Norway,24.07,US,6.41,China,9.60,Norway 60%,US 24%,China 6%
-Cobalt oxide & hydroxide,100,59.77,Finland,19.61,Germany,15.36,China,5.25,Finland 60%,Germany 20%,China 15%
-Copper ores & concentrates,100,50.34,Tanzania,23.72,Chile,7.11,Indonesia,18.82,Tanzania 50%,Chile 24%,Indonesia 7%
-Lithium oxides & hydroxides,100,41.53,Chile,38.31,China,6.92,Argentina,13.24,Chile 42%,China 38%,Argentina 7%
-Lithium carbonate,100,39.73,Ireland,32.04,Chile,20.12,China,8.10,Ireland 40%,Chile 32%,China 20%
-Natural graphite,100,31.04,Mozambique,29.38,Madagascar,17.44,China,22.14,Mozambique 31%,Madagascar 29%,China 17%
+mineral,hs6,total,s1,c1,s2,c2,s3,c3,others,imports_inr_cr,imports_usd_mn,l1,l2,l3
+Copper cathodes,740311,100,78.1,Japan,9.6,Tanzania,5.2,China,7.1,23883.8,2709.0,Japan 78%,Tanzania 10%,China 5%
+Synthetic graphite,380110,100,74.4,China,6.3,Japan,3.3,Germany,15.9,621.2,70.3,China 74%,Japan 6%,Germany 3%
+Cobalt oxide & hydroxide,282200,100,64.6,Belgium,29.7,South Africa,3.9,China,1.8,105.5,12.1,Belgium 65%,South Africa 30%,China 4%
+Copper oxides & hydroxides,282550,100,55.2,Norway,23.3,Singapore,13.9,China,7.7,47.3,5.3,Norway 55%,Singapore 23%,China 14%
+Lithium carbonate,283691,100,51.5,China,13.9,US,12.4,Argentina,22.2,112.6,12.6,China 51%,US 14%,Argentina 12%
+Nickel oxides & hydroxides,282540,100,41.3,New Caledonia,23.1,Thailand,12.0,Philippines,23.5,91.8,10.5,New Caledonia 41%,Thailand 23%,Philippines 12%
+Natural graphite,250410,100,37.1,Tanzania,29.2,Madagascar,12.1,Mozambique,21.7,364.2,41.1,Tanzania 37%,Madagascar 29%,Mozambique 12%
+Copper ores & concentrates,260300,100,37.0,Chile,16.7,Australia,12.1,Peru,34.1,52670.4,5940.8,Chile 37%,Australia 17%,Peru 12%
+Nickel sulphate,283324,100,36.6,Belgium,22.5,South Africa,14.9,Netherlands,26.0,140.2,15.9,Belgium 37%,South Africa 23%,Netherlands 15%
+Lithium oxide & hydroxide,282520,100,32.8,Argentina,23.0,Belgium,15.7,China,28.5,226.3,25.5,Argentina 33%,Belgium 23%,China 16%

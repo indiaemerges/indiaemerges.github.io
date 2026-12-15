@@ -133,14 +133,15 @@ function hbar(box,spec,rows){
   const items=rows.map(r=>({name:r[spec.name].trim(),full:r[spec.name].trim()+(spec.colorby?' ('+r[spec.colorby]+')':''),v:r[spec.value]===''?null:+r[spec.value],color:(spec.colors||{})[r[spec.colorby||spec.name]]||'#6FD3EA',
     extra:(spec.extra||[]).map(e=>r[e[0]]===''||r[e[0]]==null?'':'<div class="r"><span>'+IE.esc(e[1])+'</span><b>'+IE.fmt(+r[e[0]],e[2])+'</b></div>').join('')}));
   if(spec.segments)items.forEach((it,i)=>{const r=rows[i],sg=spec.segments.filter(q=>r[q[0]]!==''&&r[q[0]]!=null);if(!sg.length)return;
-    const C=t=>t&&t[0]==='@'?r[t.slice(1)]:t;it.segs=sg.map(q=>({v:+r[q[0]],color:q[2],label:C(q[3])||''}));it.extra=(spec.noval?'':(it.extra||''))+sg.map(q=>'<div class="r"><span>'+IE.esc(C(q[1]))+'</span><b>'+IE.fmt(+r[q[0]],spec.kind)+'</b></div>').join('');});
+    const C=t=>t&&t[0]==='@'?r[t.slice(1)]:t;it.segs=sg.map(q=>({v:+r[q[0]],color:q[2],label:C(q[3])||''}));it.extra=(it.extra||'')+sg.map(q=>'<div class="r"><span>'+IE.esc(C(q[1]))+'</span><b>'+IE.fmt(+r[q[0]],spec.kind)+'</b></div>').join('');});
+  if(spec.endcol)items.forEach((it,i)=>{const v=rows[i][spec.endcol];it.lab=v===''||v==null?'':IE.fmt(+v,spec.endkind||spec.kind);});
   if(spec.segments)lg.innerHTML+=spec.segments.map(q=>'<span>'+IE.sw(q[2])+IE.esc(q[4]||q[1])+'</span>').join('');
   if(spec.ref)items.push({name:spec.ref.name,full:spec.ref.name,v:spec.ref.value,color:'#FFFFFF',hl:true});
   function draw(){const W=plot.clientWidth||600;
     if(W>=560)return IE.rankBars(plot,{items,keep:true,kind:spec.kind||'pct',vname:spec.vname||'Value',unit:spec.unit,label:spec.title||'Chart',noval:spec.noval,rh:44,fs:19,lw:Math.min(spec.lw||300,W*.4)});
     /* phones: each name sits on its own line above its bar, so the bars get the full width */
-    const K=spec.kind||'pct',F=v=>IE.fmt(v,K),it=items.filter(d=>d.v!=null);IE.csvOf(plot,['Name',(spec.vname||'Value')+(spec.unit?' ('+spec.unit+')':'')],it.map(d=>[d.full,d.v]));
-    plot.textContent='';const rh=58,Ht=it.length*rh+6,vw=spec.noval?4:d3.max(it,d=>F(d.v).length)*9.6+8,lo=Math.min(0,d3.min(it,d=>d.v)),hi=Math.max(0,d3.max(it,d=>d.v));
+    const K=spec.kind||'pct',F=v=>IE.fmt(v,K),L=d=>d.lab!=null?d.lab:L(d),it=items.filter(d=>d.v!=null);IE.csvOf(plot,['Name',(spec.vname||'Value')+(spec.unit?' ('+spec.unit+')':'')],it.map(d=>[d.full,d.v]));
+    plot.textContent='';const rh=58,Ht=it.length*rh+6,TOP=!!(spec.segments&&spec.endcol),vw=spec.noval||TOP?4:d3.max(it,d=>L(d).length)*9.6+8,lo=Math.min(0,d3.min(it,d=>d.v)),hi=Math.max(0,d3.max(it,d=>d.v));
     const x=d3.scaleLinear().domain([lo,hi]).range([lo<0?vw:4,W-(hi>0?vw:4)]);
     const svg=d3.select(plot).append('svg').attr('width',W).attr('height',Ht).attr('role','img').attr('aria-label',spec.title||'Chart');IE.watermark(svg,{},false);
     if(!spec.segments)svg.append('line').attr('x1',x(0)).attr('x2',x(0)).attr('y1',22).attr('y2',Ht).attr('stroke','#666');
@@ -150,8 +151,9 @@ function hbar(box,spec,rows){
       if(d.segs){let c0=0;d.segs.forEach((sg,k)=>{const xa=x(c0),xb=x(c0+sg.v);c0+=sg.v;g.append('rect').attr('x',xa+(k?1:0)).attr('y',y0+26).attr('width',Math.max(1,xb-xa-(k?1:0))).attr('height',22).attr('rx',3).attr('fill',sg.color);
         const lb=[sg.label,sg.label.replace(/ \d+%$/,'')].find(t=>t&&xb-xa>t.length*7.5+10);if(lb)g.append('text').attr('x',xa+5).attr('y',y0+42).attr('font-size',13).attr('font-weight',600).style('fill','#111').text(lb);});}
       else g.append('rect').attr('x',x0).attr('y',y0+26).attr('width',bw).attr('height',22).attr('rx',3).attr('fill',d.color);
-      if(!spec.noval)g.append('text').attr('x',d.v<0?x(d.v)-6:x(d.v)+6).attr('y',y0+43).attr('text-anchor',d.v<0?'end':'start').attr('font-size',16).attr('font-weight',600).text(F(d.v));
-      g.on('mousemove',ev=>IE.tip.show('<div class="t">'+IE.esc(d.full)+'</div>'+(spec.noval?'':'<div class="r"><span>'+IE.esc(spec.vname||'Value')+'</span><b>'+F(d.v)+'</b></div>')+(d.extra||'')+(spec.unit?'<div class="m">'+IE.esc(spec.unit)+'</div>':''),ev)).on('mouseleave',IE.tip.hide);});}
+      if(TOP)g.append('text').attr('x',W-4).attr('y',y0+18).attr('text-anchor','end').attr('font-size',16).attr('font-weight',600).text(L(d));
+      else if(!spec.noval)g.append('text').attr('x',d.v<0?x(d.v)-6:x(d.v)+6).attr('y',y0+43).attr('text-anchor',d.v<0?'end':'start').attr('font-size',16).attr('font-weight',600).text(L(d));
+      g.on('mousemove',ev=>IE.tip.show('<div class="t">'+IE.esc(d.full)+'</div>'+(spec.noval?'':'<div class="r"><span>'+IE.esc(spec.vname||'Value')+'</span><b>'+L(d)+'</b></div>')+(d.extra||'')+(spec.unit?'<div class="m">'+IE.esc(spec.unit)+'</div>':''),ev)).on('mouseleave',IE.tip.hide);});}
   draw();box.classList.add('ready');
   let t,lw=window.innerWidth;window.addEventListener('resize',()=>{if(window.innerWidth===lw)return;lw=window.innerWidth;clearTimeout(t);t=setTimeout(draw,180);});
 }
