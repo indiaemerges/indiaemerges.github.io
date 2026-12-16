@@ -140,7 +140,7 @@ function hbar(box,spec,rows){
   function draw(){const W=plot.clientWidth||600;
     if(W>=560)return IE.rankBars(plot,{items,keep:true,kind:spec.kind||'pct',vname:spec.vname||'Value',unit:spec.unit,label:spec.title||'Chart',noval:spec.noval,rh:44,fs:19,lw:Math.min(spec.lw||300,W*.4)});
     /* phones: each name sits on its own line above its bar, so the bars get the full width */
-    const K=spec.kind||'pct',F=v=>IE.fmt(v,K),L=d=>d.lab!=null?d.lab:L(d),it=items.filter(d=>d.v!=null);IE.csvOf(plot,['Name',(spec.vname||'Value')+(spec.unit?' ('+spec.unit+')':'')],it.map(d=>[d.full,d.v]));
+    const K=spec.kind||'pct',F=v=>IE.fmt(v,K),L=d=>d.lab!=null?d.lab:F(d.v),it=items.filter(d=>d.v!=null);IE.csvOf(plot,['Name',(spec.vname||'Value')+(spec.unit?' ('+spec.unit+')':'')],it.map(d=>[d.full,d.v]));
     plot.textContent='';const rh=58,Ht=it.length*rh+6,TOP=!!(spec.segments&&spec.endcol),vw=spec.noval||TOP?4:d3.max(it,d=>L(d).length)*9.6+8,lo=Math.min(0,d3.min(it,d=>d.v)),hi=Math.max(0,d3.max(it,d=>d.v));
     const x=d3.scaleLinear().domain([lo,hi]).range([lo<0?vw:4,W-(hi>0?vw:4)]);
     const svg=d3.select(plot).append('svg').attr('width',W).attr('height',Ht).attr('role','img').attr('aria-label',spec.title||'Chart');IE.watermark(svg,{},false);
