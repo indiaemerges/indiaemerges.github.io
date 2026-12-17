@@ -6,6 +6,7 @@ Run: python tools/fetch_industry.py   (no third-party packages needed)
 import concurrent.futures as cf
 import datetime as dt
 import json
+import os
 import pathlib
 import time
 import urllib.parse
@@ -17,33 +18,37 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July", "Augus
           "September", "October", "November", "December"]
 
 # ASI indicator codes kept for the dashboard (MoSPI ASI, NIC-2008 series)
-ASI_IND = [1, 2, 3, 5, 6, 7, 9, 10, 13, 15, 17, 18, 19, 20, 21, 23, 28, 29, 30, 31, 32, 33, 34, 35,
+ASI_ALL = list(range(1, 58))   # every ASI indicator the API publishes, for all-India and state totals
+# core set used for finer industry levels and the rural/urban split
+ASI_IND = [1, 2, 3, 5, 6, 7, 9, 10, 13, 15, 16, 17, 18, 19, 20, 21, 23, 28, 29, 30, 31, 32, 33, 34, 35,
            37, 38, 42, 43, 45, 46, 57]
 ASI_STATE_NIC_IND = [19, 31, 2, 15]   # GVA, persons engaged, factories in operation, output
 
 
-def get(path, params, tries=5):
+def _page(path, q, page, tries=5):
+    url = f"{API}/{path}?{urllib.parse.urlencode(dict(q, page=page), safe=',')}"
+    for k in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "indiaemerges-data/1.0"})
+            with urllib.request.urlopen(req, timeout=90) as r:
+                return json.loads(r.read())
+        except Exception as e:  # network hiccups: back off and retry
+            if k == tries - 1:
+                raise RuntimeError(f"{url}: {e}")
+            time.sleep(2 * (k + 1))
+
+
+def get(path, params, workers=6):
+    """All rows for a query. The API returns at most 200 rows a page, so later pages are fetched in parallel."""
     q = dict(params, Format="JSON", limit=200)
-    out, page = [], 1
-    while True:
-        q["page"] = page
-        url = f"{API}/{path}?{urllib.parse.urlencode(q, safe=',')}"
-        for k in range(tries):
-            try:
-                req = urllib.request.Request(url, headers={"User-Agent": "indiaemerges-data/1.0"})
-                with urllib.request.urlopen(req, timeout=90) as r:
-                    j = json.loads(r.read())
-                break
-            except Exception as e:  # network hiccups: back off and retry
-                if k == tries - 1:
-                    raise RuntimeError(f"{url}: {e}")
-                time.sleep(2 * (k + 1))
-        data = j.get("data") or []
-        out += data
-        md = j.get("meta_data") or {}
-        if not data or page >= int(md.get("totalPages", 1)):
-            return out
-        page += 1
+    j = _page(path, q, 1)
+    out = list(j.get("data") or [])
+    n = int((j.get("meta_data") or {}).get("totalPages", 1) or 1)
+    if out and n > 1:
+        with cf.ThreadPoolExecutor(workers) as ex:
+            for jj in ex.map(lambda p: _page(path, q, p), range(2, n + 1)):
+                out += jj.get("data") or []
+    return out
 
 
 def num(x):
@@ -102,14 +107,14 @@ def fetch_iip():
 def fetch_asi():
     base = dict(classification_year=2008, sector_code="Combined")
     jobs = []
-    for i in ASI_IND:   # All-India by 2-digit NIC
+    for i in ASI_ALL:   # All-India by 2-digit NIC
         jobs.append(("nic", dict(base, indicator_code=i, state_code=99, nic_type="2-digit")))
-    for i in ASI_IND:   # each state, all industries
+    for i in ASI_ALL:   # each state, all industries
         jobs.append(("state", dict(base, indicator_code=i, nic_code=99999, nic_type="2-digit")))
     for i in ASI_STATE_NIC_IND:   # each state by 2-digit NIC
         jobs.append(("state_nic", dict(base, indicator_code=i, nic_type="2-digit")))
-    with cf.ThreadPoolExecutor(6) as ex:
-        res = list(ex.map(lambda j: (j[0], get("asi/getASIData", j[1])), jobs))
+    with cf.ThreadPoolExecutor(3) as ex:
+        res = list(ex.map(lambda j: (j[0], get("asi/getASIData", j[1], workers=3)), jobs))
 
     years, inds, nics = set(), {}, {}
     nic, state, state_nic = {}, {}, {}
@@ -145,6 +150,68 @@ def fetch_asi():
     )
 
 
+ASI_STATE_NIC3_IND = [19, 31, 2, 15, 45]   # GVA, persons engaged, factories in operation, output, wages
+
+
+def fetch_asi_detail(years):
+    """Finer ASI cuts: 3- and 4-digit industries (all-India) and states by 3-digit industry."""
+    base = dict(classification_year=2008, sector_code="Combined")
+    core = ",".join(map(str, ASI_IND))
+    jobs = {
+        "nic3": dict(base, indicator_code=core, state_code=99, nic_type="3-digit"),
+        "nic4": dict(base, indicator_code=core, state_code=99, nic_type="4-digit"),
+        "state_nic3": dict(base, indicator_code=",".join(map(str, ASI_STATE_NIC3_IND)), nic_type="3-digit"),
+    }
+    res = {}
+    for k, q in jobs.items():
+        t = time.time()
+        res[k] = get("asi/getASIData", q, workers=6)
+        print(f"  ASI {k}: {len(res[k])} rows {time.time()-t:.0f}s")
+
+    def arr(d):
+        return [d.get(y) for y in years]
+
+    def tree(rows, key):
+        out = {}
+        for r in rows:
+            k = key(r)
+            if k is None:
+                continue
+            d = out
+            for part in k[:-1]:
+                d = d.setdefault(part, {})
+            d.setdefault(k[-1], {})[r["year"]] = num(r["value"])
+        return out
+
+    def finish(d, depth):
+        if depth == 0:
+            return arr(d)
+        return {k: finish(v, depth - 1) for k, v in d.items()}
+
+    real = lambda c: c not in ("99999", "99998")
+    names = {}
+    for kind in ("nic3", "nic4", "state_nic3"):
+        for r in res[kind]:
+            if real(r["nic_code"]):
+                names[r["nic_code"]] = r["nic_description"].strip()
+    ind = lambda r: r["indicator"].strip()
+    nic = dict(
+        meta=dict(source="MoSPI, Annual Survey of Industries, NIC-2008 series (eSankhyiki API)", latest_year=years[-1]),
+        years=years,
+        nic3=[dict(code=c, name=names[c]) for c in sorted(c for c in names if len(c) == 3)],
+        nic4=[dict(code=c, name=names[c]) for c in sorted(c for c in names if len(c) == 4)],
+        india_nic3=finish(tree(res["nic3"], lambda r: (r["nic_code"], ind(r)) if real(r["nic_code"]) else None), 2),
+        india_nic4=finish(tree(res["nic4"], lambda r: (r["nic_code"], ind(r)) if real(r["nic_code"]) else None), 2),
+    )
+    state_nic3 = dict(
+        meta=dict(source=nic["meta"]["source"], latest_year=years[-1]),
+        years=years,
+        state_nic3=finish(tree(res["state_nic3"], lambda r: (r["state"].strip(), r["nic_code"], ind(r)) if real(r["nic_code"]) else None), 3),
+    )
+    # The API lists Rural and Urban sector codes but returned no ASI data for them (checked December 2026).
+    return nic, state_nic3
+
+
 REVISIONS = ["First Advance Estimates", "Second Advance Estimates", "Provisional Estimates",
              "First Revised Estimates", "Second Revised Estimates", "Third Revised Estimates",
              "Final Estimates", "Additional Revision"]
@@ -174,9 +241,10 @@ def write_if_changed(path, data):
         a, b = dict(old, meta=dict(old["meta"], fetched=None)), dict(data, meta=dict(data["meta"], fetched=None))
         if a == b:
             print(path.name, "unchanged")
-            return
+            return False
     path.write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False))
     print(path.name, "updated")
+    return True
 
 
 def main():
@@ -188,8 +256,15 @@ def main():
     asi = fetch_asi()
     asi["gdp_deflator"] = fetch_gdp_deflator()
     asi["meta"]["deflator_source"] = "MoSPI National Accounts, 2011-12 base: GDP at current / constant prices"
-    write_if_changed(OUT / "asi.json", asi)
+    changed = write_if_changed(OUT / "asi.json", asi)
     print("ASI:", asi["years"][0], "to", asi["years"][-1], len(asi["states"]), "states", f"{time.time()-t:.0f}s")
+    # The finer cuts are large (about 1,300 API pages), so refresh them only when the main ASI numbers
+    # change, when a file is missing, or when FULL=1 is set.
+    files = ["asi_nic.json", "asi_state_nic3.json"]
+    if changed or os.environ.get("FULL") == "1" or not all((OUT / f).exists() for f in files):
+        for f, d in zip(files, fetch_asi_detail(asi["years"])):
+            write_if_changed(OUT / f, d)
+        print("ASI detail done", f"{time.time()-t:.0f}s")
 
 
 if __name__ == "__main__":
