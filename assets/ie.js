@@ -24,6 +24,7 @@ IE.fmt=function(v,kind){
     case 'pp':return (v>0?'+':'')+v.toFixed(1).replace(/^-/,'−')+' pp';
     case 'idx':return v.toFixed(1);
     case 'rs':return (v<0?'−':'')+'₹'+IE.IN(Math.round(a));
+    case 'rs2':return (v<0?'−':'')+'₹'+a.toFixed(2);  // small rupee amounts, e.g. price per kWh
     case 'pop':
     case 'num':return a>=1e7?(v/1e7).toFixed(2)+' crore':a>=1e5?(v/1e5).toFixed(2)+' lakh':IE.IN(Math.round(v));
     case 'cr':return (v<0?'−':'')+(a>=1e5?'₹'+(a/1e5).toFixed(2)+' lakh cr':a>=100?'₹'+IE.IN(Math.round(a))+' cr':'₹'+a.toFixed(2)+' cr');
@@ -41,6 +42,7 @@ IE.tickFmt=function(kind,max,step){const dp=step==null?null:step>=1?0:step>=.1?1
   if(kind==='idx'||kind==='x')return d3.format(max<5?'.1f':'.0f');
   if(kind==='usd')return v=>(v<0?'−':'')+(max>=2000?'$'+d3.format(max<1e4?'.1f':',.0f')(Math.abs(v)/1000)+'bn':'$'+d3.format(',.0f')(Math.abs(v))+'m');
   if(kind==='ha')return v=>d3.format('.1f')(v);
+  if(kind==='rs2')return v=>'₹'+d3.format(dp==null?'.1f':'.'+Math.max(0,dp)+'f')(v);
   if(kind==='inrcr')return v=>'₹'+IE.IN(Math.round(v));
   if(kind==='usdma')return v=>'$'+d3.format(',.0f')(Math.abs(v))+'m';
   if(kind==='usdm')return v=>'$'+d3.format(',.0f')(v)+'m';
