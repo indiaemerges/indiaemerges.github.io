@@ -10,7 +10,7 @@
 .cod-int button:disabled{opacity:.45;cursor:default}
 .cod-int .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .cod-int .yearval{font-family:var(--disp,"IBM Plex Sans Condensed",sans-serif);font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
-.cod-int .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:4px 0 6px;font-size:15px}
+.cod-int .legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin:4px 0 8px;font-size:22.5px}
 .cod-int .legend span{display:inline-flex;align-items:center;gap:7px}
 .cod-int .plot{border:1px solid #262626;border-radius:12px;background:#0e0e0e;padding:14px 12px 8px}
 .cod-int svg{display:block;max-width:100%;overflow:visible}

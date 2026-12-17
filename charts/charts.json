@@ -1020,7 +1020,8 @@
     [
      "growth_ex_petroleum_pct",
      "Excluding petroleum products",
-     "#FFFFFF"
+     "#FFFFFF",
+     4.5
     ]
    ]
   }
