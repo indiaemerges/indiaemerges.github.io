@@ -983,5 +983,39 @@
    "unit": "US$ million, 2025-26; HS chapter totals",
    "lw": 330
   }
+ },
+ {
+  "date": "2026-12-17",
+  "file": "2026-12-17-export-growth.png",
+  "title": "India's exports have grown by more than 10% every month this financial year",
+  "topic": "Trade",
+  "subtitle": "Growth in India's merchandise exports on the same month a year earlier, %, April 2023 to November 2026. Pink bars are 2026-27; October and November are provisional.",
+  "caption": "India's merchandise exports rose 18.4% to $259.5 billion in April–September 2026, after growing just 2.6% in the same months a year earlier. Growth has been above 10% in every month of the financial year so far, and peaked at 45% in October, when exports hit a record $49.5 billion. Part of that jump is a low base: exports fell 12.5% in October 2025. Even so, petroleum product exports more than doubled that month, up 140%, and electronic goods rose 63%. November slowed to 11.2%, at $42.1 billion. Imports jumped even more that month, up 45.6%, widening the goods trade deficit to $49.6 billion.",
+  "alt": "Bar chart of year-on-year growth in India's monthly merchandise exports: April 2023 -12.8%, May 2023 -10.4%, June 2023 -18.8%, July 2023 -10.0%, August 2023 3.4%, September 2023 -2.8%, October 2023 5.8%, November 2023 -3.3%, December 2023 0.8%, January 2024 4.3%, February 2024 11.9%, March 2024 -0.6%, April 2024 15.0%, May 2024 10.9%, June 2024 3.3%, July 2024 -5.2%, August 2024 -14.1%, September 2024 -1.0%, October 2024 16.6%, November 2024 -5.3%, December 2024 -1.5%, January 2025 -2.6%, February 2025 -10.9%, March 2025 0.9%, April 2025 -3.9%, May 2025 -1.3%, June 2025 -1.4%, July 2025 13.2%, August 2025 5.6%, September 2025 5.9%, October 2025 -12.5%, November 2025 18.5%, December 2025 1.1%, January 2026 0.4%, February 2026 -0.9%, March 2026 -7.4%, April 2026 11.2%, May 2026 16.9%, June 2026 14.3%, July 2026 19.7%, August 2026 25.8%, September 2026 22.9%, October 2026 45.1%, November 2026 11.2%.",
+  "source": "DGCI&S via TradeStat (MEIDB monthly commodity-wise exports, April 2022 to September 2026, revised figures); commerce ministry quick estimates for October 2026 and press release for November 2026 (provisional); November imports and deficit as reported by Journal Arta",
+  "interactive": {
+   "type": "bars",
+   "data": "data/2026-12-17-export-growth.csv",
+   "x": "label",
+   "tip": "period",
+   "group": "fy",
+   "kind": "pct",
+   "overlay": true,
+   "series": [
+    [
+     "growth_earlier_pct",
+     "Earlier years",
+     "#6FD3EA"
+    ],
+    [
+     "growth_2026_27_pct",
+     "2026-27",
+     "#F590C6"
+    ]
+   ],
+   "ytitle": "% change on a year earlier",
+   "unit": "% change on the same month a year earlier",
+   "last_tick": true
+  }
  }
 ]

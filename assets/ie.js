@@ -214,12 +214,14 @@ IE.barChart=function(el,o){const S=AXS(el);
   const y=d3.scaleLinear().domain([Math.min(0,d3.min(all,p=>p[1])),Math.max(0,d3.max(all,p=>p[1]))]).nice(6).range([Ht-m.b,m.t]);
   if(o.valueLabels)y.domain([y.domain()[0],Math.max(0,d3.max(all,p=>p[1]))*1.14]).nice(6);
   const ticks=y.ticks(6),tf=IE.tickFmt(o.kind,Math.max(Math.abs(y.domain()[0]),Math.abs(y.domain()[1])),ticks.length>1?ticks[1]-ticks[0]:null);m.l=Math.max(44,d3.max(ticks,t=>tf(t).length)*(S>1?9.6:8.6)*S+10)+(yT?24*S:0);
-  const x=d3.scaleBand().domain(d3.range(a,b+1)).range([m.l,W-m.r]).paddingInner(bars.length>1?.22:.18),xc=i=>x(i)+x.bandwidth()/2;
-  const xi=d3.scaleBand().domain(d3.range(Math.max(1,bars.length))).range([0,x.bandwidth()]).paddingInner(bars.length>1?.08:0);
+  /* o.overlay: series share one slot (e.g. one colour per period, with nulls elsewhere) instead of sitting side by side */
+  const NB=o.overlay?1:Math.max(1,bars.length);
+  const x=d3.scaleBand().domain(d3.range(a,b+1)).range([m.l,W-m.r]).paddingInner(NB>1?.22:.18),xc=i=>x(i)+x.bandwidth()/2;
+  const xi=d3.scaleBand().domain(d3.range(NB)).range([0,x.bandwidth()]).paddingInner(NB>1?.08:0);
   const svg=d3.select(el).append('svg').attr('width',W).attr('height',Ht).attr('role','img').attr('aria-label',o.label||'Bar chart');watermark(svg,o,false);
   yAxis(svg,y,ticks,tf,m,W);bands(svg.append('g'),xc,m.t,Ht-m.b,o.bands,x.step(),a,b);
   const bw=Math.max(1,xi.bandwidth()),rx=Math.min(2,bw/3);
-  bars.forEach((s,k)=>svg.append('g').selectAll('rect').data(s.pts).join('rect').attr('x',p=>x(p[0])+xi(k)).attr('width',bw)
+  bars.forEach((s,k)=>svg.append('g').selectAll('rect').data(s.pts).join('rect').attr('x',p=>x(p[0])+xi(o.overlay?0:k)).attr('width',bw)
     .attr('y',p=>Math.min(y(0),y(p[1]))).attr('height',p=>Math.max(1,Math.abs(y(p[1])-y(0)))).attr('rx',rx).attr('fill',s.color));
   svg.append('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y(0)).attr('y2',y(0)).attr('stroke','#fff').attr('stroke-opacity',.7);
   if(o.valueLabels&&bars.length===1){const vf=v=>IE.fmt(v,o.kind).replace(/ ha$/,''),fs=(W>640?17:13)*S,lw0=d3.max(bars[0].pts,p=>vf(p[1]).length)*fs*.62+4,cxf=p=>x(p[0])+xi(0)+bw/2,pl=bars[0].pts[bars[0].pts.length-1];let keep=[],lx=-Infinity;bars[0].pts.forEach(p=>{if(cxf(p)-lx>=lw0){keep.push(p);lx=cxf(p);}});if(keep[keep.length-1]!==pl){keep=keep.filter(p=>cxf(pl)-cxf(p)>=lw0);keep.push(pl);}svg.append('g').selectAll('text').data(keep).join('text').attr('x',p=>Math.max(m.l+vf(p[1]).length*fs*.31+4,x(p[0])+xi(0)+bw/2)).attr('y',p=>d3.min(bars[0].pts.filter(q=>Math.abs(cxf(q)-cxf(p))<lw0/2+bw/2),q=>y(Math.max(0,q[1])))-7).attr('text-anchor','middle').attr('font-size',fs).attr('font-weight',600).style('fill','#fff').text(p=>vf(p[1]));}
