@@ -1025,5 +1025,44 @@
     ]
    ]
   }
+ },
+ {
+  "date": "2026-12-18",
+  "file": "2026-12-18-delhi-ebuses.png",
+  "topic": "Transport",
+  "title": "Three in four of Delhi's public buses are now electric",
+  "subtitle": "Electric buses and all public buses run by the DTC and the Delhi Transport Department (cluster scheme), January 2022 to October 2026. Filled dots are official figures; hollow dots are numbers announced at flag-off ceremonies.",
+  "caption": "Delhi got its first electric bus in January 2022. By October 2026 it had 5,238 of them out of 6,988 public buses, or 75%. The total fleet shrank on the way: from 7,379 buses in January 2023 to 5,216 in October 2025, as old CNG buses were retired faster than e-buses arrived. It has grown by about 1,800 since. There are no official totals between December 2023 and October 2025, so the dotted line only joins the two ends. Announced counts can run ahead of official ones: the December 2023 flag-off claimed 1,300 e-buses, the Economic Survey counted 1,249. Three rounded figures are left out: 'more than 5,000' e-buses and 'around 6,800' buses in August 2026, and 'about 5,400' e-buses out of 7,088 at an unconfirmed date.",
+  "alt": "Line chart of Delhi's public bus fleet, 2022 to 2026. E-buses: 2022-01-17 1; 2022-03-31 2; 2023-01-02 300; 2023-03-31 300; 2023-09-05 800; 2023-12-14 1,300; 2023-12-31 1,249; 2024-07-30 1,970; 2025-04-30 2,150; 2025-10-15 3,317; 2026-01-01 3,535; 2026-03-31 4,338; 2026-07-08 4,845; 2026-09-23 5,088; 2026-10-13 5,238. Total public buses: 2023-01-02 7,379; 2023-09-05 7,135; 2023-12-31 7,187; 2025-10-15 5,216; 2026-01-01 5,447; 2026-03-31 6,100; 2026-10-13 6,988. Filled dots are official figures, hollow dots flag-off announcements.",
+  "source": "Economic Survey of Delhi 2022-23, 2023-24 and 2025-26; CAG Performance Audit of DTC (2024); DTC, Induction plan of buses in Delhi (January 2026); Delhi government statements and flag-off announcements as reported by PTI, ANI and others. Coverage is DTC plus cluster / Transport Department buses; the 2022 totals cover the DTC only and are left out.",
+  "interactive": {
+   "type": "tline",
+   "data": "data/2026-12-18-delhi-ebuses.csv",
+   "key": "series",
+   "date": "date",
+   "value": "buses",
+   "tier": "tier",
+   "src": "source",
+   "series": [
+    [
+     "total",
+     "Total public buses",
+     "#FFFFFF",
+     "Total"
+    ],
+    [
+     "ebuses",
+     "E-buses",
+     "#6FD3EA",
+     "E-buses"
+    ]
+   ],
+   "gapDays": 365,
+   "ytitle": "Number of buses",
+   "unit": "DTC and cluster / Transport Department buses",
+   "offName": "Official figure",
+   "annName": "Flag-off announcement",
+   "gapName": "No data in between"
+  }
  }
 ]

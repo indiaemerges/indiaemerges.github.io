@@ -13,6 +13,7 @@ async function build(box){
   if(!rows||!rows.length)return;
   if(spec.type==='rank')return rank(box,spec,rows);
   if(spec.type==='line')return line(box,spec,rows);
+  if(spec.type==='tline')return tline(box,spec,rows);
   if(spec.type==='dumbbell')return dumb(box,spec,rows);
   if(spec.type==='map')return map(box,spec,rows);
   if(spec.type==='dots')return dots(box,spec,rows);
@@ -67,6 +68,51 @@ function rank(box,spec,rows){
     IE.rankBars(plot,{items:list,keep:true,kind:spec.kind||'pct',vname:spec.vname||'Value',unit:spec.unit,label:spec.title||'Chart',rh:window.innerWidth<640?26:28});
   }
   controls();draw();box.classList.add('ready');
+  let t,lw=window.innerWidth;window.addEventListener('resize',()=>{if(window.innerWidth===lw)return;lw=window.innerWidth;clearTimeout(t);t=setTimeout(draw,180);});
+}
+/* Dated points at irregular intervals, no controls. The CSV is long: one row per point.
+   spec {type:'tline', data, key (series column), date (YYYY-MM-DD column), value, tier (column; 'official' draws a filled dot, anything else a ring),
+         src (column shown in the tooltip), series:[[key,name,colour,short]], gapDays (longer gaps are drawn dotted, default 365),
+         ytitle, unit, offName, annName, gapName (legend entries)} */
+function tline(box,spec,rows){
+  const plot=box.querySelector('.cod-plot'),lg=box.querySelector('.cod-legend'),gap=(spec.gapDays||365)*864e5;
+  const pd=s=>{const [y,m,d]=s.split('-');return new Date(+y,+m-1,+d);};
+  const S=spec.series.map(s=>({name:s[1],color:s[2],short:s[3]||s[1],pts:rows.filter(r=>r[spec.key]===s[0]&&r[spec.value]!==''&&r[spec.value]!=null)
+    .map(r=>({d:pd(r[spec.date]),v:+r[spec.value],off:r[spec.tier]==='official',src:spec.src?r[spec.src]:''})).sort((a,b)=>a.d-b.d)})).filter(s=>s.pts.length);
+  const ring='<i class="sw" style="background:none;border:2px solid #ddd;border-radius:50%"></i>',dot='<i class="sw" style="background:#ddd;border-radius:50%"></i>';
+  lg.innerHTML=S.map(s=>'<span>'+IE.sw(s.color,1)+IE.esc(s.name)+' <b>'+IE.IN(s.pts[s.pts.length-1].v)+'</b></span>').join('')
+    +'<span>'+dot+IE.esc(spec.offName||'Official figure')+'</span><span>'+ring+IE.esc(spec.annName||'Announcement')+'</span>'
+    +(spec.gapName?'<span><i class="sw ln" style="background:repeating-linear-gradient(90deg,#ddd 0 3px,transparent 3px 7px)"></i>'+IE.esc(spec.gapName)+'</span>':'');
+  function draw(){
+    const A=IE.AXS(plot),W=plot.clientWidth||600,wide=W>640,Ht=wide?460:360;plot.textContent='';
+    const all=S.flatMap(s=>s.pts),y=d3.scaleLinear().domain([0,d3.max(all,p=>p.v)]).nice(5),ticks=y.ticks(5);
+    const fsE=(wide?15:13)*A,labs=S.map(s=>s.short+' '+IE.IN(s.pts[s.pts.length-1].v));
+    const m={t:14,b:34*A,r:wide?d3.max(labs,l=>l.length)*fsE*.56+22:14,l:d3.max(ticks,t=>IE.IN(t).length)*9.6*A+14+(spec.ytitle?24*A:0)};
+    y.range([Ht-m.b,m.t]);
+    const d0=d3.min(all,p=>p.d),d1=d3.max(all,p=>p.d),x=d3.scaleTime().domain([new Date(d0.getFullYear(),0,1),d1]).range([m.l+10,W-m.r-10]);
+    const svg=d3.select(plot).append('svg').attr('width',W).attr('height',Ht).attr('role','img').attr('aria-label',spec.title||'Line chart');IE.watermark(svg,{},false);
+    const gg=svg.append('g').attr('class','gridl');ticks.forEach(t=>gg.append('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y(t)).attr('y2',y(t)));
+    const ya=svg.append('g').attr('class','axis');ticks.forEach(t=>ya.append('text').attr('x',m.l-8).attr('y',y(t)+5*A).attr('text-anchor','end').text(IE.IN(t)));
+    if(spec.ytitle)svg.append('text').attr('class','axis-title').attr('transform','translate('+(14*A)+','+((m.t+Ht-m.b)/2)+') rotate(-90)').attr('text-anchor','middle').attr('font-size',15*A).style('fill','#bbb').text(spec.ytitle);
+    const xa=svg.append('g').attr('class','axis');
+    for(let yr=d0.getFullYear();yr<=d1.getFullYear();yr++){const a=new Date(yr,0,1),xm=x(new Date(yr,6,1));
+      xa.append('line').attr('x1',x(a)).attr('x2',x(a)).attr('y1',Ht-m.b).attr('y2',Ht-m.b+6).attr('stroke','#666');
+      xa.append('text').attr('x',xm).attr('y',Ht-m.b+22*A).attr('text-anchor','middle').text(wide?yr:"'"+String(yr).slice(2));}
+    svg.append('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y(0)).attr('y2',y(0)).attr('stroke','#888');
+    const r=wide?6:5;
+    S.forEach(s=>{for(let i=1;i<s.pts.length;i++){const a=s.pts[i-1],b=s.pts[i],far=b.d-a.d>gap;
+        svg.append('line').attr('x1',x(a.d)).attr('y1',y(a.v)).attr('x2',x(b.d)).attr('y2',y(b.v)).attr('stroke',s.color).attr('stroke-width',far?2.5:3).attr('stroke-linecap','round').attr('stroke-dasharray',far?'2 7':null);}
+      s.pts.forEach(p=>svg.append('circle').attr('cx',x(p.d)).attr('cy',y(p.v)).attr('r',r).attr('stroke',s.color).attr('stroke-width',2.5).style('fill',p.off?s.color:'var(--bg,#000)'));});
+    if(wide){const L=S.map((s,k)=>{const e=s.pts[s.pts.length-1];return {k,x:x(e.d),y:y(e.v)};}).sort((a,b)=>a.y-b.y);
+      for(let i=1;i<L.length;i++)if(L[i].y-L[i-1].y<fsE*1.2)L[i].y=L[i-1].y+fsE*1.2;
+      L.forEach(l=>svg.append('text').attr('x',l.x+r+8).attr('y',l.y).attr('dy','.35em').attr('font-size',fsE).attr('font-weight',600).style('fill','#fff').text(labs[l.k]));}
+    const D=d=>d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear();
+    S.forEach(s=>s.pts.forEach(p=>{const show=ev=>IE.tip.show('<div class="t">'+IE.esc(D(p.d))+'</div><div class="r"><span>'+IE.sw(s.color,1)+IE.esc(s.name)+'</span><b>'+IE.IN(p.v)+'</b></div>'
+        +'<div class="m">'+(p.off?'Official: ':'Announcement: ')+IE.esc(p.src)+'</div>'+(spec.unit?'<div class="m">'+IE.esc(spec.unit)+'</div>':''),ev);
+      svg.append('circle').attr('cx',x(p.d)).attr('cy',y(p.v)).attr('r',14).attr('fill','transparent').style('cursor','pointer')
+        .on('mouseenter',show).on('touchstart',show,{passive:true}).on('mouseleave',()=>IE.tip.hide());}));
+  }
+  draw();box.classList.add('ready');
   let t,lw=window.innerWidth;window.addEventListener('resize',()=>{if(window.innerWidth===lw)return;lw=window.innerWidth;clearTimeout(t);t=setTimeout(draw,180);});
 }
 /* Plain line chart over months, no controls.
