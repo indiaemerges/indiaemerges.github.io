@@ -195,7 +195,7 @@ function hbar(box,spec,rows){
       g.append('text').attr('x',0).attr('y',y0+18).attr('font-size',16).attr('font-weight',600).text(d.name);
       const x0=Math.min(x(0),x(d.v)),bw=Math.max(2,Math.abs(x(d.v)-x(0)));
       if(d.segs){let c0=0;d.segs.forEach((sg,k)=>{const xa=x(c0),xb=x(c0+sg.v);c0+=sg.v;g.append('rect').attr('x',xa+(k?1:0)).attr('y',y0+26).attr('width',Math.max(1,xb-xa-(k?1:0))).attr('height',22).attr('rx',3).attr('fill',sg.color);
-        const lb=[sg.label,sg.label.replace(/ \d+%$/,'')].find(t=>t&&xb-xa>t.length*7.5+10);if(lb)g.append('text').attr('x',xa+5).attr('y',y0+42).attr('font-size',13).attr('font-weight',600).style('fill','#111').text(lb);});}
+        const lb=[sg.label,sg.label.replace(/ \d+%$/,''),sg.label.replace(/ · .*$/,'')].find(t=>t&&xb-xa>t.length*7.5+10);if(lb)g.append('text').attr('x',xa+5).attr('y',y0+42).attr('font-size',13).attr('font-weight',600).style('fill','#111').text(lb);});}
       else g.append('rect').attr('x',x0).attr('y',y0+26).attr('width',bw).attr('height',22).attr('rx',3).attr('fill',d.color);
       if(TOP)g.append('text').attr('x',W-4).attr('y',y0+18).attr('text-anchor','end').attr('font-size',16).attr('font-weight',600).text(L(d));
       else if(!spec.noval)g.append('text').attr('x',d.v<0?x(d.v)-6:x(d.v)+6).attr('y',y0+43).attr('text-anchor',d.v<0?'end':'start').attr('font-size',16).attr('font-weight',600).text(L(d));
