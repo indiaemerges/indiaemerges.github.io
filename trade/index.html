@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>India Trade Dashboard · indiaemerges</title>
-<meta name="description" content="What India exports and imports: every HS chapter, every financial year since 2017-18, in US dollars and rupees, from the Commerce Ministry's TradeStat database.">
+<meta name="description" content="What India exports and imports: every HS chapter, every financial year since 2017-18, in US dollars and rupees, and how the mix has changed since 1988.">
 <link rel="canonical" href="https://indiaemerges.com/trade/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,13 +24,13 @@
   <header class="top">
     <a class="home" href="/">← <span class="fl">india</span><span class="em">emerges</span></a>
     <h1>India Trade Dashboard</h1>
-    <p class="sub">What India sells to the world and buys from it: merchandise exports and imports for every product chapter, each financial year since 2017-18.</p>
+    <p class="sub">What India sells to the world and buys from it: merchandise exports and imports for every product chapter, each financial year since 2017-18, and how the mix has changed since 1988.</p>
     <p class="asof" id="asof"></p>
     <nav class="tabs" id="tabs" aria-label="Views"></nav>
   </header>
   <div class="bar" id="bar"></div>
   <main id="main"><p class="empty">Loading data…</p></main>
-  <footer class="sitefoot">An <a href="/">indiaemerges.com</a> dashboard · Data: Department of Commerce, TradeStat Export Import Data Bank (DGCI&amp;S), annual, 2-digit HS chapters · Goods only; services trade is not included</footer>
+  <footer class="sitefoot">An <a href="/">indiaemerges.com</a> dashboard · Data: Department of Commerce, TradeStat Export Import Data Bank (DGCI&amp;S), annual, 2-digit HS chapters; UN Comtrade for 1988 to 2016 · Goods only; services trade is not included</footer>
 </div>
 <div id="tip" role="status"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
@@ -52,7 +52,7 @@ const CH=D.chapters,SEC=D.sections.map(([k,n])=>({k,n})),SECN={};SEC.forEach(s=>
 const C={x:'#6FD3EA',m:'#F590C6',b:'#F3E67C'};
 const FLOWS=[['x','Exports'],['m','Imports'],['b','Balance']],FLN={x:'Exports',m:'Imports',b:'Trade balance'};
 const SPAL=['#6FD3EA','#F590C6','#F3E67C','#A99AF5','#8FE39A','#F7A873','#FFFFFF','#4FA3B8','#C76A9E','#B9AE5A'];
-const st=Object.assign({cur:'usd',flow:'x',year:LAST,cmp:LAST-1,sec:'',hs:'85',all:false,mix:'v'},IE.store.get('ie-trade',{}));
+const st=Object.assign({cur:'usd',flow:'x',year:LAST,cmp:LAST-1,sec:'',hs:'85',all:false,mix:'v',hf:'x',ho:'s',hc:''},IE.store.get('ie-trade',{}));
 if(st.year>LAST)st.year=LAST;if(st.cmp>LAST)st.cmp=LAST-1;
 const save=()=>IE.store.set('ie-trade',st);
 const usd=()=>st.cur==='usd',K=()=>usd()?'usd':'cr',UNIT=()=>usd()?'US$, current prices':'₹, current prices';
@@ -71,10 +71,10 @@ function tile(k,v,b){return h('div',{class:'tile',html:'<div class="k">'+k+'</di
 const chg=(a,b,word)=>{const g=gr(a,b);return g==null?'':(g>=0?'Up ':'Down ')+IE.fmt(Math.abs(g),'pct')+' on '+word;};
 const curCtl=()=>bar.appendChild(IE.ctl('Currency',IE.seg([['usd','US dollars'],['inr','Rupees']],st.cur,v=>{st.cur=v;save();render();})));
 const yearSel=(lab,key,extra)=>IE.ctl(lab,IE.sel((extra||[]).concat(Y.map((y,i)=>[String(i),y])).reverse(),String(st[key]),v=>{st[key]=+v;save();render();}));
-const VIEWS=[['overview','Overview'],['categories','By category'],['chapters','By product']];
+const VIEWS=[['overview','Overview'],['categories','By category'],['chapters','By product'],['since-1988','Since 1988']];
 const R=IE.router(VIEWS,'overview',render);
 function render(){R.tabs(document.getElementById('tabs'));bar.textContent='';main.textContent='';
-  ({overview,categories,chapters})[R.get()]();}
+  ({overview,categories,chapters,'since-1988':since1988})[R.get()]();}
 
 /* ================= Overview ================= */
 function overview(){
@@ -166,6 +166,41 @@ function chapters(){
   }
   prof();
 }
+
+/* ================= Since 1988: every chapter's share of exports or imports ================= */
+const GCOL={tex:['#F590C6','Clothing &|textiles','Textiles'],food:['#8FE39A','Farm &|food','Food'],gem:['#F3E67C','Gems &|gold'],met:['#FFFFFF','Metals,|minerals'],oth:['#8E949A','Other'],chem:['#A99AF5','Chemicals,|pharma,|plastics'],fuel:['#F7A873','Fuels'],eng:['#6FD3EA','Machinery,|electronics,|vehicles']};
+let L88=null;
+async function since1988(){
+  if(!L88){main.innerHTML='<p class="empty">Loading data…</p>';
+    try{L88=await fetch('data/hs2_since_1988.json').then(r=>{if(!r.ok)throw new Error();return r.json();});}
+    catch(e){if(R.get()==='since-1988')main.innerHTML='<p class="empty">The data file did not load. Reload the page to try again.</p>';return;}
+    if(R.get()!=='since-1988')return;main.textContent='';bar.textContent='';}
+  const Q=L88,YY=Q.years,n=YY.length-1,GN=Object.fromEntries(Q.groups),NM=Object.fromEntries(CH.map(c=>[c.hs,c.name]));
+  const FL={export:'exports',import:'imports'},fk=st.hf==='m'?'import':'export',word=FL[fk];
+  const cats=CH.map(c=>({key:c.hs,n:c.name,g:GN[Q.group_of[c.hs]],s:Q[fk][c.hs]})),find=k=>cats.find(c=>c.key===k)||null;
+  const ticks=['1990','1995','2000','2005','2010','2015','2020-21','2025-26'].filter(y=>YY.includes(y)).map(y=>[y,y.slice(0,4)]);
+  const bySec=Q.groups.map(([,g])=>({group:g,items:cats.filter(c=>c.g===g).map(c=>[c.key,c.key+' · '+c.n])}));
+  bar.appendChild(IE.ctl('Show',IE.seg([['x','Exports'],['m','Imports']],st.hf,v=>{st.hf=v;save();render();})));
+  bar.appendChild(IE.ctl('Order',IE.seg([['s','By sector'],['r','Largest first, each year']],st.ho,v=>{st.ho=v;save();render();})));
+  const pick=IE.sel([['','All 98 categories']].concat(bySec),st.hc,v=>set(v,true));bar.appendChild(IE.ctl('Trace a category',pick));
+  const c1=card('Every category\'s share of India\'s '+word+', 1988 to '+YY[n]);
+  if(st.ho==='r')c1.appendChild(IE.legend(Q.groups.map(([k,g])=>({name:g,color:GCOL[k][0]}))));
+  const read=h('div',{class:'legend rib-read'});c1.appendChild(read);
+  const rib=IE.ribbonChart(plot(c1),{years:YY,cats,groups:Q.groups.map(([k,g])=>[g].concat(GCOL[k])),ranked:st.ho==='r',ticks,split:{at:Q.split,a:'UN Comtrade',b:'TradeStat'},
+    yTitle:'Share of goods '+word,label:'Share of India\'s goods '+word+' by HS chapter',readout:read,hint:'Hover over or tap a ribbon to trace it',sel:find(st.hc),onSel:c=>set(c?c.key:'')});
+  c1.appendChild(h('p',{class:'note',style:'margin:10px 0 0',text:'Each ribbon is one of the 98 HS chapters; its thickness is its share of goods '+word+' by value. '+(st.ho==='r'?'Each year the largest category is at the top, so crossing ribbons show one overtaking another.':'Percentages at the right are sector shares in '+YY[n]+'. Clothing and textiles include leather and footwear.')+' From 2017 the years are financial years, so 2025 means 2025-26.'}));
+  const box=h('div',{style:'margin-top:18px'});main.appendChild(box);
+  /* the traced category (or electronics, to start with) as a share of exports and of imports */
+  function prof(){box.textContent='';const k=st.hc||'85',nm=NM[k],c=card(nm+': share of exports and imports, 1988 to '+YY[n],null,box);
+    const S=[['Share of exports','export',C.x],['Share of imports','import',C.m]].map(([name,f,color])=>({name,color,pts:YY.map((_,i)=>[i,Q[f][k][i]])}));
+    c.appendChild(IE.legend(S,1));IE.lineChart(plot(c),{labels:YY,series:S,kind:'pct2',unit:'% of all goods exports or imports',yTitle:'Share of total',align:i=>+YY[i].slice(0,4),steps:IE.YEAR_STEPS,tickLabel:i=>YY[i].slice(0,4),endLabels:false,label:nm+': share of exports and imports',
+      bands:[{from:YY.indexOf(Q.split),to:n,label:'TradeStat',op:.05}]});
+    if(!st.hc)c.appendChild(h('p',{class:'note',style:'margin:10px 0 0',text:'Trace a category above to see it here.'}));}
+  function set(k,fromMenu){st.hc=k;save();if(fromMenu)rib.show(find(k));else pick.value=k;prof();}
+  prof();
+  const src=card('About these figures');src.style.marginTop='18px';src.appendChild(h('p',{class:'note',style:'margin:0',html:SRC88}));
+}
+const SRC88='TradeStat (DGCI&amp;S), the primary source, starts in 2017-18. The years 1988 to 2016 come from UN Comtrade, as reported by India, and the dashed line marks the change. Shares are calculated from published US$ values, and in every year the chapters add up to the published total.</p><p class="note"><b>Years.</b> TradeStat uses financial years (April to March). Comtrade\'s years are a mix: 2000 to 2002, 2004, 2005 and 2007 are stated as calendar years, 2006 as April to March, and the others are not stated or unclear.</p><p class="note"><b>How well the sources match.</b> Where both cover a year (2017 onwards), nearly all shares differ by less than 1 percentage point. The largest gaps are in fuels and in gems and gold: up to 2.2 points for exports (2021-22) and 3.1 points for imports (2020-21).</p><p class="note"><b>Classification.</b> HS chapters were revised several times over the period, so small shifts can be reclassification. Project goods (98) are separate only in TradeStat; Comtrade has no chapter 98, and its unclassified goods (99) are larger, so compare the two together. A few small chapters have no figure in some early years.';
 render();
 })();
 </script>

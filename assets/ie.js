@@ -559,9 +559,85 @@ IE.mapChart=function(el,o){
       .attr('paint-order','stroke').attr('stroke',dark?'none':'#000').attr('stroke-width',3).attr('stroke-linejoin','round').style('fill',dark?'#000':'#fff').text(d.t);});
 };
 
+/* ---------- ribbons: every category's share of a total, stacked to 100% through time ----------
+   o: {years, cats:[{n, g, s:[% per year], key, short (name to use inside the ribbon)}], groups:[[sector, colour, 'label|on lines', 'one-line label for when the band is thin']] top to bottom, ranked (re-order by size every year),
+       ticks:[year or [year, label]], split:{at, a, b} (change of source), yTitle, label, readout (element for the traced category), hint, sel, onSel(cat)}
+   Hover, tap or the arrow keys trace one ribbon. Returns {show(cat)}. */
+IE.ribShare=v=>v==null?'no data':v===0?'0%':v<.01?'<0.01%':v<.1?v.toFixed(2)+'%':v.toFixed(1)+'%';
+IE.ribbonChart=function(el,o){
+  const Y=o.years,N=Y.length,F=IE.ribShare,mean=c=>d3.mean(c.s,v=>v||0),lg=o.readout,C=[];
+  o.groups.forEach(g=>o.cats.filter(c=>c.g===g[0]).sort((a,b)=>mean(b)-mean(a)).forEach((c,k)=>{c.col=d3.interpolateRgb(g[1],'#000')([0,.24,.1,.34][k%4]);c.w=mean(c)>.6?.9:.25;c.b=[];C.push(c);}));
+  for(let j=0;j<N;j++){let t=0;(o.ranked?[...C].sort((a,b)=>(b.s[j]||0)-(a.s[j]||0)):C).forEach(c=>{c.b[j]=[t,t+=c.s[j]||0];});}
+  let sel=o.sel||null;
+  csvOf(el,['Category','Sector'].concat(Y.map(y=>y+' (% share)')),C.map(c=>[c.key?c.key+' '+c.n:c.n,c.g].concat(c.s)));
+  if(lg)lg.setAttribute('aria-live','polite');
+  el.textContent='';const S=AXS(el),W=el.clientWidth||600,ph=W<640,H=o.height||(ph?600:720),ax=14*S,fs=ph?14.5:S>1?20:18,m={t:ph?24:28,r:ph?(o.ranked?134:122):o.ranked?272:S>1?190:200,b:ph?56:ax+18,l:ph?(S>1?56:44):ax*2.5+48},end=H-m.b;
+  const x=d3.scaleLinear([0,N-1],[m.l,W-m.r]),y=d3.scaleLinear([0,100],[m.t,end]);
+  const svg=d3.select(el).append('svg').attr('width',W).attr('height',H).attr('role','img').attr('tabindex',0).attr('aria-label',(o.label||'Chart')+'. Use the up and down arrow keys to trace a category.').style('touch-action','pan-y').style('cursor','pointer').on('pointerdown',function(){this.style.outline='none';}).on('blur',function(){this.style.outline='';});
+  const area=d3.area().x((d,j)=>x(j)).y0(d=>y(d[0])).y1(d=>y(d[1])).curve(o.ranked?d3.curveBumpX:d3.curveMonotoneX);
+  const paths=svg.append('g').selectAll('path').data(o.ranked?[...C].sort((a,b)=>mean(a)-mean(b)):C).join('path').attr('d',c=>area(c.b)).attr('fill',c=>c.col);
+  watermark(svg,o,false);svg.select('.wm').attr('x',(m.l+W-m.r)/2).style('fill','rgba(0,0,0,.2)');
+  /* category names inside ribbons that stay thick enough; when sectors are named at the right, a one-category sector needs no second name */
+  const mc=document.createElement('canvas').getContext('2d');mc.font='600 '+fs+'px "IBM Plex Sans"';const names=svg.append('g').attr('font-size',fs).attr('font-weight',600).style('pointer-events','none');
+  const cut=o.split?Y.indexOf(o.split.at):-1;
+  C.forEach(c=>{if(!o.ranked&&C.filter(d=>d.g===c.g).length<2)return;const k=Math.ceil((mc.measureText(c.short||c.n).width+16)/(x(1)-x(0)));let best=null;
+    for(let a=0;a+k<N;a++){if(a<cut&&a+k>=cut)continue;const q=c.b.slice(a,a+k+1),t=y(d3.max(q,d=>d[0])),b=y(d3.min(q,d=>d[1]));if(!best||b-t>best.h+.5)best={h:b-t,x:x(a+k/2),y:(t+b)/2};}
+    if(best&&best.h>=fs*1.12)names.append('text').datum(c).attr('x',best.x).attr('y',best.y+fs*.35).attr('text-anchor','middle').style('fill','#000').text(c.short||c.n);});
+  /* latest shares at the right: by sector, or the largest categories when ranked */
+  const lh=fs*1.17,sum=g=>d3.sum(C.filter(c=>c.g===g),c=>c.s[N-1]||0),mid=g=>{const q=C.filter(c=>c.g===g);return (y(q[0].b[N-1][0])+y(q[q.length-1].b[N-1][1]))/2;};
+  const spread=L=>{if(L.length)L[0].y=Math.max(L[0].y,m.t-2+L[0].h/2);for(let i=1;i<L.length;i++)L[i].y=Math.max(L[i].y,L[i-1].y+(L[i-1].h+L[i].h)/2+2);let lim=end+4;for(let i=L.length-1;i>=0;i--){L[i].y=Math.min(L[i].y,lim-L[i].h/2);lim=L[i].y-L[i].h/2-2;}return L;};
+  const t=svg.append('g').attr('font-size',fs),wrap=s=>{if(!ph)return [s];const out=[''];s.split(' ').forEach(w=>{const c=out[out.length-1];if(c&&(c+' '+w).length>14)out.push(w);else out[out.length-1]=c?c+' '+w:w;});return out;};
+  const R=o.ranked?C.filter(c=>c.s[N-1]>=(ph?4:1.9)).sort((a,b)=>a.b[N-1][0]-b.b[N-1][0]).map(c=>{const L=wrap(c.n);return {c,L,v:c.s[N-1],y:(y(c.b[N-1][0])+y(c.b[N-1][1]))/2,h:lh*L.length};})
+    :o.groups.map(g=>{let L=(g[2]||g[0]).split('|');if(g[3]&&y(sum(g[0]))-y(0)<lh*L.length)L=[g[3]];return {L,v:sum(g[0]),y:mid(g[0]),h:lh*L.length};});
+  spread(R).forEach(l=>l.L.forEach((s,i)=>{const e=(l.c?names:t).append('text').attr('x',W-m.r+9).attr('y',l.y-l.h/2+lh*(i+.78)).text(s).attr('font-weight',400);if(l.c)e.datum(l.c);if(i===l.L.length-1)e.append('tspan').attr('font-weight',600).text(' '+F(l.v));}));
+  const A=svg.append('g').attr('class','axis');
+  [0,25,50,75,100].forEach(v=>A.append('text').attr('x',m.l-8).attr('y',y(100-v)+ax*.35).attr('text-anchor','end').text(v+'%'));
+  /* phones turn the labels upright so that every tick keeps its label */
+  (o.ticks||[Y[0],Y[N-1]]).forEach(q=>{const l=Array.isArray(q)?q:[q,q],X=x(Y.indexOf(l[0]));A.append('line').attr('x1',X).attr('x2',X).attr('y1',end).attr('y2',end+6).attr('stroke','#fff');
+    const e=A.append('text').text(l[1]);if(ph)e.attr('transform','translate('+(X+5.5)+','+(end+11)+') rotate(-90)').attr('text-anchor','end').style('font-size','16px');else e.attr('x',X).attr('y',H-4).attr('text-anchor','middle');});
+  if(!ph&&o.yTitle)A.append('text').attr('transform','translate('+(ax+1)+','+(m.t+end)/2+') rotate(-90)').attr('text-anchor','middle').text(o.yTitle);
+  if(cut>0){const X=x(cut-.5),f=ph?12:15,g=svg.append('g').attr('font-size',f).attr('opacity',.8).style('pointer-events','none');g.append('line').attr('x1',X).attr('x2',X).attr('y1',m.t).attr('y2',end).attr('stroke','#000').attr('stroke-width',1.5).attr('stroke-dasharray','5 5');
+    g.append('text').attr('x',X-6).attr('y',m.t-8).attr('text-anchor','end').text(o.split.a);g.append('text').attr('x',X+6).attr('y',m.t-8).text(o.split.b);}
+  const rule=svg.append('line').attr('y1',m.t).attr('y2',end).attr('stroke','#fff').style('display','none').style('pointer-events','none');
+  function show(c){paths.attr('opacity',d=>!c||d===c?1:.2).attr('stroke',d=>c&&d===c?'#fff':'#000').attr('stroke-width',d=>c&&d===c?1.6:d.w);if(c)paths.filter(d=>d===c).raise();names.selectAll('text').attr('opacity',d=>!c||d===c?1:.15);
+    if(lg)lg.innerHTML=c?'<span>'+IE.sw(c.col)+'<b>'+esc(c.n)+'</b></span><span>'+esc(F(c.s[0]))+' in '+Y[0]+' → '+esc(F(c.s[N-1]))+' in '+Y[N-1]+'</span>':'<span>'+esc(o.hint||'Hover over or tap a ribbon to trace it')+'</span>';}
+  const pick=c=>{sel=c;if(o.onSel)o.onSel(c);};
+  const at=ev=>{const p=d3.pointer(ev,svg.node());if(p[0]<m.l||p[0]>W-m.r||p[1]<m.t||p[1]>end)return null;const u=x.invert(p[0]),v=y.invert(p[1]),a=Math.min(N-2,Math.floor(u)),f=u-a,w=o.ranked?(f<.5?4*f*f*f:1-Math.pow(-2*f+2,3)/2):f,e=(c,k)=>c.b[a][k]*(1-w)+c.b[a+1][k]*w;
+    let h=null;C.forEach(c=>{if(v>=e(c,0)&&v<e(c,1)&&(!h||mean(c)>mean(h)))h=c;});return {j:Math.round(u),c:h};};
+  const off=()=>{IE.tip.hide();rule.style('display','none');show(sel);};
+  const over=ev=>{const q=at(ev);if(!q||!(sel||q.c))return off();const c=sel||q.c;show(c);rule.style('display',null).attr('x1',x(q.j)).attr('x2',x(q.j));
+    const rk=1+C.filter(d=>(d.s[q.j]||0)>(c.s[q.j]||0)).length;
+    IE.tip.show('<div class="t">'+esc(c.n)+'</div><div class="r"><span>'+Y[q.j]+'</span><b>'+esc(F(c.s[q.j]))+'</b></div>'+(c.s[q.j]?'<div class="r"><span>Rank</span><b>'+rk+' of '+C.length+'</b></div>':'')+'<div class="m">'+esc(c.g)+'</div>',ev);};
+  /* a click or tap keeps a ribbon traced; the same ribbon again, or anywhere outside the ribbons, clears it */
+  svg.on('pointermove',ev=>{if(ev.pointerType==='mouse')over(ev);}).on('pointerleave',ev=>{if(ev.pointerType==='mouse')off();})
+    .on('click',ev=>{const q=at(ev);pick(q&&q.c&&q.c!==sel?q.c:null);sel?over(ev):off();})
+    .on('keydown',ev=>{svg.node().style.outline='';const d={ArrowDown:1,ArrowUp:-1}[ev.key];if(d){ev.preventDefault();pick(C[((sel?C.indexOf(sel):d>0?-1:0)+d+C.length)%C.length]);show(sel);}else if(ev.key==='Escape'){pick(null);off();}});
+  show(sel);
+  return {show:c=>{sel=c||null;show(sel);}};
+};
+
+/* ---------- keep the reader's place ----------
+   Dashboards clear and redraw the page when a control changes, which would drop the reader at the top.
+   While a control's own code runs, the page keeps its height; then the page scrolls so that the control is where it was on screen.
+   Tabs are left out: they open a new view at the top. */
+let place=null;
+const twins=c=>[...document.querySelectorAll(c.tagName)].filter(e=>e.tagName!=='BUTTON'||e.textContent===c.textContent);
+function hold(e){const t=e.target;if(!t||!t.closest||t.closest('.tabs'))return;release();
+  const c=t.closest('button,select,input'),b=document.body;
+  place={c,y:scrollY,top:c&&c.getBoundingClientRect().top,i:c?twins(c).indexOf(c):-1,was:b.style.minHeight};
+  b.style.minHeight=document.documentElement.scrollHeight+'px';
+  /* the second pass comes after the "Copy as CSV" rows, which are added just after a redraw */
+  const p=place;setTimeout(()=>setTimeout(()=>{if(place===p)release();},0),0);}
+function settle(){const p=place;if(!p||!p.c||p.moved)return;
+  const n=p.c.isConnected?p.c:twins(p.c)[p.i];
+  if(n&&n.getClientRects().length){const d=n.getBoundingClientRect().top-p.top;if(Math.abs(d)>1)scrollBy({top:d,behavior:'instant'});}
+  else if(scrollY!==p.y)scrollTo({top:p.y,behavior:'instant'});}
+function release(){const p=place;if(!p)return;settle();place=null;document.body.style.minHeight=p.was;}
+['click','change','input'].forEach(k=>{document.addEventListener(k,hold,true);window.addEventListener(k,settle);});
+
 /* ---------- simple view router on #hash ---------- */
 IE.router=function(views,start,render,opts){IE.stopPlay();let cur=(location.hash||'').slice(1);if(!views.some(v=>v[0]===cur))cur=start;
-  const api={get:()=>cur,go(v){IE.stopPlay();cur=v;try{history.replaceState(null,'','#'+v);}catch(e){location.hash=v;}render();window.scrollTo(0,0);},
+  const api={get:()=>cur,go(v){IE.stopPlay();cur=v;try{history.replaceState(null,'','#'+v);}catch(e){location.hash=v;}render();if(place)place.moved=true;window.scrollTo(0,0);},
     tabs(el){el.textContent='';views.forEach(([id,n])=>el.appendChild(h('a',{href:'#'+id,text:n,'aria-current':cur===id?'page':null,onclick:e=>{e.preventDefault();api.go(id);}})));}};
   window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(views.some(x=>x[0]===v)&&v!==cur){IE.stopPlay();cur=v;render();}});
   let rz,lastW=innerWidth;window.addEventListener('resize',()=>{if(innerWidth===lastW)return;lastW=innerWidth;clearTimeout(rz);rz=setTimeout(()=>{if(!IE.playing())(opts&&opts.onResize||render)();},180);});

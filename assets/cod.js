@@ -204,60 +204,16 @@ function hbar(box,spec,rows){
   draw();box.classList.add('ready');
   let t,lw=window.innerWidth;window.addEventListener('resize',()=>{if(window.innerWidth===lw)return;lw=window.innerWidth;clearTimeout(t);t=setTimeout(draw,180);});
 }
-/* Ribbons: every category's share of a total as a ribbon through time, stacked to 100% and coloured by sector.
-   Hover, tap or use the arrow keys to trace one ribbon; its first and latest share show above the chart.
+/* Ribbons (IE.ribbonChart): every category's share of a total, stacked to 100% through time and coloured by sector. The reader traces one ribbon.
    spec: {type:'ribbons', data (one row per category, one column per period, shares in %), name, group,
           groups:[[sector, colour, 'label|on lines']] from top to bottom, ticks:[period or [period, label]],
-          split:{at:first period of the second source, a:label, b:label}, ytitle, hint} */
+          split:{at:first period of the second source, a:label, b:label}, ytitle, hint,
+          short:{category: shorter name inside its ribbon}} */
 function ribbons(box,spec,rows){
-  const plot=box.querySelector('.cod-plot'),lg=box.querySelector('.cod-legend'),esc=IE.esc;
-  const Y=rows.columns.filter(c=>/^\d{4}/.test(c)),N=Y.length,mean=c=>d3.mean(c.s,v=>v||0);
-  const all=rows.map(r=>({n:r[spec.name],g:r[spec.group],s:Y.map(y=>r[y]===''?null:+r[y])})),C=[];
-  spec.groups.forEach(g=>all.filter(c=>c.g===g[0]).sort((a,b)=>mean(b)-mean(a)).forEach((c,k)=>{c.col=d3.interpolateRgb(g[1],'#000')([0,.24,.1,.34][k%4]);C.push(c);}));
-  for(let j=0;j<N;j++){let t=0;C.forEach(c=>{(c.b=c.b||[])[j]=[t,t+=c.s[j]||0];});}
-  const F=v=>v==null?'no data':v===0?'0%':v<.01?'<0.01%':v<.1?v.toFixed(2)+'%':v.toFixed(1)+'%';
-  let sel=null,geo,paths,names,rule;
-  lg.style.minHeight=window.innerWidth<640?'4.8em':'2.9em';lg.style.alignContent='center';lg.style.alignItems='center';lg.setAttribute('aria-live','polite');
-  function show(c){paths.attr('opacity',d=>!c||d===c?1:.2).attr('stroke',d=>c&&d===c?'#fff':'#000').attr('stroke-width',d=>c&&d===c?1.6:d.w);if(c)paths.filter(d=>d===c).raise();names.selectAll('text').attr('opacity',d=>!c||d===c?1:.15);
-    lg.innerHTML=c?'<span>'+IE.sw(c.col)+'<b>'+esc(c.n)+'</b></span><span>'+esc(F(c.s[0]))+' in '+Y[0]+' → '+F(c.s[N-1])+' in '+Y[N-1]+'</span>':'<span>'+esc(spec.hint||'Hover over or tap a ribbon to trace it')+'</span>';}
-  function draw(){
-    plot.textContent='';const S=IE.AXS(plot),W=plot.clientWidth||600,ph=W<640,H=ph?600:720,ax=14*S,fs=ph?14.5:20,m={t:ph?24:28,r:ph?122:190,b:ph?56:ax+18,l:ph?56:100},end=H-m.b;
-    const x=d3.scaleLinear([0,N-1],[m.l,W-m.r]),y=d3.scaleLinear([0,100],[m.t,end]);geo={x,y,W,m,end};
-    const svg=d3.select(plot).append('svg').attr('width',W).attr('height',H).attr('role','img').attr('tabindex',0).attr('aria-label',(spec.title||'Chart')+'. Use the up and down arrow keys to trace a category.').style('touch-action','pan-y').style('cursor','pointer').on('pointerdown',function(){this.style.outline='none';}).on('blur',function(){this.style.outline='';});
-    const area=d3.area().x((d,j)=>x(j)).y0(d=>y(d[0])).y1(d=>y(d[1])).curve(d3.curveMonotoneX);
-    C.forEach(c=>c.w=mean(c)>.6?.9:.25);
-    paths=svg.append('g').selectAll('path').data(C).join('path').attr('d',c=>area(c.b)).attr('fill',c=>c.col);
-    IE.watermark(svg,{},false);svg.select('.wm').attr('x',(m.l+W-m.r)/2).style('fill','rgba(0,0,0,.2)');
-    /* category names inside ribbons that stay thick enough; a sector with one category is named at the right instead */
-    const mc=document.createElement('canvas').getContext('2d');mc.font='600 '+fs+'px "IBM Plex Sans"';names=svg.append('g').attr('font-size',fs).attr('font-weight',600).style('pointer-events','none');
-    const cut=spec.split?Y.indexOf(spec.split.at):-1;
-    C.forEach(c=>{if(C.filter(d=>d.g===c.g).length<2)return;const k=Math.ceil((mc.measureText(c.n).width+16)/(x(1)-x(0)));let best=null;
-      for(let a=0;a+k<N;a++){if(a<cut&&a+k>=cut)continue;const q=c.b.slice(a,a+k+1),t=y(d3.max(q,d=>d[0])),b=y(d3.min(q,d=>d[1]));if(!best||b-t>best.h+.5)best={h:b-t,x:x(a+k/2),y:(t+b)/2};}
-      if(best&&best.h>=fs*1.12)names.append('text').datum(c).attr('x',best.x).attr('y',best.y+fs*.35).attr('text-anchor','middle').style('fill','#000').text(c.n);});
-    /* sector names and latest shares at the right */
-    const lh=fs*1.17,sum=(g,j)=>d3.sum(C.filter(c=>c.g===g),c=>c.s[j]||0),mid=(g,j)=>{const q=C.filter(c=>c.g===g);return (y(q[0].b[j][0])+y(q[q.length-1].b[j][1]))/2;};
-    const spread=L=>{for(let i=1;i<L.length;i++)L[i].y=Math.max(L[i].y,L[i-1].y+(L[i-1].h+L[i].h)/2+2);let lim=end+4;for(let i=L.length-1;i>=0;i--){L[i].y=Math.min(L[i].y,lim-L[i].h/2);lim=L[i].y-L[i].h/2-2;}return L;};
-    const t=svg.append('g').attr('font-size',fs);
-    spread(spec.groups.map(g=>{const L=(g[2]||g[0]).split('|');return {g,L,y:mid(g[0],N-1),h:lh*L.length};})).forEach(l=>l.L.forEach((s,i)=>{const e=t.append('text').attr('x',W-m.r+9).attr('y',l.y-l.h/2+lh*(i+.78)).text(s);if(i===l.L.length-1)e.append('tspan').attr('font-weight',600).text(' '+F(sum(l.g[0],N-1)));}));
-    const A=svg.append('g').attr('class','axis');
-    [0,25,50,75,100].forEach(v=>A.append('text').attr('x',m.l-8).attr('y',y(100-v)+ax*.35).attr('text-anchor','end').text(v+'%'));
-    /* phones turn the labels upright so that every tick keeps its label */
-    (spec.ticks||[Y[0],Y[N-1]]).forEach(q=>{const l=Array.isArray(q)?q:[q,q],X=x(Y.indexOf(l[0]));A.append('line').attr('x1',X).attr('x2',X).attr('y1',end).attr('y2',end+6).attr('stroke','#fff');
-      const e=A.append('text').text(l[1]);if(ph)e.attr('transform','translate('+(X+5.5)+','+(end+11)+') rotate(-90)').attr('text-anchor','end').style('font-size','16px');else e.attr('x',X).attr('y',H-4).attr('text-anchor','middle');});
-    if(!ph&&spec.ytitle)A.append('text').attr('transform','translate('+(ax+1)+','+(m.t+end)/2+') rotate(-90)').attr('text-anchor','middle').text(spec.ytitle);
-    if(cut>0){const X=x(cut-.5),f=ph?12:15,g=svg.append('g').attr('font-size',f).attr('opacity',.8).style('pointer-events','none');g.append('line').attr('x1',X).attr('x2',X).attr('y1',m.t).attr('y2',end).attr('stroke','#000').attr('stroke-width',1.5).attr('stroke-dasharray','5 5');
-      g.append('text').attr('x',X-6).attr('y',m.t-8).attr('text-anchor','end').text(spec.split.a);g.append('text').attr('x',X+6).attr('y',m.t-8).text(spec.split.b);}
-    rule=svg.append('line').attr('y1',m.t).attr('y2',end).attr('stroke','#fff').style('display','none').style('pointer-events','none');
-    const at=ev=>{const p=d3.pointer(ev,svg.node());if(p[0]<m.l||p[0]>W-m.r||p[1]<m.t||p[1]>end)return null;const u=x.invert(p[0]),v=y.invert(p[1]),a=Math.min(N-2,Math.floor(u)),f=u-a,e=(c,k)=>c.b[a][k]*(1-f)+c.b[a+1][k]*f;return {j:Math.round(u),c:C.find(c=>v>=e(c,0)&&v<e(c,1))};};
-    const off=()=>{IE.tip.hide();rule.style('display','none');show(sel);};
-    const over=ev=>{const h=at(ev);if(!h||!(sel||h.c))return off();const c=sel||h.c;show(c);rule.style('display',null).attr('x1',x(h.j)).attr('x2',x(h.j));
-      IE.tip.show('<div class="t">'+esc(c.n)+'</div><div class="r"><span>'+Y[h.j]+'</span><b>'+esc(F(c.s[h.j]))+'</b></div><div class="m">'+esc(c.g)+'</div>',ev);};
-    /* a click or tap keeps a ribbon traced; the same ribbon again, or anywhere outside the ribbons, clears it */
-    svg.on('pointermove',ev=>{if(ev.pointerType==='mouse')over(ev);}).on('pointerleave',ev=>{if(ev.pointerType==='mouse')off();})
-      .on('click',ev=>{const h=at(ev);sel=h&&h.c&&h.c!==sel?h.c:null;sel?over(ev):off();})
-      .on('keydown',ev=>{svg.node().style.outline='';const d={ArrowDown:1,ArrowUp:-1}[ev.key];if(d){ev.preventDefault();sel=C[((sel?C.indexOf(sel):d>0?-1:0)+d+C.length)%C.length];show(sel);}else if(ev.key==='Escape'){sel=null;off();}});
-    show(sel);
-  }
+  const plot=box.querySelector('.cod-plot'),lg=box.querySelector('.cod-legend');lg.classList.add('rib-read');
+  const Y=rows.columns.filter(c=>/^\d{4}/.test(c)),cats=rows.map(r=>({n:r[spec.name],g:r[spec.group],short:(spec.short||{})[r[spec.name]],s:Y.map(y=>r[y]===''?null:+r[y])}));
+  let sel=null;
+  function draw(){IE.ribbonChart(plot,{years:Y,cats,groups:spec.groups,ticks:spec.ticks,split:spec.split,yTitle:spec.ytitle,label:spec.title,hint:spec.hint,readout:lg,sel,onSel:c=>{sel=c;}});}
   draw();box.classList.add('ready');if(document.fonts)document.fonts.ready.then(draw);
   let t,lw=window.innerWidth;window.addEventListener('resize',()=>{if(window.innerWidth===lw)return;lw=window.innerWidth;clearTimeout(t);t=setTimeout(draw,180);});
 }

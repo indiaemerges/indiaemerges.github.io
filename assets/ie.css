@@ -106,3 +106,7 @@ thead th:first-child{z-index:3}
 .csvrow{display:flex;justify-content:flex-end;margin-top:10px}
 .csvrow button{font-size:14px;padding:4px 11px;opacity:.8}
 .csvrow button:hover{opacity:1}
+
+/* the line above a ribbons chart that names the traced category; a fixed height stops the chart moving */
+.rib-read{min-height:2.9em;align-items:center;align-content:center}
+@media (max-width:640px){.rib-read{min-height:4.8em}}

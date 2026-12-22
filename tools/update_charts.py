@@ -4,6 +4,7 @@ thumbnails) and one page per chart at charts/YYYY-MM-DD/.
 Reads charts/charts.json (newest entry = chart of the day). Each entry:
   {"date": "YYYY-MM-DD", "file": "image in charts/", "title": "...", "topic": "Trade", "caption": "...",
    "alt": "what the chart shows, for screen readers", "source": "...",
+   "link": ["optional page, e.g. /trade/#since-1988", "link text"],
    "file_mobile": "optional portrait version shown on phones (e.g. 1080x1350)"}
 
 Optional "interactive": a spec drawn by assets/cod.js, with the image as fallback.
@@ -69,9 +70,17 @@ def visual(it):
     return interactive(it) if it.get("interactive") else picture(it)
 
 
+def more(it, cls=""):
+    """Optional "link": ["/trade/#since-1988", "text"] shown after the caption."""
+    if not it.get("link"):
+        return ""
+    url, text = it["link"]
+    return f'<p{cls}><a href="{E(url)}">{E(text)} →</a></p>'
+
+
 def front_block(it):
     src = f'<p class="cod-src">Source: {E(it["source"])}</p>' if it.get("source") else ""
-    cap = f'<p class="cod-cap">{E(it["caption"])}</p>' if it.get("caption") else ""
+    cap = (f'<p class="cod-cap">{E(it["caption"])}</p>' if it.get("caption") else "") + more(it, ' class="cod-cap"')
     sub = f'<p class="cod-sub">{E(it["subtitle"])}</p>' if it.get("subtitle") and it.get("interactive") else ""
     return f'''    <div class="sh"><h2 id="h-chart">Chart of the day</h2><a href="/charts/">All charts →</a></div>
     <figure class="cod">
@@ -176,7 +185,7 @@ def chart_page(it, newer, older):
                        path=f"/charts/{d}/", og=og)
     body = visual(it) if it.get("interactive") else f'<div class="static"><h1>{E(it["title"])}</h1>{picture(it)}</div>'
     sub = f'<p class="sub2">{E(it["subtitle"])}</p>' if it.get("subtitle") and it.get("interactive") else ""
-    cap = f'<p>{E(it["caption"])}</p>' if it.get("caption") else ""
+    cap = (f'<p>{E(it["caption"])}</p>' if it.get("caption") else "") + more(it)
     src = f'<p class="src">Source: {E(it["source"])}</p>' if it.get("source") else ""
     return (head + CHART_CSS + "</head>\n<body>\n<div class=\"wrap\">\n"
             '  <header class="top"><a class="home" href="/charts/">← All charts</a></header>\n'

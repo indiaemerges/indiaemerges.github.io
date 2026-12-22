@@ -40,3 +40,7 @@
 .cod-panel+.cod-panel{margin-top:14px}
 .cod-ptitle{font-family:var(--disp);font-weight:600;font-size:20px;color:#fff;margin:4px 0 2px}
 @media (max-width:640px){.cod-ptitle{font-size:17px}}
+
+/* the line above a ribbons chart that names the traced category; a fixed height stops the chart moving */
+.cod-int .rib-read{min-height:2.9em;align-items:center;align-content:center}
+@media (max-width:640px){.cod-int .rib-read{min-height:4.8em}}
