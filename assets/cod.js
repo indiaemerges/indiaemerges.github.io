@@ -207,10 +207,11 @@ function hbar(box,spec,rows){
 /* Ribbons (IE.ribbonChart): every category's share of a total, stacked to 100% through time and coloured by sector. The reader traces one ribbon.
    spec: {type:'ribbons', data (one row per category, one column per period, shares in %), name, group,
           groups:[[sector, colour, 'label|on lines']] from top to bottom, ticks:[period or [period, label]],
-          split:{at:first period of the second source, a:label, b:label}, ytitle, hint} */
+          split:{at:first period of the second source, a:label, b:label}, ytitle, hint,
+          short:{category: shorter name inside its ribbon}} */
 function ribbons(box,spec,rows){
   const plot=box.querySelector('.cod-plot'),lg=box.querySelector('.cod-legend');lg.classList.add('rib-read');
-  const Y=rows.columns.filter(c=>/^\d{4}/.test(c)),cats=rows.map(r=>({n:r[spec.name],g:r[spec.group],s:Y.map(y=>r[y]===''?null:+r[y])}));
+  const Y=rows.columns.filter(c=>/^\d{4}/.test(c)),cats=rows.map(r=>({n:r[spec.name],g:r[spec.group],short:(spec.short||{})[r[spec.name]],s:Y.map(y=>r[y]===''?null:+r[y])}));
   let sel=null;
   function draw(){IE.ribbonChart(plot,{years:Y,cats,groups:spec.groups,ticks:spec.ticks,split:spec.split,yTitle:spec.ytitle,label:spec.title,hint:spec.hint,readout:lg,sel,onSel:c=>{sel=c;}});}
   draw();box.classList.add('ready');if(document.fonts)document.fonts.ready.then(draw);

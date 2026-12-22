@@ -560,7 +560,7 @@ IE.mapChart=function(el,o){
 };
 
 /* ---------- ribbons: every category's share of a total, stacked to 100% through time ----------
-   o: {years, cats:[{n, g, s:[% per year], key}], groups:[[sector, colour, 'label|on lines', 'one-line label for when the band is thin']] top to bottom, ranked (re-order by size every year),
+   o: {years, cats:[{n, g, s:[% per year], key, short (name to use inside the ribbon)}], groups:[[sector, colour, 'label|on lines', 'one-line label for when the band is thin']] top to bottom, ranked (re-order by size every year),
        ticks:[year or [year, label]], split:{at, a, b} (change of source), yTitle, label, readout (element for the traced category), hint, sel, onSel(cat)}
    Hover, tap or the arrow keys trace one ribbon. Returns {show(cat)}. */
 IE.ribShare=v=>v==null?'no data':v===0?'0%':v<.01?'<0.01%':v<.1?v.toFixed(2)+'%':v.toFixed(1)+'%';
@@ -580,9 +580,9 @@ IE.ribbonChart=function(el,o){
   /* category names inside ribbons that stay thick enough; when sectors are named at the right, a one-category sector needs no second name */
   const mc=document.createElement('canvas').getContext('2d');mc.font='600 '+fs+'px "IBM Plex Sans"';const names=svg.append('g').attr('font-size',fs).attr('font-weight',600).style('pointer-events','none');
   const cut=o.split?Y.indexOf(o.split.at):-1;
-  C.forEach(c=>{if(!o.ranked&&C.filter(d=>d.g===c.g).length<2)return;const k=Math.ceil((mc.measureText(c.n).width+16)/(x(1)-x(0)));let best=null;
+  C.forEach(c=>{if(!o.ranked&&C.filter(d=>d.g===c.g).length<2)return;const k=Math.ceil((mc.measureText(c.short||c.n).width+16)/(x(1)-x(0)));let best=null;
     for(let a=0;a+k<N;a++){if(a<cut&&a+k>=cut)continue;const q=c.b.slice(a,a+k+1),t=y(d3.max(q,d=>d[0])),b=y(d3.min(q,d=>d[1]));if(!best||b-t>best.h+.5)best={h:b-t,x:x(a+k/2),y:(t+b)/2};}
-    if(best&&best.h>=fs*1.12)names.append('text').datum(c).attr('x',best.x).attr('y',best.y+fs*.35).attr('text-anchor','middle').style('fill','#000').text(c.n);});
+    if(best&&best.h>=fs*1.12)names.append('text').datum(c).attr('x',best.x).attr('y',best.y+fs*.35).attr('text-anchor','middle').style('fill','#000').text(c.short||c.n);});
   /* latest shares at the right: by sector, or the largest categories when ranked */
   const lh=fs*1.17,sum=g=>d3.sum(C.filter(c=>c.g===g),c=>c.s[N-1]||0),mid=g=>{const q=C.filter(c=>c.g===g);return (y(q[0].b[N-1][0])+y(q[q.length-1].b[N-1][1]))/2;};
   const spread=L=>{if(L.length)L[0].y=Math.max(L[0].y,m.t-2+L[0].h/2);for(let i=1;i<L.length;i++)L[i].y=Math.max(L[i].y,L[i-1].y+(L[i-1].h+L[i].h)/2+2);let lim=end+4;for(let i=L.length-1;i>=0;i--){L[i].y=Math.min(L[i].y,lim-L[i].h/2);lim=L[i].y-L[i].h/2-2;}return L;};
