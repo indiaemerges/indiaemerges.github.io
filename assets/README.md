@@ -84,4 +84,6 @@ Chart of the day type `tline`: points at irregular dates from a long CSV (one ro
 
 Chart of the day type `bars`: grouped bars from a CSV (`series: [[column, name, color]]`), with `group` naming a column whose runs (e.g. financial years) get a second axis line and dividers. `IE.barChart` takes the same as `groups` (one label per bar).
 
+Chart of the day type `ribbons`: every category as a share of 100% through time, coloured by sector. The reader hovers, taps or uses the arrow keys to trace one. The CSV has one row per category and one column per period, in %; sectors stack in the order of `groups`. `split` marks a change of source. Use it to show how a mix changed (exports, imports, spending).
+
 Axis text scale: set the CSS variable `--axs` on a container (the chart of the day uses 1.5) to enlarge axis and tick labels; the line, bar, column, combo, stack, dumbbell, dot and scatter charts scale their margins and tick spacing to match. Dashboards leave it unset (1).

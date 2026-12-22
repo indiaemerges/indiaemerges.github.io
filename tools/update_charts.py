@@ -13,6 +13,8 @@ Optional "interactive": a spec drawn by assets/cod.js, with the image as fallbac
   Lines (no controls): {"type": "line", "data", "x", "series": [[column, name, colour, endValue, short]], "kind", "hlines"}
   Dated points (irregular dates, long CSV): {"type": "tline", "data", "key", "date", "value", "tier", "src",
                 "series": [[key, name, colour, short]], "gapDays", "ytitle", "unit"}  (filled dot = tier "official")
+  Ribbons (many categories as shares of 100% over time): {"type": "ribbons", "data", "name", "group", "groups": [[sector, colour, "label"]],
+                "ticks", "split", "ytitle", "hint"} (see ribbons() in assets/cod.js)
   Dumbbell: {"type": "dumbbell", "data", "name", "sub", "a": [column, name, colour], "b": [...], "gap", "gapName", "note", "max"}
 
 Run: python tools/update_charts.py   (the GitHub Action runs it whenever charts/ changes)
