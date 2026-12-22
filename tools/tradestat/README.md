@@ -14,3 +14,8 @@ Run from a scratch directory:
 Checks done on the 9 Dec 2026 pull: chapters sum to India's total in every year, flow and unit (within 0.06);
 the 2024-25 overlap between two queries is identical; ₹/US$ ratios are plausible (64.5 to 88.4);
 FY2018-19 to 2020-21 exports match the TradeStat Excel files exactly. Chapter 77 is reserved in HS and absent.
+
+## Since 1988
+
+`since_1988.py` adds UN Comtrade (1988 to 2016) before TradeStat and writes `data/trade/hs2_since_1988.csv` and `trade/data/hs2_since_1988.json`.
+Run it again after TradeStat adds a year. `since_1988.py fetch` downloads the Comtrade years again.
