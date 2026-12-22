@@ -211,6 +211,7 @@ function hbar(box,spec,rows){
           short:{category: shorter name inside its ribbon}} */
 function ribbons(box,spec,rows){
   const plot=box.querySelector('.cod-plot'),lg=box.querySelector('.cod-legend');lg.classList.add('rib-read');
+  plot.after(lg);/* the hint, and the traced category's shares, sit below the chart so that the headline is directly above it */
   const Y=rows.columns.filter(c=>/^\d{4}/.test(c)),cats=rows.map(r=>({n:r[spec.name],g:r[spec.group],short:(spec.short||{})[r[spec.name]],s:Y.map(y=>r[y]===''?null:+r[y])}));
   let sel=null;
   function draw(){IE.ribbonChart(plot,{years:Y,cats,groups:spec.groups,ticks:spec.ticks,split:spec.split,yTitle:spec.ytitle,label:spec.title,hint:spec.hint,readout:lg,sel,onSel:c=>{sel=c;}});}
