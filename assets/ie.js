@@ -616,9 +616,28 @@ IE.ribbonChart=function(el,o){
   return {show:c=>{sel=c||null;show(sel);}};
 };
 
+/* ---------- keep the reader's place ----------
+   Dashboards clear and redraw the page when a control changes, which would drop the reader at the top.
+   While a control's own code runs, the page keeps its height; then the page scrolls so that the control is where it was on screen.
+   Tabs are left out: they open a new view at the top. */
+let place=null;
+const twins=c=>[...document.querySelectorAll(c.tagName)].filter(e=>e.tagName!=='BUTTON'||e.textContent===c.textContent);
+function hold(e){const t=e.target;if(!t||!t.closest||t.closest('.tabs'))return;release();
+  const c=t.closest('button,select,input'),b=document.body;
+  place={c,y:scrollY,top:c&&c.getBoundingClientRect().top,i:c?twins(c).indexOf(c):-1,was:b.style.minHeight};
+  b.style.minHeight=document.documentElement.scrollHeight+'px';
+  /* the second pass comes after the "Copy as CSV" rows, which are added just after a redraw */
+  const p=place;setTimeout(()=>setTimeout(()=>{if(place===p)release();},0),0);}
+function settle(){const p=place;if(!p||!p.c||p.moved)return;
+  const n=p.c.isConnected?p.c:twins(p.c)[p.i];
+  if(n&&n.getClientRects().length){const d=n.getBoundingClientRect().top-p.top;if(Math.abs(d)>1)scrollBy({top:d,behavior:'instant'});}
+  else if(scrollY!==p.y)scrollTo({top:p.y,behavior:'instant'});}
+function release(){const p=place;if(!p)return;settle();place=null;document.body.style.minHeight=p.was;}
+['click','change','input'].forEach(k=>{document.addEventListener(k,hold,true);window.addEventListener(k,settle);});
+
 /* ---------- simple view router on #hash ---------- */
 IE.router=function(views,start,render,opts){IE.stopPlay();let cur=(location.hash||'').slice(1);if(!views.some(v=>v[0]===cur))cur=start;
-  const api={get:()=>cur,go(v){IE.stopPlay();cur=v;try{history.replaceState(null,'','#'+v);}catch(e){location.hash=v;}render();window.scrollTo(0,0);},
+  const api={get:()=>cur,go(v){IE.stopPlay();cur=v;try{history.replaceState(null,'','#'+v);}catch(e){location.hash=v;}render();if(place)place.moved=true;window.scrollTo(0,0);},
     tabs(el){el.textContent='';views.forEach(([id,n])=>el.appendChild(h('a',{href:'#'+id,text:n,'aria-current':cur===id?'page':null,onclick:e=>{e.preventDefault();api.go(id);}})));}};
   window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(views.some(x=>x[0]===v)&&v!==cur){IE.stopPlay();cur=v;render();}});
   let rz,lastW=innerWidth;window.addEventListener('resize',()=>{if(innerWidth===lastW)return;lastW=innerWidth;clearTimeout(rz);rz=setTimeout(()=>{if(!IE.playing())(opts&&opts.onResize||render)();},180);});
