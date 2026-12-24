@@ -1152,7 +1152,10 @@
   "date": "2026-12-22",
   "file": "2026-12-22-export-mix.png",
   "title": "India's exports have moved from clothes, gems and food to electronics and machinery",
-  "link": ["/trade/#since-1988", "See exports and imports since 1988 in the trade dashboard"],
+  "link": [
+   "/trade/#since-1988",
+   "See exports and imports since 1988 in the trade dashboard"
+  ],
   "topic": "Trade",
   "subtitle": "Share of India's goods exports by value, 1988 to 2025-26. Each ribbon is one of the 98 HS chapters, coloured by sector. Percentages at the right are sector shares in 2025-26. From 2017 the years are financial years, so 2025 means 2025-26. Clothing and textiles include leather and footwear.",
   "caption": "In 1988 clothing, textiles and leather made up 30.6% of India's goods exports, gems and jewellery 21.7%, and farm and food products 18.2%. By 2025-26 they were down to 9.6%, 6.4% and 12.2%. Machinery, electronics and vehicles went the other way, from 7.7% to 29.1%. Much of that is recent: electronics and electricals alone rose from 3.1% of exports in 2017-18 to 12.2% in 2025-26. Fuels grew from 2.6% to 12.7%. They took off after Reliance's Jamnagar refinery opened in 1999, helped later by higher oil prices and more refining capacity.",
@@ -1228,6 +1231,42 @@
    },
    "ytitle": "Share of goods exports",
    "hint": "98 export categories: tap or hover over a ribbon to trace it"
+  }
+ },
+ {
+  "date": "2026-12-24",
+  "file": "2026-12-24-magnet-imports.png",
+  "title": "Four in five of the metal magnets India imports now come from China, up from just over half in 2018-19",
+  "topic": "Trade",
+  "subtitle": "India's imports of permanent magnets made of metal, the trade category that includes rare-earth magnets, US$ million, by financial year.",
+  "caption": "India opened its first commercial-scale rare-earth magnet plant, near Hyderabad, on 14 December. Its first phase can make 500 tonnes a year of neodymium-iron-boron magnets, used in electric-vehicle motors, wind turbines and electronics. The import bill it is meant to cut has grown fast. India's imports of permanent metal magnets rose from $42.6 million in 2018-19 to $163.4 million in 2025-26, almost four times as much, and China's share rose from 54% to 80% over the same years. That was even after China began requiring export licences for rare-earth magnets in April 2025. Trade data do not separate rare-earth magnets from other metal magnets, so this category is the closest available measure. Ferrite cores, which contain no rare earths, are left out.",
+  "alt": "Bar chart of India's imports of permanent metal magnets (HS 85051190) by financial year, with China's share overlaid. 2018-19: $42.6 million, China $23.0 million (54%). 2025-26: $163.4 million, China $131.1 million (80%).",
+  "source": "DGCI&S via TradeStat (EIDB commodity-wise imports by country, HS 85051190 'other permanent magnets of metal', US$ million); plant details from the Ministry of Heavy Industries via PIB.",
+  "interactive": {
+   "type": "bars",
+   "data": "data/2026-12-24-magnet-imports.csv",
+   "x": "fy",
+   "kind": "usd",
+   "overlay": true,
+   "series": [
+    [
+     "imports_usd_m",
+     "All countries (total)",
+     "#6b6b6b"
+    ],
+    [
+     "china_usd_m",
+     "From China",
+     "#F590C6"
+    ]
+   ],
+   "ytitle": "US$ million",
+   "unit": "US$ million, imports of permanent metal magnets (HS 85051190)",
+   "steps": [
+    1,
+    2
+   ],
+   "last_tick": true
   }
  }
 ]
