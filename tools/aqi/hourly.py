@@ -31,6 +31,8 @@ def fetch(sensors, since):
             res = oq.get(f'sensors/{sid}/hours', datetime_from=since, limit=1000)['results']
         except RuntimeError as e:
             print('skipped sensor', sid, e, flush=True); continue
+        if i < 2:   # diagnostics: what one sensor's answer looks like
+            print('sample', sid, len(res), json.dumps(res[-1])[:600] if res else '(no results)', flush=True)
         for r in res:
             t = ((r.get('period') or {}).get('datetimeFrom') or {}).get('utc')
             if t is not None and r.get('value') is not None:
@@ -38,7 +40,23 @@ def fetch(sensors, since):
         if i % 100 == 0: print(f'{i + 1}/{len(sensors)} sensors', flush=True)
     h = pd.DataFrame(rows, columns=['sensor_id', 't', 'value', 'units_now'])
     h['t'] = pd.to_datetime(h.t, utc=True)
+    print(f"{h.sensor_id.nunique()} of {len(sensors)} sensors returned values; {oq.STATS['404']} answered 404;",
+          'latest hour', h.t.max() if len(h) else None, flush=True)
     return h
+
+
+def diagnose(sensors):
+    """When no sensor returns values, show what OpenAQ now says about a few of our locations."""
+    for lid in list(dict.fromkeys(sensors.location_id))[:3]:
+        try:
+            r = oq.get(f'locations/{lid}')['results']
+        except RuntimeError as e:
+            print('location', lid, e, flush=True); continue
+        if not r:
+            print('location', lid, 'not found', flush=True); continue
+        r = r[0]
+        print('location', lid, r.get('name'), 'last', (r.get('datetimeLast') or {}).get('utc'),
+              'sensors', [x.get('id') for x in r.get('sensors', [])][:8], flush=True)
 
 
 def city_series(h, sensors, ends):
@@ -92,6 +110,10 @@ def main():
     # CPCB's stations report hours that run from :30 to :30 UTC (on the hour in IST), so windows end at :30 UTC
     now = (pd.Timestamp.now(tz='UTC') - pd.Timedelta(minutes=30)).floor('h') + pd.Timedelta(minutes=30)
     h = fetch(sensors, (now - pd.Timedelta(hours=50)).strftime('%Y-%m-%dT%H:%M:%SZ'))
+    if h.empty or h.t.max() < now - pd.Timedelta(hours=HOURS):
+        diagnose(sensors)
+        print('OpenAQ returned no values for any sensor; keeping the previous hourly.json', flush=True)
+        return
     ends = [now - pd.Timedelta(hours=k) for k in range(HOURS - 1, -1, -1)]
     # the 4 pm IST bulletin window ends at 10:30 UTC
     four = [e for e in ends if e.hour == 10]

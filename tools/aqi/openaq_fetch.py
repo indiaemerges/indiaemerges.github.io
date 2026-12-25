@@ -12,6 +12,7 @@ import csv, gzip, json, os, sys, time, urllib.error, urllib.parse, urllib.reques
 KEY = os.environ.get('OPENAQ_API_KEY') or sys.exit('OPENAQ_API_KEY is not set')
 BASE = 'https://api.openaq.org/v3/'
 _calls = []
+STATS = {'404': 0}
 
 def get(path, **q):
     url = BASE + path + '?' + urllib.parse.urlencode(q)
@@ -28,7 +29,8 @@ def get(path, **q):
             with urllib.request.urlopen(req, timeout=120) as r:
                 return json.load(r)
         except urllib.error.HTTPError as e:
-            if e.code == 404: return {'results': []}
+            if e.code == 404:
+                STATS['404'] += 1; return {'results': []}
             if e.code in (401, 403): sys.exit(f'HTTP {e.code}: the OPENAQ_API_KEY secret is missing or not accepted')
             wait = 65 if e.code == 429 else 5 * (attempt + 1)
             print(f'HTTP {e.code} on {path}; retry in {wait}s', flush=True); time.sleep(wait)
