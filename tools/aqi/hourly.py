@@ -141,6 +141,10 @@ def main():
             conc={p: [None if conc.get((city, p, e - pd.Timedelta(hours=1))) is None else round(float(conc[(city, p, e - pd.Timedelta(hours=1))]), 2 if p == 'co' else 1)
                       for e in ends] for p in POLS},
             factor=None if k is None else round(k, 3))
+    if not any(v is not None for c in cities.values() for v in c['aqi']):
+        # e.g. after an OpenAQ outage, until 16 of the past 24 hours are back for some city
+        print('no city has enough hours for an AQI; keeping the previous hourly.json', flush=True)
+        return
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(dict(updated=now.strftime('%Y-%m-%dT%H:%MZ'),
         hours=[e.strftime('%Y-%m-%dT%H:%MZ') for e in ends], cities=cities), separators=(',', ':')))
