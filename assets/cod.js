@@ -131,7 +131,7 @@ function line(box,spec,rows){
     const drawD=()=>IE.lineChart(plot,{labels:M.map(d=>MON[+d.slice(5,7)-1]+' '+d.slice(0,4)),series:S,kind:K,unit:spec.unit,hlines:spec.hlines,zero:spec.zero,endLabels:spec.endLabels!==false,label:spec.title||'Chart',
       align:i=>first[i]?mi[i]:NaN,minStep:1,steps:spec.steps,tickLabel:i=>MON[+M[i].slice(5,7)-1]+(M[i].slice(5,7)==='01'||i===0?' '+M[i].slice(0,4):''),tipTitle:i=>TP?TP[i]:dl(M[i]),height:window.innerWidth<640?340:440});
     drawD();box.classList.add('ready');let t,lw=window.innerWidth;window.addEventListener('resize',()=>{if(window.innerWidth===lw)return;lw=window.innerWidth;clearTimeout(t);t=setTimeout(drawD,180);});return;}
-  function draw(){IE.lineChart(plot,{labels:TK||M.map(m=>n>30?m.slice(0,4):MON[+m.slice(5,7)-1]),series:S,kind:K,unit:spec.unit,hlines:spec.hlines,zero:spec.zero,endLabels:spec.endLabels!==false,label:spec.title||'Chart',
+  function draw(){IE.lineChart(plot,{labels:TK||M.map(m=>n>30?m.slice(0,4):MON[+m.slice(5,7)-1]),series:S,kind:K,unit:spec.unit,yTitle:spec.ytitle,steps:spec.steps,hlines:spec.hlines,zero:spec.zero,endLabels:spec.endLabels!==false,label:spec.title||'Chart',
     align:TK?(i=>i):mN,minStep:TK?1:n>30?12:1,tickLabel:i=>TK?TK[i]:n>30?M[i].slice(0,4):MON[+M[i].slice(5,7)-1],tipTitle:i=>TP?TP[i]:MON[+M[i].slice(5,7)-1]+' '+M[i].slice(0,4),height:window.innerWidth<640?340:440});}
   draw();box.classList.add('ready');
   let t,lw=window.innerWidth;window.addEventListener('resize',()=>{if(window.innerWidth===lw)return;lw=window.innerWidth;clearTimeout(t);t=setTimeout(draw,180);});

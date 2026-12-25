@@ -1268,5 +1268,46 @@
    ],
    "last_tick": true
   }
+ },
+ {
+  "date": "2026-12-25",
+  "file": "2026-12-25-remittances-income.png",
+  "title": "Remittances to India have jumped more than 40% in three years, while investment income outflows have stalled",
+  "topic": "External sector",
+  "subtitle": "Net private transfers to India (mostly remittances) and net primary income paid abroad (mostly interest, dividends and profits on foreign investment), US$ billion, by financial year.",
+  "caption": "Two large flows in India's current account have parted ways. Net private transfers, mostly money sent home by Indians working abroad, rose from $101.8 billion in 2022-23 to $144.8 billion in 2025-26, up 42%. Over the same three years India's net payments of primary income abroad, mainly interest, dividends and profits earned by foreign investors and lenders, barely moved, from $45.9 billion to $48.2 billion. Remittances now cover those payments three times over, up from about twice. Over the longer run the picture was different: from 2005-06 to 2022-23 income payments grew faster than remittances, as foreign investment and borrowing in India rose. The surge has continued this year, with personal transfer receipts up 29% in April–June 2026 on a year earlier.",
+  "alt": "Line chart of India's net private transfers and net primary income outflows, 2000-01 to 2025-26. Private transfers rise from $12.9 billion to $144.8 billion; income outflows from $5.0 billion to $48.2 billion, flat since 2022-23 at around $46-50 billion.",
+  "source": "RBI Handbook of Statistics on the Indian Economy via MoSPI eSankhyiki (invisibles by category, US$: Income, Net and Private Transfers, Net) to 2023-24; RBI Handbook Table 126 (BPM6) for 2024-25 and 2025-26 (primary income, net; secondary income of financial and non-financial corporations, households and NPISHs, net); RBI press release on the balance of payments for April–June 2026.",
+  "interactive": {
+   "type": "line",
+   "data": "data/2026-12-25-remittances-income.csv",
+   "x": "fy",
+   "kind": "usd",
+   "series": [
+    [
+     "remittances_usd_m",
+     "Remittances (net private transfers)",
+     "#F590C6",
+     false,
+     "Remittances"
+    ],
+    [
+     "income_outflow_usd_m",
+     "Income paid abroad (net primary income)",
+     "#6FD3EA",
+     false,
+     "Paid abroad"
+    ]
+   ],
+   "ytitle": "US$ billion",
+   "unit": "US$, net, by financial year",
+   "tick": "tick",
+   "tip": "fy",
+   "steps": [
+    5,
+    10,
+    25
+   ]
+  }
  }
 ]
