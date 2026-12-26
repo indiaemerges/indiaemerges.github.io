@@ -1309,5 +1309,68 @@
     25
    ]
   }
+ },
+ {
+  "date": "2026-12-27",
+  "file": "2026-12-27-services-mix.png",
+  "title": "Business services have gone from break-even to a $57 billion surplus for India in five years",
+  "topic": "Trade",
+  "subtitle": "India's net services trade (exports minus imports) by category, US$ billion, rolling total over the previous four quarters.",
+  "caption": "Computer and telecom services are still the bedrock of India's services surplus: a net $183.3 billion in the year to June 2026, up from $90.8 billion five years earlier. But the fastest change has been in other business services, which include consulting, engineering, research and back-office work. They roughly broke even until 2021, with a deficit of $0.4 billion in the year to March 2021, and earned a net $56.7 billion in the year to June 2026, as multinationals expanded their global capability centres in India. Two categories have moved the other way. Payments for using foreign intellectual property, such as technology licences, brands and royalties, have grown from a net $4.3 billion a year in 2015 to $18.3 billion. Travel, which earned India a net $5–9 billion a year before Covid, has been in deficit for most of the time since 2021 as more Indians travel and study abroad. Rolling four-quarter totals remove the strong seasonality in travel.",
+  "alt": "Line chart of India's net services trade by category, rolling four-quarter totals from the year to March 2015 to the year to June 2026. Computer and telecom rises from $71.2 billion to $183.3 billion; other business services from about zero to $56.7 billion; travel falls from a $5.0 billion surplus to a $4.1 billion deficit; intellectual property charges from −$4.3 billion to −$18.3 billion; transport stays between −$5 billion and +$2 billion.",
+  "source": "IMF Balance of Payments statistics (BPM6, India, quarterly services credit and debit by category, US$), April–June 2014 to April–June 2026; rolling four-quarter sums by indiaemerges. The breakdown for July–September 2026 is not yet published.",
+  "interactive": {
+   "type": "line",
+   "data": "data/2026-12-27-services-mix.csv",
+   "x": "period",
+   "tick": "tick",
+   "tip": "period",
+   "kind": "usd",
+   "steps": [
+    8,
+    16,
+    44
+   ],
+   "series": [
+    [
+     "computer_usd_m",
+     "Computer & telecom",
+     "#6FD3EA",
+     false,
+     "Computer"
+    ],
+    [
+     "business_usd_m",
+     "Other business services",
+     "#F590C6",
+     false,
+     "Business"
+    ],
+    [
+     "travel_usd_m",
+     "Travel",
+     "#F3E67C",
+     false,
+     "Travel"
+    ],
+    [
+     "transport_usd_m",
+     "Transport",
+     "#A99AF5",
+     false,
+     "Transport"
+    ],
+    [
+     "ip_usd_m",
+     "Licences & royalties",
+     "#FFFFFF",
+     false,
+     "IP"
+    ]
+   ],
+   "zero": true,
+   "ytitle": "US$ billion, past four quarters",
+   "unit": "US$, net, past four quarters"
+  }
  }
 ]
