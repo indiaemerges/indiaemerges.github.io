@@ -1372,5 +1372,37 @@
    "ytitle": "US$ billion, past four quarters",
    "unit": "US$, net, past four quarters"
   }
+ },
+ {
+  "date": "2026-12-28",
+  "file": "2026-12-28-fertiliser-gas.png",
+  "topic": "Industry",
+  "title": "India's fertiliser output has fallen for nine months in a row",
+  "subtitle": "Year-on-year change in India's production of fertilisers and natural gas, per cent, Index of Core Industries (base 2022-23). November 2026 is provisional.",
+  "caption": "Fertiliser production fell 20.5% in November 2026 from a year earlier, the ninth fall in a row and the biggest since March. The slide began that month, when the conflict in the Gulf cut India's imports of liquefied natural gas: output dropped 24.6% as urea plants, all of which run on gas, cut production. The government gave fertiliser plants priority for gas and output recovered to within 1% of the previous year by May. But the falls have deepened again since July, to between 8% and 12.4% a month and then 20.5% in November; the index does not say why. Domestic natural gas production offers no cushion: it fell 11.0% in November, its steepest fall in the new series, and has fallen year on year in every month on this chart. The fertiliser index stood at 91.4 in November, meaning output was 8.6% below the average month of 2022-23.",
+  "alt": "Grouped bar chart of monthly year-on-year growth in fertiliser and natural gas production, June 2025 to November 2026. Fertilisers: positive from July 2025 to February 2026 (peak 7.4% in October 2025), then negative from March 2026: -24.6, -8.5, -1.0, -3.3, -8.0, -12.4, -11.7, -12.2, -20.5. Natural gas: negative every month, between -2.2% and -11.0%, with -11.0% in November 2026.",
+  "source": "Office of the Economic Adviser, DPIIT, Index of Core Industries (base 2022-23): press releases of 20 July 2026 (June 2025 to June 2026) and 21 December 2026 (July to October 2026 final, November 2026 provisional)",
+  "interactive": {
+   "type": "bars",
+   "data": "data/2026-12-28-fertiliser-gas.csv",
+   "x": "label",
+   "tip": "period",
+   "group": "year",
+   "kind": "pct",
+   "series": [
+    [
+     "fertiliser_growth_pct",
+     "Fertilisers",
+     "#F3E67C"
+    ],
+    [
+     "gas_growth_pct",
+     "Natural gas",
+     "#6FD3EA"
+    ]
+   ],
+   "ytitle": "% change on a year earlier",
+   "unit": "% change on the same month a year earlier"
+  }
  }
 ]
