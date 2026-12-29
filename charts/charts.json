@@ -1404,5 +1404,108 @@
    "ytitle": "% change on a year earlier",
    "unit": "% change on the same month a year earlier"
   }
+ },
+ {
+  "date": "2026-12-29",
+  "file": "2026-12-29-rural-power-hours.png",
+  "title": "Rural India still goes without power for 84 minutes a day",
+  "topic": "Energy",
+  "subtitle": "Average hours of electricity supply a day in rural areas, by state, 2025-26 (hours:minutes), as reported by the states.",
+  "caption": "Rural areas got an average of 22 hours 36 minutes of electricity a day in 2025-26. Tamil Nadu and Telangana reported the full 24 hours, and 20 of the 31 states and territories with data reported 23 hours or more. The gaps are concentrated: eight are below the national average, and all eight go without power for more than two hours a day. They include three of the most populous states, Uttar Pradesh (21:47), Maharashtra (21:52) and Rajasthan (21:11). Nagaland (19:53) and Mizoram (19:59) get the least. These are yearly averages, so they do not show longer cuts on particular days or in particular months.",
+  "alt": "Map of India's states coloured by average daily hours of electricity supply in rural areas, 2025-26. National average 22:36. Nagaland 19:53; Mizoram 19:59; Jammu and Kashmir 20:23; Rajasthan 21:11; Jharkhand 21:27; Ladakh 21:45; Uttar Pradesh 21:47; Maharashtra 21:52; Haryana 22:40; Madhya Pradesh 22:50; Sikkim 22:53; Arunachal Pradesh 23:05; Manipur 23:05; Tripura 23:11; Assam 23:14; Punjab 23:16; Bihar 23:24; Chhattisgarh 23:24; Karnataka 23:27; Uttarakhand 23:28; Meghalaya 23:34; Dadra and Nagar Haveli and Daman and Diu 23:39; Himachal Pradesh 23:40; Kerala 23:48; West Bengal 23:50; Andhra Pradesh 23:51; Gujarat 23:54; Puducherry 23:55; Odisha 23:57; Tamil Nadu 24:00; Telangana 24:00. No data for Goa, the Andaman and Nicobar Islands and Lakshadweep; Delhi and Chandigarh have no rural areas.",
+  "source": "Ministry of Power, reply to Lok Sabha Unstarred Question No. 692, 24 December 2026, Annexure-III. The figure for Dadra and Nagar Haveli and Daman and Diu is published for Dadra and Nagar Haveli. No data for Goa and the Andaman and Nicobar Islands; Delhi and Chandigarh are listed as having no rural areas; Lakshadweep is not listed.",
+  "interactive": {
+   "type": "map",
+   "data": "data/2026-12-29-rural-power-hours.csv",
+   "state": "state",
+   "height": 860,
+   "fs": [
+    11.5,
+    17.5
+   ],
+   "measures": [
+    {
+     "col": "rural_supply_minutes",
+     "label": "Rural power supply",
+     "kind": "hm",
+     "unit": "Average hours:minutes a day in rural areas, 2025-26. National average 22:36",
+     "breaks": [
+      1260,
+      1320,
+      1380,
+      1410
+     ]
+    }
+   ],
+   "tip": [
+    [
+     "rural_supply_minutes",
+     "Rural supply a day",
+     "hm"
+    ]
+   ],
+   "callout_m": {
+    "Jammu and Kashmir": [
+     -0.15,
+     0
+    ],
+    "Punjab": [
+     -0.17,
+     -0.005
+    ],
+    "Himachal Pradesh": [
+     0.17,
+     -0.01
+    ],
+    "Uttarakhand": [
+     0.16,
+     -0.01
+    ],
+    "Haryana": [
+     -0.2,
+     0.0
+    ],
+    "Chhattisgarh": [
+     0.24,
+     0.165
+    ],
+    "West Bengal": [
+     0.05,
+     0.115
+    ],
+    "Jharkhand": [
+     0.14,
+     0.19
+    ],
+    "Assam": [
+     -0.05,
+     -0.145
+    ],
+    "Nagaland": [
+     0.052,
+     -0.122
+    ],
+    "Manipur": [
+     0.065,
+     0.094
+    ],
+    "Mizoram": [
+     0.045,
+     0.11
+    ],
+    "Tripura": [
+     -0.025,
+     0.052
+    ],
+    "Meghalaya": [
+     -0.04,
+     0.05
+    ],
+    "Puducherry": [
+     0.13,
+     0
+    ]
+   }
+  }
  }
 ]

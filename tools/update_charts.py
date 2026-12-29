@@ -96,7 +96,7 @@ def front_block(it):
 
 TOPIC_COLORS = {"Growth": "#F590C6", "Trade": "#6FD3EA", "Prices": "#F3E67C", "Markets": "#A99AF5",
                 "Industry": "#F7A873", "Air quality": "#8FE39A", "Health": "#FFFFFF",
-                "Agriculture": "#C9A27E"}
+                "Agriculture": "#C9A27E", "Energy": "#FCB89E"}
 HEAD = """<!DOCTYPE html>
 <html lang="en">
 <head>

@@ -14,6 +14,7 @@ IE.h=function(tag,attrs,kids){const e=document.createElement(tag);if(attrs)for(c
 const h=IE.h, esc=IE.esc;
 
 /* kinds: pct (%), pp (percentage points), idx (index), num (count), cr (₹ crore), rs (₹), x (ratio), raw */
+IE.hm=m=>{m=Math.round(m);return Math.floor(m/60)+':'+String(m%60).padStart(2,'0');};
 IE.fmt=function(v,kind){
   if(v==null||!isFinite(v))return 'n/a';
   const a=Math.abs(v);
@@ -29,6 +30,7 @@ IE.fmt=function(v,kind){
     case 'num':return a>=1e7?(v/1e7).toFixed(2)+' crore':a>=1e5?(v/1e5).toFixed(2)+' lakh':IE.IN(Math.round(v));
     case 'cr':return (v<0?'−':'')+(a>=1e5?'₹'+(a/1e5).toFixed(2)+' lakh cr':a>=100?'₹'+IE.IN(Math.round(a))+' cr':'₹'+a.toFixed(2)+' cr');
     case 'x':return v.toFixed(2);
+    case 'hm':return IE.hm(v);  // input minutes, shown as hh:mm
     case 'usd':return (v<0?'−':'')+(a>=1000?'$'+(a>=1e5?IE.IN(Math.round(a/1000)):(a/1000).toFixed(1))+'bn':'$'+IE.IN(Math.round(a))+'m');  // input US$ million; shown as $bn above $1bn
     case 'ha':return v.toFixed(2)+' ha';
     case 'inrcr':return (v<0?'−':'')+'₹'+IE.IN(Math.round(a))+' cr';
@@ -510,7 +512,7 @@ IE.scatterChart=function(el,o){const S=AXS(el);
    (sea or beyond the border) if one is defined below; labels that would overlap are left off, and every
    value is still in the tooltip. o.labels:false turns labels off; o.labelFmt(v) overrides the format. */
 IE.fmtShort=function(v,kind){if(v==null||!isFinite(v))return '';const a=Math.abs(v),m=v<0?'−':'';
-  switch(kind){case 'pct':case 'pct2':return m+(a>=100?a.toFixed(0):a>=1||a===0?a.toFixed(1):a.toFixed(2))+'%';case 'pp':return (v>0?'+':m)+a.toFixed(1);
+  switch(kind){case 'hm':return IE.hm(v);case 'pct':case 'pct2':return m+(a>=100?a.toFixed(0):a>=1||a===0?a.toFixed(1):a.toFixed(2))+'%';case 'pp':return (v>0?'+':m)+a.toFixed(1);
     case 'cr':return m+(a>=1e5?(a/1e5).toFixed(a>=1e6?0:1)+'L':IE.IN(Math.round(a)));case 'rs':return m+'₹'+(a>=1e5?(a/1e5).toFixed(1)+'L':a>=1e3?Math.round(a/1e3)+'k':Math.round(a));
     case 'num':case 'pop':return m+(a>=1e7?(a/1e7).toFixed(1)+'cr':a>=1e5?(a/1e5).toFixed(1)+'L':IE.IN(Math.round(a)));default:return m+(a>=100?IE.IN(Math.round(a)):a.toFixed(1));}};
 const CALLOUT={'Goa':[-.075,.012],'Kerala':[-.075,.03],'Puducherry':[.075,0],'Sikkim':[0,-.05],'Tripura':[-.045,.06],'Mizoram':[.055,.045],'Manipur':[.065,.01],
@@ -518,7 +520,7 @@ const CALLOUT={'Goa':[-.075,.012],'Kerala':[-.075,.03],'Puducherry':[.075,0],'Si
 IE.mapChart=function(el,o){
   csvOf(el,['State',o.title?o.title+(o.unit?' ('+o.unit+')':''):null],Object.keys(o.values||{}).filter(k=>o.values[k]!=null&&isFinite(o.values[k])).sort().map(k=>[k,cnum(o.values[k])]));
   el.textContent='';const FEAT=topojson.feature(window.GEO,window.GEO.objects.states).features;
-  const W=el.clientWidth||520,Ht=Math.min(680,W*1.08),proj=d3.geoMercator().fitExtent([[4,4],[W-4,Ht-4]],{type:'FeatureCollection',features:FEAT}),path=d3.geoPath(proj);
+  const W=el.clientWidth||520,Ht=Math.min(o.height||680,W*1.08),proj=d3.geoMercator().fitExtent([[4,4],[W-4,Ht-4]],{type:'FeatureCollection',features:FEAT}),path=d3.geoPath(proj);
   const svg=d3.select(el).append('svg').attr('width',W).attr('height',Ht).attr('role','img').attr('aria-label',o.label||'Map of India by state');watermark(svg,o,true);
   const look=f=>o.lookup?o.lookup(f.properties.n):f.properties.n;
   const fillOf=n=>{const v=o.values[n];if(o.fillOf)return o.fillOf(n)||'#161616';return v==null||!o.cl?'#161616':o.cl.f(v);};   // fillOf: colour by category instead of value
@@ -530,13 +532,13 @@ IE.mapChart=function(el,o){
     .on('click',(ev,f)=>{const n=look(f);if(o.onClick&&o.values[n]!=null)o.onClick(n);});
   const lab=svg.append('g').attr('pointer-events','none');
   if(o.labels===false)return;
-  const fs=W<460?11:13,cw=fs*.64,lf=o.labelFmt||(v=>IE.fmtShort(v,o.kind)),placed=[];
+  const fs=o.fs?o.fs[W<460?0:1]:W<460?11:13,cw=fs*.64,lf=o.labelFmt||(v=>IE.fmtShort(v,o.kind)),placed=[];
   // a label whose value is shared with another state (e.g. Ladakh showing Jammu and Kashmir) is written once
   const seen=new Set();
   const items=FEAT.map(f=>{const n=look(f),v=o.values[n];if(v==null||!isFinite(v))return null;const c=path.centroid(f),b=path.bounds(f);
       return {f,n,v,c,b,area:path.area(f),t:o.labelOf?o.labelOf(n,v):lf(v)};}).filter(d=>d&&d.t&&isFinite(d.c[0])).sort((p,q)=>q.area-p.area);
   const fits=(r)=>r.x0>=2&&r.x1<=W-2&&r.y0>=2&&r.y1<=Ht-2&&!placed.some(p=>!(r.x1<p.x0||r.x0>p.x1||r.y1<p.y0||r.y0>p.y1));
-  const box=(x,y,t)=>{const w=t.length*cw+8,hh=fs+4;return {x0:x-w/2,x1:x+w/2,y0:y-hh/2,y1:y+hh/2};};
+  const box=(x,y,t)=>{const w=(t.length-(t.includes(':')?.55:0))*cw+8,hh=fs+4;return {x0:x-w/2,x1:x+w/2,y0:y-hh/2,y1:y+hh/2};};
   const later=[];
   // a label goes where its whole box lies inside the state: the centroid if possible, else the nearest point that works
   const inside=(f,x,y)=>{const ll=proj.invert([x,y]);return ll&&d3.geoContains(f,ll);};
@@ -549,7 +551,7 @@ IE.mapChart=function(el,o){
       if(best){placed.push(best);seen.add(d.n);d.r=best;return;}}
     later.push(d);});
   // small states: callout into empty space, after the big ones are placed
-  later.forEach(d=>{const co=CALLOUT[d.f.properties.n];if(!co||seen.has(d.n))return;const x=d.c[0]+co[0]*W,y=d.c[1]+co[1]*Ht,r=box(x,y,d.t);if(!fits(r))return;placed.push(r);seen.add(d.n);d.r=r;d.lead=true;});
+  later.forEach(d=>{const co=(o.callout||{})[d.f.properties.n]||CALLOUT[d.f.properties.n];if(!co||seen.has(d.n))return;const x=d.c[0]+co[0]*W,y=d.c[1]+co[1]*Ht,r=box(x,y,d.t);if(!fits(r))return;placed.push(r);seen.add(d.n);d.r=r;d.lead=true;});
   items.filter(d=>d.r).forEach(d=>{const x=(d.r.x0+d.r.x1)/2,y=(d.r.y0+d.r.y1)/2;
     if(d.lead){lab.append('line').attr('x1',d.c[0]).attr('y1',d.c[1]).attr('x2',Math.max(d.r.x0,Math.min(d.r.x1,d.c[0]))).attr('y2',d.c[1]<d.r.y0?d.r.y0:d.c[1]>d.r.y1?d.r.y1:y).attr('stroke','#fff').attr('stroke-width',1).attr('stroke-opacity',.75);
       lab.append('circle').attr('cx',d.c[0]).attr('cy',d.c[1]).attr('r',2).attr('fill','#fff');}

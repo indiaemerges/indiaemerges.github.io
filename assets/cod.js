@@ -293,6 +293,7 @@ function dots(box,spec,rows){
   let t,lw=window.innerWidth;window.addEventListener('resize',()=>{if(window.innerWidth===lw)return;lw=window.innerWidth;clearTimeout(t);t=setTimeout(draw,180);});
 }
 /* State map with a toggle between measures: spec {type:'map', data, state, measures:[{col,label,kind,unit}], tip:[[column,label,kind]]}.
+   Optional: fs [phone, desktop] label size, height, callout / callout_m {state:[dx,dy]} (shares of map width and height), and a `note` column in the CSV shown in the tooltip.
    Loads topojson and the India outline only when a map chart is shown. */
 const once={};function script(src){return once[src]||(once[src]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s);}));}
 async function map(box,spec,rows){
@@ -319,9 +320,9 @@ async function map(box,spec,rows){
     let t,lw=window.innerWidth;window.addEventListener('resize',()=>{if(window.innerWidth===lw)return;lw=window.innerWidth;clearTimeout(t);t=setTimeout(drawC,180);});}
   function draw(){const M=spec.measures[st.m],values={};rows.forEach(r=>{const v=num(r[M.col]);if(v!=null)values[r[spec.state]]=v;});
     const cl=IE.classer(Object.values(values),null,M.breaks);lg.textContent='';lg.appendChild(IE.scaleLegend(cl,M.kind));
-    IE.mapChart(plot,{values,cl,kind:M.kind,title:M.label,unit:M.unit,label:(spec.title||'Map')+': '+M.label,
-      tipHtml:(geo,n)=>{const r=byState[n];if(!r)return '<div class="t">'+IE.esc(geo)+'</div><div class="m">No data</div>';
-        return '<div class="t">'+IE.esc(geo)+'</div>'+(spec.tip||[]).map(t=>'<div class="r"><span>'+IE.esc(t[1])+'</span><b>'+IE.fmt(num(r[t[0]]),t[2])+'</b></div>').join('')+(M.unit?'<div class="m">'+IE.esc(M.unit)+'</div>':'');}});}
+    IE.mapChart(plot,{values,cl,kind:M.kind,title:M.label,unit:M.unit,label:(spec.title||'Map')+': '+M.label,fs:spec.fs,height:spec.height,callout:window.innerWidth<640?spec.callout_m||spec.callout:spec.callout,
+      tipHtml:(geo,n)=>{const r=byState[n];if(r&&r.note&&num(r[M.col])==null)return '<div class="t">'+IE.esc(geo)+'</div><div class="m">'+IE.esc(r.note)+'</div>';if(!r)return '<div class="t">'+IE.esc(geo)+'</div><div class="m">No data</div>';
+        return '<div class="t">'+IE.esc(geo)+'</div>'+(spec.tip||[]).map(t=>'<div class="r"><span>'+IE.esc(t[1])+'</span><b>'+IE.fmt(num(r[t[0]]),t[2])+'</b></div>').join('')+(r.note?'<div class="m">'+IE.esc(r.note)+'</div>':'')+(M.unit?'<div class="m">'+IE.esc(M.unit)+'</div>':'');}});}
   controls();draw();box.classList.add('ready');
   let t,lw=window.innerWidth;window.addEventListener('resize',()=>{if(window.innerWidth===lw)return;lw=window.innerWidth;clearTimeout(t);t=setTimeout(draw,180);});
 }
