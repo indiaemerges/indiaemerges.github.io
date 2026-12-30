@@ -8,6 +8,7 @@ import datetime as dt
 import json
 import os
 import pathlib
+import random
 import time
 import urllib.parse
 import urllib.request
@@ -25,20 +26,22 @@ ASI_IND = [1, 2, 3, 5, 6, 7, 9, 10, 13, 15, 16, 17, 18, 19, 20, 21, 23, 28, 29, 
 ASI_STATE_NIC_IND = [19, 31, 2, 15]   # GVA, persons engaged, factories in operation, output
 
 
-def _page(path, q, page, tries=5):
+def _page(path, q, page, tries=8):
+    """One API page. The API's front end intermittently answers valid queries with an HTML 400 (seen Dec 2026),
+    so any failure is retried with a growing, jittered back-off (about 3.5 minutes in all before giving up)."""
     url = f"{API}/{path}?{urllib.parse.urlencode(dict(q, page=page), safe=',')}"
     for k in range(tries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "indiaemerges-data/1.0"})
             with urllib.request.urlopen(req, timeout=90) as r:
                 return json.loads(r.read())
-        except Exception as e:  # network hiccups: back off and retry
+        except Exception as e:  # transient 400s and network hiccups: back off and retry
             if k == tries - 1:
                 raise RuntimeError(f"{url}: {e}")
-            time.sleep(2 * (k + 1))
+            time.sleep(min(60, 3 * 2 ** k) * (0.75 + 0.5 * random.random()))
 
 
-def get(path, params, workers=6):
+def get(path, params, workers=3):
     """All rows for a query. The API returns at most 200 rows a page, so later pages are fetched in parallel."""
     q = dict(params, Format="JSON", limit=200)
     j = _page(path, q, 1)
@@ -69,7 +72,7 @@ def fetch_iip():
         for y in range(y0, this_year + 1):
             jobs.append(("iip/getIIPMonthly", dict(base_year=base, frequency="Monthly", type="All", year=y)))
         jobs.append(("iip/getIIPAnnual", dict(base_year=base, frequency="Annually", type="All")))
-    with cf.ThreadPoolExecutor(6) as ex:
+    with cf.ThreadPoolExecutor(3) as ex:
         res = list(ex.map(lambda j: (j, get(*j)), jobs))
 
     series, monthly, annual = {}, {}, {}

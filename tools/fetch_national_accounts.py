@@ -142,7 +142,7 @@ def build():
                 continue
             for ind in range(1, 21):
                 jobs.append((base, series, freq, ind))
-    with cf.ThreadPoolExecutor(6) as ex:
+    with cf.ThreadPoolExecutor(3) as ex:
         res = list(ex.map(lambda j: (j, fetch(*j)), jobs))
 
     stores = {}
@@ -222,7 +222,7 @@ def fetch_states():
     missing from the API (it carries GSVA, taxes and subsidies for them), GSDP is GSVA + taxes on products -
     subsidies on products, the identity that holds to within ₹0.5 crore for every state that has both."""
     jobs = [23, 31, 29, 33, 34]
-    with cf.ThreadPoolExecutor(5) as ex:
+    with cf.ThreadPoolExecutor(3) as ex:
         res = dict(zip(jobs, ex.map(lambda i: get("nas/getNASData", dict(base_year="2011-12", series="Current", frequency_code="Annually",
                                                                        indicator_code=i, state_code=STATE_CODES)), jobs)))
     val = {}  # (item, state, year) -> [cur, con]
