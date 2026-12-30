@@ -9,6 +9,7 @@ import json
 import os
 import pathlib
 import random
+import threading
 import time
 import urllib.parse
 import urllib.request
@@ -26,19 +27,36 @@ ASI_IND = [1, 2, 3, 5, 6, 7, 9, 10, 13, 15, 16, 17, 18, 19, 20, 21, 23, 28, 29, 
 ASI_STATE_NIC_IND = [19, 31, 2, 15]   # GVA, persons engaged, factories in operation, output
 
 
-def _page(path, q, page, tries=8):
+_PACE = threading.Lock()
+_LAST = [0.0]
+STATS = {'requests': 0, 'retries': 0}
+MIN_GAP = 0.05  # seconds between requests across all threads (the 400 rate did not fall when requests were slowed)
+
+
+def _pace():
+    with _PACE:
+        wait = _LAST[0] + MIN_GAP - time.monotonic()
+        if wait > 0:
+            time.sleep(wait)
+        _LAST[0] = time.monotonic()
+
+
+def _page(path, q, page, tries=12):
     """One API page. The API's front end intermittently answers valid queries with an HTML 400 (seen Dec 2026),
-    so any failure is retried with a growing, jittered back-off (about 3.5 minutes in all before giving up)."""
+    so any failure is retried with a growing, jittered back-off (about 10 minutes in all before giving up)."""
     url = f"{API}/{path}?{urllib.parse.urlencode(dict(q, page=page), safe=',')}"
     for k in range(tries):
         try:
+            _pace()
+            STATS['requests'] += 1
             req = urllib.request.Request(url, headers={"User-Agent": "indiaemerges-data/1.0"})
             with urllib.request.urlopen(req, timeout=90) as r:
                 return json.loads(r.read())
         except Exception as e:  # transient 400s and network hiccups: back off and retry
             if k == tries - 1:
                 raise RuntimeError(f"{url}: {e}")
-            time.sleep(min(60, 3 * 2 ** k) * (0.75 + 0.5 * random.random()))
+            STATS['retries'] += 1
+            time.sleep(min(90, 3 * 2 ** k) * (0.75 + 0.5 * random.random()))
 
 
 def get(path, params, workers=3):
@@ -256,6 +274,9 @@ def main():
     iip = fetch_iip()
     write_if_changed(OUT / "iip.json", iip)
     print("IIP:", len(iip["series"]), "series; latest", iip["meta"]["latest_month"], f"{time.time()-t:.0f}s")
+    if os.environ.get("ASI") == "0":   # ASI is annual and takes ~1,000 API pages; the workflow fetches it weekly
+        print("ASI skipped (ASI=0)")
+        return
     asi = fetch_asi()
     asi["gdp_deflator"] = fetch_gdp_deflator()
     asi["meta"]["deflator_source"] = "MoSPI National Accounts, 2011-12 base: GDP at current / constant prices"
@@ -271,4 +292,6 @@ def main():
 
 
 if __name__ == "__main__":
+    t0 = time.time()
     main()
+    print(f"MoSPI API: {STATS['requests']} requests, {STATS['retries']} retried, {time.time() - t0:.0f} s")

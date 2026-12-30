@@ -2,7 +2,7 @@ name: Refresh industry data (IIP and ASI)
 
 on:
   schedule:
-    - cron: "43 7 * * *"   # daily, 07:43 UTC; commits only when MoSPI has published new numbers
+    - cron: "43 7 * * *"   # daily, 07:43 UTC; commits only when MoSPI has published new numbers. IIP daily; ASI (annual) on Mondays and manual runs
   workflow_dispatch:
 
 permissions:
@@ -11,13 +11,15 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python tools/fetch_industry.py
+      - run: |
+          if [ "$(date -u +%u)" = 1 ] || [ "${{ github.event_name }}" = workflow_dispatch ]; then export ASI=1; else export ASI=0; fi
+          python tools/fetch_industry.py
       - name: Commit if changed
         run: |
           if [ -n "$(git status --porcelain industry/data)" ]; then
