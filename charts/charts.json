@@ -1507,5 +1507,32 @@
     ]
    }
   }
+ },
+ {
+  "date": "2026-12-31",
+  "file": "2026-12-31-electricity.png",
+  "topic": "Energy",
+  "title": "After a flat 2025, India's electricity output is up 12% this year",
+  "subtitle": "Year-on-year change in India's electricity generation, per cent, by month, from the Index of Industrial Production. April 2022 to March 2024 on the 2011-12 base; from April 2024 on the 2022-23 base.",
+  "caption": "India generated 12.0% more electricity in April–November 2026 than a year earlier, the fastest growth for those months in more than a decade. A year earlier, output in the same months was 0.2% lower than in 2024: an early, heavy monsoon cut demand for cooling, and generation fell in May, June, October and November 2025. This year an El Niño brought record heat and a weak monsoon. Output grew by double digits in most months from May, and by 23.3% in October against a weak October 2025. Taken over the two years, growth averaged about 5.7% a year, close to the 5–9% of the three years before. The weak monsoon also shaped the supply mix. Renewable generation grew 10.0% in April–November, about half the previous year's pace, while non-renewable plants, mostly coal, grew 12.8% after falling 6.3% a year earlier. The index measures electricity generated, a close proxy for demand.",
+  "alt": "Bar chart of monthly year-on-year growth in electricity generation, April 2022 to November 2026. Growth was mostly between 1% and 24% in 2022-23 and between -2% and 20% in 2023-24, mostly 0% to 14% in 2024-25, then weak in 2025-26 with falls in May (-4.7%), June (-1.2%), October (-7.0%) and November (-1.5%) 2025. In 2026-27 growth was 5.5% in April, then 9% to 13% from May to September, 23.3% in October and 10.5% in November 2026.",
+  "source": "MoSPI Index of Industrial Production, electricity: 2011-12 base for April 2022 to March 2024, 2022-23 base from April 2024 (the two bases' growth rates for April 2024 to March 2026 match to within 0.1 percentage point). April–November growth, two-year average and renewable / non-renewable split calculated by indiaemerges from index levels.",
+  "interactive": {
+   "type": "bars",
+   "data": "data/2026-12-31-electricity.csv",
+   "x": "label",
+   "tip": "period",
+   "group": "financial_year",
+   "kind": "pct",
+   "series": [
+    [
+     "growth_pct",
+     "Electricity generation",
+     "#6FD3EA"
+    ]
+   ],
+   "ytitle": "% change on a year earlier",
+   "unit": "% change on the same month a year earlier"
+  }
  }
 ]
