@@ -1542,5 +1542,88 @@
     ]
    ]
   }
+ },
+ {
+  "date": "2026-12-31",
+  "file": "2026-12-31-year-in-data.png",
+  "topic": "Economy",
+  "title": "2026 in one chart: India kept growing, but prices rose all year",
+  "subtitle": "30 monthly indicators from MoSPI, January to November 2026. Activity, energy and prices are % changes on a year earlier; jobs are rates. Each row is shaded on its own scale, from its lowest value of the year (dark) to its highest (bright).",
+  "caption": "Read across the rows and 2026 splits in two. Activity held up: factory output grew in every month and capital goods by double digits in most, services output grew 8–16% a month from April, when the experimental index begins, and solar capacity was up a third or more on a year earlier. Prices are the brightest part of the chart. Almost every price row climbs from left to right. Consumer inflation rose from 2.7% in January to 6.2% in November, food from 2.1% to 9.0%, and wholesale inflation from 1.2% to 11.9% after fuel prices jumped in April with the Gulf conflict. Jobs were steadier: unemployment peaked at 5.5% in May and June and fell to a 2026 low of 4.7% in November. Participation rates dip every summer with the farm season, so their shading reflects the season as much as the trend. October's surge in industry and November's slowdown are largely base effects from a weak October and a strong November in 2025.",
+  "alt": "Heatmap of 30 Indian economic indicators by month, January to November 2026, in four groups. Activity: industrial production growth between 2.8% and 14.2%; mining mostly negative; capital goods 3.4% to 21.7%; services production 7.9% to 16.4% from April. Energy: renewable capacity up 21% to 25% and solar 34% to 43% on a year earlier. Prices: CPI inflation rising steadily from 2.7% to 6.2%, CPI food from 2.1% to 9.0%, WPI from 1.2% to 11.9%, WPI fuel and power from -3.8% to 31.2%. Jobs: unemployment between 4.7% and 5.5%, youth unemployment between 14.0% and 16.2%, labour force participation between 54.4% and 56.3%.",
+  "source": "MoSPI via the eSankhyiki API: Index of Industrial Production (base 2022-23); Index of Service Production (trial, base 2024-25, growth rates from April 2026); CPI (base 2024); Labour Bureau CPI for agricultural labourers (base 2019); Periodic Labour Force Survey monthly bulletins (current weekly status, ages 15 and over unless stated); MNRE installed renewable capacity (to October). Wholesale Price Index (base 2022-23, OEA/DPIIT): inflation calculated by indiaemerges from the published index, so may differ from official rates by 0.1 point. Capacity growth calculated by indiaemerges. Blank cells: not yet published or not available.",
+  "interactive": {
+   "type": "grid",
+   "data": "data/2026-12-31-year-in-data.csv",
+   "group": "group",
+   "name": "indicator",
+   "unit": "unit",
+   "year": "2026",
+   "cols": [
+    [
+     "2026-01",
+     "Jan",
+     "J"
+    ],
+    [
+     "2026-02",
+     "Feb",
+     "F"
+    ],
+    [
+     "2026-03",
+     "Mar",
+     "M"
+    ],
+    [
+     "2026-04",
+     "Apr",
+     "A"
+    ],
+    [
+     "2026-05",
+     "May",
+     "M"
+    ],
+    [
+     "2026-06",
+     "Jun",
+     "J"
+    ],
+    [
+     "2026-07",
+     "Jul",
+     "J"
+    ],
+    [
+     "2026-08",
+     "Aug",
+     "A"
+    ],
+    [
+     "2026-09",
+     "Sep",
+     "S"
+    ],
+    [
+     "2026-10",
+     "Oct",
+     "O"
+    ],
+    [
+     "2026-11",
+     "Nov",
+     "N"
+    ]
+   ],
+   "colors": {
+    "Activity": "#6FD3EA",
+    "Energy": "#F3E67C",
+    "Prices": "#F590C6",
+    "Jobs": "#A99AF5"
+   },
+   "dec": 1,
+   "short": "short"
+  }
  }
 ]

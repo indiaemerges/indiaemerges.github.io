@@ -1,0 +1,31 @@
+group,indicator,short,unit,source,2026-01,2026-02,2026-03,2026-04,2026-05,2026-06,2026-07,2026-08,2026-09,2026-10,2026-11
+Activity,Industrial production,Industrial output,% change on a year earlier,MoSPI IIP (base 2022-23),4.1,4.4,3,4.9,5,8.8,7.4,7.8,6.3,14.2,2.8
+Activity,Manufacturing,Manufacturing,% change on a year earlier,MoSPI IIP (base 2022-23),4.6,5.7,4,6.1,5.2,9.5,8.2,8.6,7.1,15.5,2.8
+Activity,Mining,Mining,% change on a year earlier,MoSPI IIP (base 2022-23),-0.5,-2.4,-2.6,-3.8,-1.4,1.6,-0.9,-4.6,-6.2,0,-4.7
+Activity,Electricity,Electricity,% change on a year earlier,MoSPI IIP (base 2022-23),5.1,2.2,0.8,5.5,11.1,11.4,9.3,13.3,12.6,23.3,10.5
+Activity,Capital goods,Capital goods,% change on a year earlier,MoSPI IIP (base 2022-23),12.4,16.5,8.5,12,15.5,17.9,19,15.9,11.2,21.7,3.4
+Activity,Infrastructure and construction goods,Infrastructure goods,% change on a year earlier,MoSPI IIP (base 2022-23),12.9,10.1,5.2,6,6.6,8.8,8,8,7.5,10.7,1.8
+Activity,Consumer durables,Durables,% change on a year earlier,MoSPI IIP (base 2022-23),-0.2,4.2,2.4,5.6,8,10.3,12,10.5,6.5,22,-0.9
+Activity,Consumer non-durables,Non-durables,% change on a year earlier,MoSPI IIP (base 2022-23),-1.2,1.6,-0.6,0.2,-0.4,5.6,-0.8,-1.1,1,13.4,-0.7
+Activity,Services production (experimental),Services (experimental),% change on a year earlier,"MoSPI Index of Service Production (trial, base 2024-25); growth rates start April 2026",,,,16.4,7.9,11.9,11.5,11.8,8.6,9.9,
+Energy,Renewable power capacity,Renewable capacity,% change in installed capacity on a year earlier,"MNRE installed capacity, via MoSPI",24.0,24.2,24.8,24.9,24.7,23.3,22.8,21.8,21.0,21.1,
+Energy,Solar power capacity,Solar capacity,% change in installed capacity on a year earlier,"MNRE installed capacity, via MoSPI",40.1,40.0,42.2,42.9,41.7,39.5,38.3,36.5,34.3,34.3,
+Prices,Consumer prices (CPI),CPI,% change on a year earlier,MoSPI CPI (base 2024),2.74,3.21,3.4,3.48,3.93,4.38,4.45,4.83,5.54,6.09,6.17
+Prices,CPI food,CPI food,% change on a year earlier,MoSPI CPI (base 2024),2.13,3.47,3.87,4.2,4.78,5.32,5.52,5.97,7.74,8.94,9.04
+Prices,CPI rural,CPI rural,% change on a year earlier,MoSPI CPI (base 2024),2.73,3.37,3.63,3.74,4.25,4.74,4.84,5.24,6.08,6.63,6.74
+Prices,CPI urban,CPI urban,% change on a year earlier,MoSPI CPI (base 2024),2.75,3.02,3.11,3.16,3.53,3.93,3.96,4.31,4.88,5.42,5.46
+Prices,"CPI housing, water, electricity, gas and other fuels",CPI housing & utilities,% change on a year earlier,MoSPI CPI (base 2024),1.47,1.52,1.96,1.71,1.73,2,2.16,2.62,2.74,2.9,3.22
+Prices,CPI transport,CPI transport,% change on a year earlier,MoSPI CPI (base 2024),0.09,-0.05,0,-0.01,1.75,4.32,4.44,4.61,5.01,5.84,5.98
+Prices,CPI for agricultural labourers,CPI farm labourers,% change on a year earlier,"Labour Bureau CPI-AL (base 2019), via MoSPI",1.6,2.6,3.2,3.4,4.1,4.5,4.7,5.2,6.3,7.3,7.7
+Prices,Wholesale prices (WPI),WPI,% change on a year earlier,"OEA/DPIIT WPI (base 2022-23), inflation calculated from the published index",1.2,2.2,4.0,8.4,9.9,10.0,9.8,9.9,11.4,12.3,11.9
+Prices,WPI food,WPI food,% change on a year earlier,"OEA/DPIIT WPI (base 2022-23), inflation calculated from the published index",-0.4,1.3,1.9,3.3,4.6,6.2,6.6,6.4,8.3,8.6,8.5
+Prices,WPI fuel and power,WPI fuel and power,% change on a year earlier,"OEA/DPIIT WPI (base 2022-23), inflation calculated from the published index",-3.8,-3.4,3.2,25.0,30.8,27.2,19.8,23.2,26.9,32.8,31.2
+Prices,WPI manufactured products,WPI manufactured,% change on a year earlier,"OEA/DPIIT WPI (base 2022-23), inflation calculated from the published index",2.8,3.6,4.8,6.7,7.7,7.8,8.3,8.5,9.6,9.5,9.0
+Prices,WPI primary articles,WPI primary,% change on a year earlier,"OEA/DPIIT WPI (base 2022-23), inflation calculated from the published index",-0.1,1.6,2.6,4.0,5.3,7.0,8.6,7.1,8.4,9.2,9.3
+Jobs,Unemployment rate,Unemployment,% of labour force,"MoSPI PLFS monthly bulletin (current weekly status, ages 15+ unless stated)",5.0,4.9,5.1,5.2,5.5,5.5,5.1,5.0,5.0,4.9,4.7
+Jobs,Urban unemployment rate,Urban unemployment,% of labour force,"MoSPI PLFS monthly bulletin (current weekly status, ages 15+ unless stated)",7.0,6.6,6.8,6.6,6.4,6.6,6.7,6.8,6.9,6.7,6.3
+Jobs,Youth unemployment rate (15–29),Youth unemployment,% of labour force,"MoSPI PLFS monthly bulletin (current weekly status, ages 15+ unless stated)",14.7,14.8,15.2,15.3,15.9,16.2,15.6,15.1,15.2,14.7,14.0
+Jobs,Women’s unemployment rate,Women’s unemployment,% of labour force,"MoSPI PLFS monthly bulletin (current weekly status, ages 15+ unless stated)",5.6,5.1,5.3,5.4,5.6,5.9,5.4,5.1,5.2,5.0,4.7
+Jobs,Labour force participation,Participation rate,% of population,"MoSPI PLFS monthly bulletin (current weekly status, ages 15+ unless stated)",55.9,55.9,55.4,55.0,54.4,54.4,55.4,55.6,55.5,55.7,56.3
+Jobs,Women’s labour force participation,Women’s participation,% of population,"MoSPI PLFS monthly bulletin (current weekly status, ages 15+ unless stated)",35.1,35.3,34.4,33.9,32.8,32.7,34.4,34.8,34.6,35.0,36.1
+Jobs,Share of people employed,Share employed,% of population,"MoSPI PLFS monthly bulletin (current weekly status, ages 15+ unless stated)",53.1,53.2,52.6,52.2,51.4,51.4,52.5,52.8,52.7,53.0,53.7

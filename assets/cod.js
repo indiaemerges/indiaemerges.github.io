@@ -21,6 +21,7 @@ async function build(box){
   if(spec.type==='hbar')return hbar(box,spec,rows);
   if(spec.type==='ribbons')return ribbons(box,spec,rows);
   if(spec.type==='heat')return heat(box,spec,rows);
+  if(spec.type==='grid')return grid(box,spec,rows);
   if(spec.type==='stack')return stack(box,spec,rows);
   const L=rows.map(r=>r[spec.x]),col=c=>rows.map(r=>r[c]===''||r[c]==null?null:+r[c]);
   const st={m:0,view:'total',a:0,b:L.length-1};
@@ -238,7 +239,7 @@ function heat(box,spec,rows){
       if(l.h!=null){svg.append('text').attr('x',0).attr('y',l.y+hh*.68).attr('font-size',narrow?16:19).attr('font-weight',700).text(l.h);return;}
       const g=svg.append('g'),r=l.r;g.append('rect').attr('x',0).attr('y',l.y).attr('width',W).attr('height',rh).attr('fill','transparent');
       /* names that don't fit wrap onto a second line (a third would be cut with an ellipsis) */
-      const ws=r.name.split(' '),ln=[''];ws.forEach(w=>{const c=ln[ln.length-1];if(c&&(c+' '+w).length>maxc)ln.push(w);else ln[ln.length-1]=c?c+' '+w:w;});
+      const ws=((narrow&&r.short)||r.name).split(' '),ln=[''];ws.forEach(w=>{const c=ln[ln.length-1];if(c&&(c+' '+w).length>maxc)ln.push(w);else ln[ln.length-1]=c?c+' '+w:w;});
       if(ln.length>2){ln.length=2;ln[1]=ln[1].slice(0,maxc-1)+'…';}
       ln.forEach((t,k)=>g.append('text').attr('x',0).attr('y',l.y+rh/2+6+(ln.length===2?(k?8:-9):0)).attr('font-size',ln.length===2?fs-1:fs).text(t));
       r.v.forEach((v,j)=>{const bx=x0+j*(cw+gap),c=v==null?'#111':col(v),rgb=d3.rgb(c),lum=(.299*rgb.r+.587*rgb.g+.114*rgb.b)/255;
@@ -248,6 +249,42 @@ function heat(box,spec,rows){
   }
   draw();box.classList.add('ready');
   let t,lw=window.innerWidth;window.addEventListener('resize',()=>{if(window.innerWidth===lw)return;lw=window.innerWidth;clearTimeout(t);t=setTimeout(draw,180);});
+}
+/* Month-by-indicator grid: spec {type:'grid', data, group, name, unit, cols:[[column,label,short label]], colors:{group:color}, dec}.
+   Each row is shaded on its own scale: the darkest cell is the row's lowest value, the brightest its highest, in its group's colour.
+   Values are printed when the cells are wide enough; every cell has a tooltip. Rows keep the file's order; a new group starts a heading. */
+function grid(box,spec,rows){
+  const plot=box.querySelector('.cod-plot'),lg=box.querySelector('.cod-legend'),num=v=>v===''||v==null?null:+v,DEC=spec.dec==null?1:spec.dec;
+  const CL=spec.colors||{},base='#1b1b1b',F=v=>{if(v==null)return 'n/a';const t=Math.abs(v).toFixed(DEC);return (v<0&&+t!==0?'−':'')+t;};
+  const R=rows.map(r=>{const v=spec.cols.map(c=>num(r[c[0]])),ok=v.filter(x=>x!=null);return {g:r[spec.group],name:r[spec.name],short:spec.short?r[spec.short]:'',unit:spec.unit?r[spec.unit]:'',v,lo:d3.min(ok),hi:d3.max(ok)};});
+  const groups=[...new Set(R.map(r=>r.g))];
+  lg.innerHTML=groups.map(g=>'<span style="display:inline-flex;align-items:center;gap:6px"><i style="display:inline-block;width:44px;height:12px;border-radius:3px;background:linear-gradient(90deg,'+base+','+(CL[g]||'#6FD3EA')+')"></i>'+IE.esc(g)+'</span>').join('')+'<span style="opacity:.75">Each row: darkest = its lowest value this year, brightest = its highest</span>';
+  function draw(){
+    IE.csvOf(plot,[spec.group,spec.name].concat(spec.unit?['Unit']:[],spec.cols.map(c=>c[1])),R.map(r=>[r.g,r.name].concat(spec.unit?[r.unit]:[],r.v)));
+    plot.textContent='';const W=plot.clientWidth||600,narrow=W<560,n=spec.cols.length;
+    const fs=narrow?13:18,lw=narrow?Math.min(132,W*.36):Math.min(380,W*.3),gap=narrow?2:4,cw=(W-lw-(n-1)*gap)/n,rh=narrow?30:38,hh=narrow?34:44,top=narrow?30:40;
+    const showV=cw>=(narrow?30:44),vfs=Math.min(narrow?12:19,cw/3.1);
+    const lines=[];let y=top,last=null;R.forEach(r=>{if(r.g!==last){lines.push({h:r.g,y});y+=hh;last=r.g;}lines.push({r,y});y+=rh;});
+    const svg=d3.select(plot).append('svg').attr('width',W).attr('height',y+6).attr('role','img').attr('aria-label',spec.title||'Heatmap');
+    spec.cols.forEach((c,j)=>svg.append('text').attr('x',lw+j*(cw+gap)+cw/2).attr('y',top-10).attr('text-anchor','middle').attr('font-size',narrow?13:18).attr('font-weight',600).text(narrow&&c[2]?c[2]:c[1]));
+    const maxc=Math.floor((lw-8)/(fs*.53));
+    lines.forEach(l=>{
+      if(l.h!=null){svg.append('text').attr('x',0).attr('y',l.y+hh*.7).attr('font-size',narrow?15:20).attr('font-weight',700).style('fill',CL[l.h]||null).text(l.h);return;}
+      const r=l.r,g=svg.append('g'),hue=CL[r.g]||'#6FD3EA',sc=d3.interpolateRgb(base,hue);
+      const ws=((narrow&&r.short)||r.name).split(' '),ln=[''];ws.forEach(w=>{const c=ln[ln.length-1];if(c&&(c+' '+w).length>maxc)ln.push(w);else ln[ln.length-1]=c?c+' '+w:w;});
+      if(ln.length>2){ln.length=2;ln[1]=ln[1].slice(0,maxc-1)+'…';}
+      const nf=ln.length===2?fs-2:fs;ln.forEach((t,k)=>g.append('text').attr('x',0).attr('y',l.y+rh/2+nf*.36+(ln.length===2?(k?nf*.55:-nf*.55):0)).attr('font-size',nf).text(t));
+      r.v.forEach((v,j)=>{const bx=lw+j*(cw+gap);
+        if(v==null){g.append('rect').attr('x',bx+.5).attr('y',l.y+2.5).attr('width',cw-1).attr('height',rh-5).attr('rx',3).attr('fill','none').attr('stroke','#333');return;}
+        const t=r.hi>r.lo?(v-r.lo)/(r.hi-r.lo):.5,c=sc(.08+.92*t),rgb=d3.rgb(c),lum=(.299*rgb.r+.587*rgb.g+.114*rgb.b)/255;
+        const cell=g.append('rect').attr('x',bx).attr('y',l.y+2).attr('width',cw).attr('height',rh-4).attr('rx',3).attr('fill',c);
+        if(showV)g.append('text').attr('x',bx+cw/2).attr('y',l.y+rh/2+vfs*.36).attr('text-anchor','middle').attr('font-size',vfs).style('fill',lum>.5?'#000':'#fff').style('pointer-events','none').text(F(v));
+        cell.on('mousemove',ev=>IE.tip.show('<div class="t">'+IE.esc(r.name)+'</div><div class="r"><span>'+IE.esc(spec.cols[j][1]+(spec.year?' '+spec.year:''))+'</span><b>'+F(v)+'%</b></div>'+(r.unit?'<div class="m">'+IE.esc(r.unit)+'</div>':''),ev)).on('mouseleave',IE.tip.hide);});
+    });
+    IE.watermark(svg,{},false);
+  }
+  draw();box.classList.add('ready');if(document.fonts)document.fonts.ready.then(draw);
+  let t,lw0=window.innerWidth;window.addEventListener('resize',()=>{if(window.innerWidth===lw0)return;lw0=window.innerWidth;clearTimeout(t);t=setTimeout(draw,180);});
 }
 /* Stacked horizontal bars: spec {type:'stack', data, name, segs:[[column,label,color]], count:[column,label], max, step, xlabel, unit}.
    One bar per row in file order; segments wide enough carry their count; one count column sits at the right. */
