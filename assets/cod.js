@@ -262,26 +262,35 @@ function grid(box,spec,rows){
   function draw(){
     IE.csvOf(plot,[spec.group,spec.name].concat(spec.unit?['Unit']:[],spec.cols.map(c=>c[1])),R.map(r=>[r.g,r.name].concat(spec.unit?[r.unit]:[],r.v)));
     plot.textContent='';const W=plot.clientWidth||600,narrow=W<560,n=spec.cols.length;
-    const fs=narrow?13:18,lw=narrow?Math.min(132,W*.36):Math.min(380,W*.3),gap=narrow?2:4,cw=(W-lw-(n-1)*gap)/n,rh=narrow?30:38,hh=narrow?34:44,top=narrow?30:40;
-    const showV=cw>=(narrow?30:44),vfs=Math.min(narrow?12:19,cw/3.1);
+    const fs=narrow?13:18,lw=narrow?Math.min(118,W*.33):Math.min(380,W*.3),gap=narrow?3:4,rh=narrow?32:38,hh=narrow?34:44,top=narrow?30:40;
+    /* phones: cells keep room for a number and the months scroll sideways while the names stay put */
+    const cwFit=(W-lw-(n-1)*gap)/n,cw=narrow?Math.max(cwFit,44):cwFit,vfs=narrow?13:Math.min(19,cw/3.1);
+    const gw=n*cw+(n-1)*gap,scroll=lw+gw>W+1;
     const lines=[];let y=top,last=null;R.forEach(r=>{if(r.g!==last){lines.push({h:r.g,y});y+=hh;last=r.g;}lines.push({r,y});y+=rh;});
-    const svg=d3.select(plot).append('svg').attr('width',W).attr('height',y+6).attr('role','img').attr('aria-label',spec.title||'Heatmap');
-    spec.cols.forEach((c,j)=>svg.append('text').attr('x',lw+j*(cw+gap)+cw/2).attr('y',top-10).attr('text-anchor','middle').attr('font-size',narrow?13:18).attr('font-weight',600).text(narrow&&c[2]?c[2]:c[1]));
+    const H=y+6;let L,C,x0;
+    if(scroll){
+      const wrap=d3.select(plot).append('div').style('display','flex').style('position','relative');
+      L=wrap.append('svg').attr('width',lw).attr('height',H).style('flex','0 0 auto');
+      const sd=wrap.append('div').style('overflow-x','auto').style('flex','1 1 auto').style('-webkit-overflow-scrolling','touch');
+      C=sd.append('svg').attr('width',gw+4).attr('height',H).attr('role','img').attr('aria-label',spec.title||'Heatmap');x0=2;
+      d3.select(plot).append('div').style('font-size','13px').style('opacity','.7').style('text-align','right').style('margin-top','4px').text('Swipe the months sideways →');
+    }else{L=C=d3.select(plot).append('svg').attr('width',W).attr('height',H).attr('role','img').attr('aria-label',spec.title||'Heatmap');x0=lw;}
+    spec.cols.forEach((c,j)=>C.append('text').attr('x',x0+j*(cw+gap)+cw/2).attr('y',top-10).attr('text-anchor','middle').attr('font-size',narrow?13:18).attr('font-weight',600).text(c[1]));
     const maxc=Math.floor((lw-8)/(fs*.53));
     lines.forEach(l=>{
-      if(l.h!=null){svg.append('text').attr('x',0).attr('y',l.y+hh*.7).attr('font-size',narrow?15:20).attr('font-weight',700).style('fill',CL[l.h]||null).text(l.h);return;}
-      const r=l.r,g=svg.append('g'),hue=CL[r.g]||'#6FD3EA',sc=d3.interpolateRgb(base,hue);
+      if(l.h!=null){L.append('text').attr('x',0).attr('y',l.y+hh*.7).attr('font-size',narrow?15:20).attr('font-weight',700).style('fill',CL[l.h]||null).text(l.h);return;}
+      const r=l.r,g=C.append('g'),hue=CL[r.g]||'#6FD3EA',sc=d3.interpolateRgb(base,hue);
       const ws=((narrow&&r.short)||r.name).split(' '),ln=[''];ws.forEach(w=>{const c=ln[ln.length-1];if(c&&(c+' '+w).length>maxc)ln.push(w);else ln[ln.length-1]=c?c+' '+w:w;});
       if(ln.length>2){ln.length=2;ln[1]=ln[1].slice(0,maxc-1)+'…';}
-      const nf=ln.length===2?fs-2:fs;ln.forEach((t,k)=>g.append('text').attr('x',0).attr('y',l.y+rh/2+nf*.36+(ln.length===2?(k?nf*.55:-nf*.55):0)).attr('font-size',nf).text(t));
-      r.v.forEach((v,j)=>{const bx=lw+j*(cw+gap);
+      const nf=ln.length===2?fs-2:fs;ln.forEach((t,k)=>L.append('text').attr('x',0).attr('y',l.y+rh/2+nf*.36+(ln.length===2?(k?nf*.55:-nf*.55):0)).attr('font-size',nf).text(t));
+      r.v.forEach((v,j)=>{const bx=x0+j*(cw+gap);
         if(v==null){g.append('rect').attr('x',bx+.5).attr('y',l.y+2.5).attr('width',cw-1).attr('height',rh-5).attr('rx',3).attr('fill','none').attr('stroke','#333');return;}
         const t=r.hi>r.lo?(v-r.lo)/(r.hi-r.lo):.5,c=sc(.08+.92*t),rgb=d3.rgb(c),lum=(.299*rgb.r+.587*rgb.g+.114*rgb.b)/255;
         const cell=g.append('rect').attr('x',bx).attr('y',l.y+2).attr('width',cw).attr('height',rh-4).attr('rx',3).attr('fill',c);
-        if(showV)g.append('text').attr('x',bx+cw/2).attr('y',l.y+rh/2+vfs*.36).attr('text-anchor','middle').attr('font-size',vfs).style('fill',lum>.5?'#000':'#fff').style('pointer-events','none').text(F(v));
+        g.append('text').attr('x',bx+cw/2).attr('y',l.y+rh/2+vfs*.36).attr('text-anchor','middle').attr('font-size',vfs).style('fill',lum>.5?'#000':'#fff').style('pointer-events','none').text(F(v));
         cell.on('mousemove',ev=>IE.tip.show('<div class="t">'+IE.esc(r.name)+'</div><div class="r"><span>'+IE.esc(spec.cols[j][1]+(spec.year?' '+spec.year:''))+'</span><b>'+F(v)+'%</b></div>'+(r.unit?'<div class="m">'+IE.esc(r.unit)+'</div>':''),ev)).on('mouseleave',IE.tip.hide);});
     });
-    IE.watermark(svg,{},false);
+    IE.watermark(C,{},false);
   }
   draw();box.classList.add('ready');if(document.fonts)document.fonts.ready.then(draw);
   let t,lw0=window.innerWidth;window.addEventListener('resize',()=>{if(window.innerWidth===lw0)return;lw0=window.innerWidth;clearTimeout(t);t=setTimeout(draw,180);});
