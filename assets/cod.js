@@ -271,8 +271,8 @@ function grid(box,spec,rows){
     if(scroll){
       const wrap=d3.select(plot).append('div').style('display','flex').style('position','relative');
       L=wrap.append('svg').attr('width',lw).attr('height',H).style('flex','0 0 auto');
-      const sd=wrap.append('div').style('overflow-x','auto').style('flex','1 1 auto').style('-webkit-overflow-scrolling','touch');
-      C=sd.append('svg').attr('width',gw+4).attr('height',H).attr('role','img').attr('aria-label',spec.title||'Heatmap');x0=2;
+      const sd=wrap.append('div').style('overflow-x','auto').style('flex','1 1 auto').style('min-width','0').style('touch-action','pan-x pan-y').style('-webkit-overflow-scrolling','touch');
+      C=sd.append('svg').attr('width',gw+4).attr('height',H).style('max-width','none').style('overflow','hidden').attr('role','img').attr('aria-label',spec.title||'Heatmap');x0=2;
       d3.select(plot).append('div').style('font-size','13px').style('opacity','.7').style('text-align','right').style('margin-top','4px').text('Swipe the months sideways →');
     }else{L=C=d3.select(plot).append('svg').attr('width',W).attr('height',H).attr('role','img').attr('aria-label',spec.title||'Heatmap');x0=lw;}
     spec.cols.forEach((c,j)=>C.append('text').attr('x',x0+j*(cw+gap)+cw/2).attr('y',top-10).attr('text-anchor','middle').attr('font-size',narrow?13:18).attr('font-weight',600).text(c[1]));
